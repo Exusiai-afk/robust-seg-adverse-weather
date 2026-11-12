@@ -1,0 +1,40 @@
+{
+ "meta": {
+  "model": "vainf_deeplabv3plus_mbv2",
+  "checkpoint": "~/checkpoints/vainf_deeplabv3plus_mbv2_cityscapes_os16_state.pth",
+  "sets": [
+   "cityscapes:val"
+  ],
+  "amp": false,
+  "date": "2026-10-21 20:18"
+ },
+ "results": {
+  "cityscapes/val": {
+   "mIoU": 0.7206763847114355,
+   "safety_mIoU": 0.7271744080117035,
+   "pixel_acc": 0.9524843996902226,
+   "pixels": 917018489,
+   "per_class": {
+    "road": 0.9770322978711882,
+    "sidewalk": 0.8217418518405694,
+    "building": 0.9104302364043743,
+    "wall": 0.4636299767764893,
+    "fence": 0.5430337652093709,
+    "pole": 0.5954413708686447,
+    "traffic light": 0.6271711975169655,
+    "traffic sign": 0.735964505783139,
+    "vegetation": 0.9120842990496552,
+    "terrain": 0.5875575916640142,
+    "sky": 0.9442645878403468,
+    "person": 0.7819415040545938,
+    "rider": 0.5556518095507927,
+    "car": 0.9351430231530262,
+    "truck": 0.6365816104031446,
+    "bus": 0.7764304449366334,
+    "train": 0.6400645876049416,
+    "motorcycle": 0.5117912637195922,
+    "bicycle": 0.7368953852697916
+   }
+  }
+ }
+}

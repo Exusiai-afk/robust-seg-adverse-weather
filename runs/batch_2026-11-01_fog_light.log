@@ -1,0 +1,39 @@
+== skip plain_s0 (done)
+== skip weather_s0 (done)
+== skip plain_s1 (done)
+== skip weather_s1 (done)
+== skip plain_s2 (done)
+== skip weather_s2 (done)
+== skip only_fog_s0 (done)
+== skip only_night_s0 (done)
+== skip only_rain_s0 (done)
+== skip only_snow_s0 (done)
+== skip only_night_simple_s0 (done)
+== only_fog_light_s0  2026-11-01 14:03:43
+run only_fog_light_s0: 2975 train crops, weather ['fog'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.2332  lr 1.91e-03  0.354 s/it  weather {'clear': 378, 'fog': 422}
+iter    200  loss 0.2008  lr 1.82e-03  0.211 s/it  weather {'fog': 388, 'clear': 412}
+iter    300  loss 0.1883  lr 1.73e-03  0.209 s/it  weather {'clear': 407, 'fog': 393}
+iter    400  loss 0.1824  lr 1.64e-03  0.214 s/it  weather {'clear': 423, 'fog': 377}
+iter    500  loss 0.1793  lr 1.54e-03  0.209 s/it  weather {'clear': 376, 'fog': 424}
+  eval cityscapes/val 65.6  foggy_driving/test/coarse 31.7  foggy_driving/test/fine 33.8  foggy_driving/test/all 34.7  bdd100k/weather/clear 26.7  bdd100k/weather/fog 7.0  bdd100k/weather/night 6.4  bdd100k/weather/rain 16.8  bdd100k/weather/snow 21.8  bdd100k/weather/all 23.2
+iter    600  loss 0.1759  lr 1.45e-03  0.664 s/it  weather {'clear': 395, 'fog': 405}
+iter    700  loss 0.1712  lr 1.36e-03  0.208 s/it  weather {'fog': 397, 'clear': 403}
+iter    800  loss 0.1729  lr 1.26e-03  0.214 s/it  weather {'fog': 404, 'clear': 396}
+iter    900  loss 0.1677  lr 1.17e-03  0.208 s/it  weather {'fog': 398, 'clear': 402}
+iter   1000  loss 0.1678  lr 1.07e-03  0.209 s/it  weather {'fog': 400, 'clear': 400}
+  eval cityscapes/val 67.2  foggy_driving/test/coarse 28.9  foggy_driving/test/fine 33.7  foggy_driving/test/all 33.6  bdd100k/weather/clear 26.6  bdd100k/weather/fog 5.4  bdd100k/weather/night 4.4  bdd100k/weather/rain 15.3  bdd100k/weather/snow 21.3  bdd100k/weather/all 22.6
+iter   1100  loss 0.1629  lr 9.76e-04  0.602 s/it  weather {'fog': 388, 'clear': 412}
+iter   1200  loss 0.1674  lr 8.78e-04  0.215 s/it  weather {'clear': 396, 'fog': 404}
+iter   1300  loss 0.1620  lr 7.78e-04  0.209 s/it  weather {'fog': 403, 'clear': 397}
+iter   1400  loss 0.1613  lr 6.78e-04  0.209 s/it  weather {'fog': 382, 'clear': 418}
+iter   1500  loss 0.1543  lr 5.75e-04  0.214 s/it  weather {'clear': 410, 'fog': 390}
+  eval cityscapes/val 67.3  foggy_driving/test/coarse 30.3  foggy_driving/test/fine 34.6  foggy_driving/test/all 34.9  bdd100k/weather/clear 27.6  bdd100k/weather/fog 7.7  bdd100k/weather/night 5.0  bdd100k/weather/rain 16.4  bdd100k/weather/snow 22.8  bdd100k/weather/all 23.7
+iter   1600  loss 0.1595  lr 4.71e-04  0.612 s/it  weather {'clear': 377, 'fog': 423}
+iter   1700  loss 0.1581  lr 3.64e-04  0.210 s/it  weather {'clear': 396, 'fog': 404}
+iter   1800  loss 0.1561  lr 2.53e-04  0.208 s/it  weather {'fog': 391, 'clear': 409}
+iter   1900  loss 0.1633  lr 1.36e-04  0.212 s/it  weather {'fog': 442, 'clear': 358}
+iter   2000  loss 0.1579  lr 2.14e-06  0.208 s/it  weather {'fog': 401, 'clear': 399}
+  eval cityscapes/val 67.4  foggy_driving/test/coarse 28.2  foggy_driving/test/fine 32.6  foggy_driving/test/all 32.7  bdd100k/weather/clear 27.2  bdd100k/weather/fog 7.3  bdd100k/weather/night 4.7  bdd100k/weather/rain 15.5  bdd100k/weather/snow 22.0  bdd100k/weather/all 23.2
+done: best foggy_driving/test/all mIoU 34.9 at iter 1500 -> runs/only_fog_light_s0
+== batch finished 2026-11-01 14:13:45

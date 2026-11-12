@@ -1,0 +1,5 @@
+# Checkpoints stay local: 118 files, 4.7 GB in total, too large for GitHub.
+*.pth
+*.tmp
+__pycache__/
+*.pyc

@@ -1,0 +1,381 @@
+== start 2026-11-05 18:39:46
+all weather checks passed
+wrote results/fda_examples.jpg (2304x1144)
+== skip plain_s0 (done)
+== skip weather_s0 (done)
+== skip plain_s1 (done)
+== skip weather_s1 (done)
+== skip plain_s2 (done)
+== skip weather_s2 (done)
+== skip only_fog_s0 (done)
+== skip only_night_s0 (done)
+== skip only_rain_s0 (done)
+== skip only_snow_s0 (done)
+== skip only_night_simple_s0 (done)
+== skip only_fog_light_s0 (done)
+== skip only_fog_fixed_s0 (done)
+== skip only_fog_light_fixed_s0 (done)
+== skip weather_fixed_s0 (done)
+== skip weather_fixed_s1 (done)
+== skip weather_fixed_s2 (done)
+== skip plain_s3 (done)
+== skip weather_fixed_s3 (done)
+== skip plain_s4 (done)
+== skip weather_fixed_s4 (done)
+== fda_s0  2026-11-05 18:39:51
+run fda_s0: 2975 train crops, weather ['fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.2014  lr 1.91e-03  0.379 s/it  weather {'clear': 378, 'fda': 422}
+iter    200  loss 0.1776  lr 1.82e-03  0.233 s/it  weather {'fda': 388, 'clear': 412}
+iter    300  loss 0.1727  lr 1.73e-03  0.228 s/it  weather {'clear': 407, 'fda': 393}
+iter    400  loss 0.1653  lr 1.64e-03  0.243 s/it  weather {'clear': 423, 'fda': 377}
+iter    500  loss 0.1602  lr 1.54e-03  0.231 s/it  weather {'clear': 376, 'fda': 424}
+  eval cityscapes/val 66.6  acdc/val/fog 58.7  acdc/val/night 23.9  acdc/val/rain 42.3  acdc/val/snow 43.5  acdc/val/all 42.2  foggy_driving/test/coarse 30.8  foggy_driving/test/fine 38.4  foggy_driving/test/all 37.0  bdd100k/weather/clear 34.2  bdd100k/weather/fog 17.8  bdd100k/weather/night 12.0  bdd100k/weather/rain 25.7  bdd100k/weather/snow 29.9  bdd100k/weather/all 30.0
+iter    600  loss 0.1614  lr 1.45e-03  0.733 s/it  weather {'clear': 395, 'fda': 405}
+iter    700  loss 0.1568  lr 1.36e-03  0.226 s/it  weather {'fda': 397, 'clear': 403}
+iter    800  loss 0.1566  lr 1.26e-03  0.230 s/it  weather {'fda': 404, 'clear': 396}
+iter    900  loss 0.1523  lr 1.17e-03  0.225 s/it  weather {'fda': 398, 'clear': 402}
+iter   1000  loss 0.1530  lr 1.07e-03  0.226 s/it  weather {'fda': 400, 'clear': 400}
+  eval cityscapes/val 67.3  acdc/val/fog 58.1  acdc/val/night 24.1  acdc/val/rain 42.8  acdc/val/snow 42.2  acdc/val/all 41.9  foggy_driving/test/coarse 31.7  foggy_driving/test/fine 39.4  foggy_driving/test/all 38.0  bdd100k/weather/clear 34.0  bdd100k/weather/fog 17.5  bdd100k/weather/night 11.5  bdd100k/weather/rain 25.0  bdd100k/weather/snow 29.2  bdd100k/weather/all 29.8
+iter   1100  loss 0.1486  lr 9.76e-04  0.677 s/it  weather {'fda': 388, 'clear': 412}
+iter   1200  loss 0.1492  lr 8.78e-04  0.217 s/it  weather {'clear': 396, 'fda': 404}
+iter   1300  loss 0.1493  lr 7.78e-04  0.208 s/it  weather {'fda': 403, 'clear': 397}
+iter   1400  loss 0.1495  lr 6.78e-04  0.209 s/it  weather {'fda': 382, 'clear': 418}
+iter   1500  loss 0.1428  lr 5.75e-04  0.216 s/it  weather {'clear': 410, 'fda': 390}
+  eval cityscapes/val 67.8  acdc/val/fog 59.2  acdc/val/night 24.0  acdc/val/rain 43.4  acdc/val/snow 43.3  acdc/val/all 42.3  foggy_driving/test/coarse 35.1  foggy_driving/test/fine 39.8  foggy_driving/test/all 39.6  bdd100k/weather/clear 34.4  bdd100k/weather/fog 20.1  bdd100k/weather/night 11.1  bdd100k/weather/rain 25.2  bdd100k/weather/snow 29.8  bdd100k/weather/all 30.2
+iter   1600  loss 0.1473  lr 4.71e-04  0.652 s/it  weather {'clear': 377, 'fda': 423}
+iter   1700  loss 0.1452  lr 3.64e-04  0.208 s/it  weather {'clear': 396, 'fda': 404}
+iter   1800  loss 0.1418  lr 2.53e-04  0.208 s/it  weather {'fda': 391, 'clear': 409}
+iter   1900  loss 0.1482  lr 1.36e-04  0.217 s/it  weather {'fda': 442, 'clear': 358}
+iter   2000  loss 0.1454  lr 2.14e-06  0.208 s/it  weather {'fda': 401, 'clear': 399}
+  eval cityscapes/val 67.8  acdc/val/fog 58.7  acdc/val/night 23.7  acdc/val/rain 43.3  acdc/val/snow 42.6  acdc/val/all 41.9  foggy_driving/test/coarse 32.7  foggy_driving/test/fine 39.7  foggy_driving/test/all 38.4  bdd100k/weather/clear 33.6  bdd100k/weather/fog 18.2  bdd100k/weather/night 10.7  bdd100k/weather/rain 24.7  bdd100k/weather/snow 29.0  bdd100k/weather/all 29.4
+done: best acdc/val/all mIoU 42.3 at iter 1500 -> runs/fda_s0
+== weather_fda_s0  2026-11-05 18:50:35
+run weather_fda_s0: 2975 train crops, weather ['fog', 'night', 'rain', 'snow', 'fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.3426  lr 1.91e-03  0.323 s/it  weather {'clear': 378, 'fda': 76, 'rain': 92, 'night': 79, 'snow': 92, 'fog': 83}
+iter    200  loss 0.2696  lr 1.82e-03  0.209 s/it  weather {'night': 88, 'fda': 80, 'snow': 67, 'clear': 412, 'fog': 91, 'rain': 62}
+iter    300  loss 0.2458  lr 1.73e-03  0.209 s/it  weather {'clear': 407, 'night': 84, 'fog': 86, 'rain': 77, 'fda': 69, 'snow': 77}
+iter    400  loss 0.2178  lr 1.64e-03  0.214 s/it  weather {'clear': 423, 'rain': 75, 'fog': 69, 'snow': 79, 'fda': 82, 'night': 72}
+iter    500  loss 0.2167  lr 1.54e-03  0.209 s/it  weather {'clear': 376, 'snow': 94, 'fog': 83, 'night': 77, 'fda': 73, 'rain': 97}
+  eval cityscapes/val 65.3  acdc/val/fog 56.8  acdc/val/night 22.3  acdc/val/rain 44.2  acdc/val/snow 42.6  acdc/val/all 41.6  foggy_driving/test/coarse 36.6  foggy_driving/test/fine 43.3  foggy_driving/test/all 41.7  bdd100k/weather/clear 37.1  bdd100k/weather/fog 21.6  bdd100k/weather/night 17.3  bdd100k/weather/rain 31.5  bdd100k/weather/snow 31.9  bdd100k/weather/all 34.0
+iter    600  loss 0.2292  lr 1.45e-03  0.676 s/it  weather {'clear': 395, 'fog': 84, 'rain': 75, 'night': 82, 'snow': 72, 'fda': 92}
+iter    700  loss 0.2158  lr 1.36e-03  0.209 s/it  weather {'fda': 67, 'clear': 403, 'fog': 86, 'night': 61, 'rain': 81, 'snow': 102}
+iter    800  loss 0.2139  lr 1.26e-03  0.214 s/it  weather {'rain': 89, 'fda': 84, 'clear': 396, 'fog': 77, 'snow': 72, 'night': 82}
+iter    900  loss 0.2053  lr 1.17e-03  0.209 s/it  weather {'snow': 89, 'clear': 402, 'rain': 83, 'fda': 73, 'night': 84, 'fog': 69}
+iter   1000  loss 0.2099  lr 1.07e-03  0.209 s/it  weather {'rain': 72, 'clear': 400, 'snow': 91, 'fog': 83, 'night': 85, 'fda': 69}
+  eval cityscapes/val 66.0  acdc/val/fog 57.3  acdc/val/night 23.5  acdc/val/rain 44.9  acdc/val/snow 43.2  acdc/val/all 42.2  foggy_driving/test/coarse 34.4  foggy_driving/test/fine 43.3  foggy_driving/test/all 40.3  bdd100k/weather/clear 37.2  bdd100k/weather/fog 22.3  bdd100k/weather/night 17.5  bdd100k/weather/rain 31.5  bdd100k/weather/snow 31.9  bdd100k/weather/all 33.9
+iter   1100  loss 0.2068  lr 9.76e-04  0.660 s/it  weather {'fog': 85, 'clear': 412, 'snow': 75, 'fda': 79, 'night': 83, 'rain': 66}
+iter   1200  loss 0.2064  lr 8.78e-04  0.213 s/it  weather {'clear': 396, 'snow': 91, 'fog': 74, 'night': 83, 'fda': 82, 'rain': 74}
+iter   1300  loss 0.1986  lr 7.78e-04  0.209 s/it  weather {'fog': 83, 'night': 81, 'clear': 397, 'rain': 69, 'fda': 87, 'snow': 83}
+iter   1400  loss 0.1986  lr 6.78e-04  0.209 s/it  weather {'night': 78, 'snow': 81, 'clear': 418, 'rain': 74, 'fda': 77, 'fog': 72}
+iter   1500  loss 0.1871  lr 5.75e-04  0.213 s/it  weather {'clear': 410, 'snow': 81, 'night': 75, 'fda': 79, 'fog': 66, 'rain': 89}
+  eval cityscapes/val 66.6  acdc/val/fog 55.7  acdc/val/night 23.2  acdc/val/rain 44.8  acdc/val/snow 43.1  acdc/val/all 41.7  foggy_driving/test/coarse 35.5  foggy_driving/test/fine 41.7  foggy_driving/test/all 40.4  bdd100k/weather/clear 37.4  bdd100k/weather/fog 21.4  bdd100k/weather/night 17.1  bdd100k/weather/rain 31.5  bdd100k/weather/snow 32.6  bdd100k/weather/all 34.2
+iter   1600  loss 0.1945  lr 4.71e-04  0.658 s/it  weather {'clear': 377, 'snow': 92, 'rain': 91, 'fog': 70, 'fda': 104, 'night': 66}
+iter   1700  loss 0.1962  lr 3.64e-04  0.209 s/it  weather {'clear': 396, 'snow': 89, 'rain': 80, 'fda': 68, 'night': 83, 'fog': 84}
+iter   1800  loss 0.1891  lr 2.53e-04  0.209 s/it  weather {'fda': 87, 'rain': 74, 'clear': 409, 'night': 80, 'fog': 78, 'snow': 72}
+iter   1900  loss 0.2057  lr 1.36e-04  0.216 s/it  weather {'snow': 77, 'clear': 358, 'fog': 93, 'night': 83, 'fda': 95, 'rain': 94}
+iter   2000  loss 0.1940  lr 2.14e-06  0.209 s/it  weather {'fda': 81, 'clear': 399, 'fog': 74, 'rain': 69, 'night': 84, 'snow': 93}
+  eval cityscapes/val 66.7  acdc/val/fog 55.7  acdc/val/night 22.7  acdc/val/rain 44.3  acdc/val/snow 43.1  acdc/val/all 41.5  foggy_driving/test/coarse 33.2  foggy_driving/test/fine 41.5  foggy_driving/test/all 38.9  bdd100k/weather/clear 36.9  bdd100k/weather/fog 19.3  bdd100k/weather/night 17.7  bdd100k/weather/rain 31.0  bdd100k/weather/snow 31.5  bdd100k/weather/all 33.7
+done: best acdc/val/all mIoU 42.2 at iter 1000 -> runs/weather_fda_s0
+== fda_s1  2026-11-05 19:00:51
+run fda_s1: 2975 train crops, weather ['fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.1998  lr 1.91e-03  0.339 s/it  weather {'clear': 417, 'fda': 383}
+iter    200  loss 0.1762  lr 1.82e-03  0.210 s/it  weather {'fda': 367, 'clear': 433}
+iter    300  loss 0.1727  lr 1.73e-03  0.210 s/it  weather {'clear': 400, 'fda': 400}
+iter    400  loss 0.1764  lr 1.64e-03  0.221 s/it  weather {'fda': 391, 'clear': 409}
+iter    500  loss 0.1645  lr 1.54e-03  0.210 s/it  weather {'fda': 406, 'clear': 394}
+  eval cityscapes/val 66.7  acdc/val/fog 59.5  acdc/val/night 23.6  acdc/val/rain 42.8  acdc/val/snow 42.4  acdc/val/all 41.8  foggy_driving/test/coarse 32.5  foggy_driving/test/fine 38.4  foggy_driving/test/all 37.8  bdd100k/weather/clear 35.0  bdd100k/weather/fog 17.3  bdd100k/weather/night 14.5  bdd100k/weather/rain 26.6  bdd100k/weather/snow 31.5  bdd100k/weather/all 31.3
+iter    600  loss 0.1636  lr 1.45e-03  0.674 s/it  weather {'clear': 397, 'fda': 403}
+iter    700  loss 0.1582  lr 1.36e-03  0.210 s/it  weather {'fda': 391, 'clear': 409}
+iter    800  loss 0.1564  lr 1.26e-03  0.220 s/it  weather {'fda': 404, 'clear': 396}
+iter    900  loss 0.1507  lr 1.17e-03  0.210 s/it  weather {'fda': 399, 'clear': 401}
+iter   1000  loss 0.1517  lr 1.07e-03  0.210 s/it  weather {'clear': 389, 'fda': 411}
+  eval cityscapes/val 66.9  acdc/val/fog 61.5  acdc/val/night 22.6  acdc/val/rain 45.3  acdc/val/snow 45.7  acdc/val/all 43.3  foggy_driving/test/coarse 35.2  foggy_driving/test/fine 39.5  foggy_driving/test/all 38.5  bdd100k/weather/clear 34.7  bdd100k/weather/fog 16.6  bdd100k/weather/night 11.8  bdd100k/weather/rain 26.1  bdd100k/weather/snow 29.5  bdd100k/weather/all 30.7
+iter   1100  loss 0.1540  lr 9.76e-04  0.658 s/it  weather {'fda': 420, 'clear': 380}
+iter   1200  loss 0.1456  lr 8.78e-04  0.219 s/it  weather {'fda': 404, 'clear': 396}
+iter   1300  loss 0.1468  lr 7.78e-04  0.210 s/it  weather {'clear': 397, 'fda': 403}
+iter   1400  loss 0.1496  lr 6.78e-04  0.210 s/it  weather {'fda': 405, 'clear': 395}
+iter   1500  loss 0.1503  lr 5.75e-04  0.220 s/it  weather {'fda': 409, 'clear': 391}
+  eval cityscapes/val 68.2  acdc/val/fog 60.5  acdc/val/night 23.7  acdc/val/rain 43.8  acdc/val/snow 44.3  acdc/val/all 42.9  foggy_driving/test/coarse 33.4  foggy_driving/test/fine 39.2  foggy_driving/test/all 38.1  bdd100k/weather/clear 34.2  bdd100k/weather/fog 17.7  bdd100k/weather/night 12.4  bdd100k/weather/rain 25.5  bdd100k/weather/snow 29.5  bdd100k/weather/all 30.3
+iter   1600  loss 0.1501  lr 4.71e-04  0.661 s/it  weather {'clear': 386, 'fda': 414}
+iter   1700  loss 0.1451  lr 3.64e-04  0.210 s/it  weather {'fda': 404, 'clear': 396}
+iter   1800  loss 0.1447  lr 2.53e-04  0.210 s/it  weather {'clear': 418, 'fda': 382}
+iter   1900  loss 0.1430  lr 1.36e-04  0.219 s/it  weather {'clear': 405, 'fda': 395}
+iter   2000  loss 0.1396  lr 2.14e-06  0.210 s/it  weather {'fda': 394, 'clear': 406}
+  eval cityscapes/val 67.8  acdc/val/fog 59.8  acdc/val/night 23.8  acdc/val/rain 44.0  acdc/val/snow 44.3  acdc/val/all 42.9  foggy_driving/test/coarse 34.1  foggy_driving/test/fine 40.0  foggy_driving/test/all 38.6  bdd100k/weather/clear 35.1  bdd100k/weather/fog 22.5  bdd100k/weather/night 12.3  bdd100k/weather/rain 26.6  bdd100k/weather/snow 30.4  bdd100k/weather/all 31.2
+done: best acdc/val/all mIoU 43.3 at iter 1000 -> runs/fda_s1
+== weather_fda_s1  2026-11-05 19:11:12
+run weather_fda_s1: 2975 train crops, weather ['fog', 'night', 'rain', 'snow', 'fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.3165  lr 1.91e-03  0.336 s/it  weather {'clear': 417, 'fda': 80, 'snow': 75, 'fog': 68, 'night': 84, 'rain': 76}
+iter    200  loss 0.2444  lr 1.82e-03  0.209 s/it  weather {'rain': 81, 'clear': 433, 'snow': 72, 'fda': 67, 'night': 68, 'fog': 79}
+iter    300  loss 0.2355  lr 1.73e-03  0.209 s/it  weather {'clear': 400, 'night': 76, 'snow': 80, 'fda': 86, 'rain': 82, 'fog': 76}
+iter    400  loss 0.2318  lr 1.64e-03  0.215 s/it  weather {'rain': 75, 'fda': 86, 'snow': 87, 'fog': 66, 'night': 77, 'clear': 409}
+iter    500  loss 0.2347  lr 1.54e-03  0.209 s/it  weather {'snow': 74, 'rain': 72, 'clear': 394, 'fog': 82, 'night': 104, 'fda': 74}
+  eval cityscapes/val 66.3  acdc/val/fog 56.6  acdc/val/night 22.1  acdc/val/rain 43.7  acdc/val/snow 41.8  acdc/val/all 41.2  foggy_driving/test/coarse 35.8  foggy_driving/test/fine 44.3  foggy_driving/test/all 42.7  bdd100k/weather/clear 37.0  bdd100k/weather/fog 27.6  bdd100k/weather/night 18.4  bdd100k/weather/rain 32.1  bdd100k/weather/snow 32.3  bdd100k/weather/all 34.0
+iter    600  loss 0.2304  lr 1.45e-03  0.675 s/it  weather {'clear': 397, 'snow': 61, 'night': 88, 'rain': 91, 'fda': 72, 'fog': 91}
+iter    700  loss 0.2117  lr 1.36e-03  0.209 s/it  weather {'rain': 72, 'clear': 409, 'fog': 89, 'snow': 75, 'fda': 83, 'night': 72}
+iter    800  loss 0.2146  lr 1.26e-03  0.218 s/it  weather {'fda': 95, 'clear': 396, 'rain': 76, 'night': 82, 'fog': 83, 'snow': 68}
+iter    900  loss 0.2089  lr 1.17e-03  0.209 s/it  weather {'rain': 85, 'clear': 401, 'fog': 69, 'snow': 68, 'fda': 89, 'night': 88}
+iter   1000  loss 0.2071  lr 1.07e-03  0.209 s/it  weather {'clear': 389, 'fog': 101, 'fda': 93, 'night': 74, 'snow': 75, 'rain': 68}
+  eval cityscapes/val 66.8  acdc/val/fog 59.1  acdc/val/night 23.5  acdc/val/rain 44.5  acdc/val/snow 43.5  acdc/val/all 42.5  foggy_driving/test/coarse 35.2  foggy_driving/test/fine 43.4  foggy_driving/test/all 40.7  bdd100k/weather/clear 36.7  bdd100k/weather/fog 25.8  bdd100k/weather/night 17.6  bdd100k/weather/rain 30.2  bdd100k/weather/snow 31.3  bdd100k/weather/all 33.2
+iter   1100  loss 0.2098  lr 9.76e-04  0.658 s/it  weather {'snow': 95, 'clear': 380, 'rain': 76, 'night': 70, 'fda': 88, 'fog': 91}
+iter   1200  loss 0.2027  lr 8.78e-04  0.216 s/it  weather {'night': 80, 'clear': 396, 'fda': 91, 'fog': 82, 'snow': 77, 'rain': 74}
+iter   1300  loss 0.1963  lr 7.78e-04  0.209 s/it  weather {'clear': 397, 'rain': 74, 'fda': 87, 'snow': 80, 'fog': 78, 'night': 84}
+iter   1400  loss 0.1956  lr 6.78e-04  0.209 s/it  weather {'rain': 76, 'clear': 395, 'snow': 99, 'fog': 80, 'night': 72, 'fda': 78}
+iter   1500  loss 0.2007  lr 5.75e-04  0.216 s/it  weather {'night': 74, 'clear': 391, 'rain': 100, 'snow': 72, 'fog': 81, 'fda': 82}
+  eval cityscapes/val 67.1  acdc/val/fog 57.9  acdc/val/night 24.1  acdc/val/rain 45.0  acdc/val/snow 42.8  acdc/val/all 42.5  foggy_driving/test/coarse 33.5  foggy_driving/test/fine 43.9  foggy_driving/test/all 40.6  bdd100k/weather/clear 36.5  bdd100k/weather/fog 23.9  bdd100k/weather/night 17.7  bdd100k/weather/rain 30.8  bdd100k/weather/snow 31.6  bdd100k/weather/all 33.4
+iter   1600  loss 0.2030  lr 4.71e-04  0.659 s/it  weather {'clear': 386, 'fda': 93, 'fog': 82, 'snow': 80, 'night': 90, 'rain': 69}
+iter   1700  loss 0.1928  lr 3.64e-04  0.209 s/it  weather {'rain': 72, 'clear': 396, 'fda': 87, 'night': 84, 'fog': 73, 'snow': 88}
+iter   1800  loss 0.1909  lr 2.53e-04  0.209 s/it  weather {'clear': 418, 'night': 80, 'snow': 91, 'fda': 84, 'fog': 62, 'rain': 65}
+iter   1900  loss 0.1880  lr 1.36e-04  0.215 s/it  weather {'clear': 405, 'snow': 92, 'rain': 83, 'night': 63, 'fog': 79, 'fda': 78}
+iter   2000  loss 0.1818  lr 2.14e-06  0.209 s/it  weather {'night': 62, 'clear': 406, 'fda': 84, 'snow': 79, 'fog': 83, 'rain': 86}
+  eval cityscapes/val 67.1  acdc/val/fog 57.9  acdc/val/night 23.5  acdc/val/rain 45.6  acdc/val/snow 42.5  acdc/val/all 42.2  foggy_driving/test/coarse 33.9  foggy_driving/test/fine 43.4  foggy_driving/test/all 40.5  bdd100k/weather/clear 37.9  bdd100k/weather/fog 25.1  bdd100k/weather/night 18.3  bdd100k/weather/rain 31.7  bdd100k/weather/snow 32.7  bdd100k/weather/all 34.6
+done: best acdc/val/all mIoU 42.5 at iter 1500 -> runs/weather_fda_s1
+== fda_s2  2026-11-05 19:21:30
+run fda_s2: 2975 train crops, weather ['fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.1980  lr 1.91e-03  0.331 s/it  weather {'clear': 392, 'fda': 408}
+iter    200  loss 0.1773  lr 1.82e-03  0.210 s/it  weather {'clear': 405, 'fda': 395}
+iter    300  loss 0.1722  lr 1.73e-03  0.210 s/it  weather {'clear': 400, 'fda': 400}
+iter    400  loss 0.1637  lr 1.64e-03  0.218 s/it  weather {'fda': 399, 'clear': 401}
+iter    500  loss 0.1572  lr 1.54e-03  0.210 s/it  weather {'clear': 401, 'fda': 399}
+  eval cityscapes/val 67.0  acdc/val/fog 60.3  acdc/val/night 20.5  acdc/val/rain 44.4  acdc/val/snow 44.7  acdc/val/all 42.0  foggy_driving/test/coarse 34.0  foggy_driving/test/fine 37.7  foggy_driving/test/all 37.5  bdd100k/weather/clear 33.9  bdd100k/weather/fog 10.7  bdd100k/weather/night 11.4  bdd100k/weather/rain 25.0  bdd100k/weather/snow 29.0  bdd100k/weather/all 29.9
+iter    600  loss 0.1587  lr 1.45e-03  0.672 s/it  weather {'clear': 428, 'fda': 372}
+iter    700  loss 0.1607  lr 1.36e-03  0.210 s/it  weather {'clear': 424, 'fda': 376}
+iter    800  loss 0.1541  lr 1.26e-03  0.223 s/it  weather {'fda': 384, 'clear': 416}
+iter    900  loss 0.1512  lr 1.17e-03  0.210 s/it  weather {'clear': 416, 'fda': 384}
+iter   1000  loss 0.1484  lr 1.07e-03  0.210 s/it  weather {'clear': 428, 'fda': 372}
+  eval cityscapes/val 67.6  acdc/val/fog 58.8  acdc/val/night 21.2  acdc/val/rain 44.0  acdc/val/snow 44.3  acdc/val/all 41.9  foggy_driving/test/coarse 34.3  foggy_driving/test/fine 39.7  foggy_driving/test/all 38.8  bdd100k/weather/clear 33.1  bdd100k/weather/fog 17.8  bdd100k/weather/night 12.1  bdd100k/weather/rain 24.9  bdd100k/weather/snow 28.7  bdd100k/weather/all 29.3
+iter   1100  loss 0.1523  lr 9.76e-04  0.653 s/it  weather {'clear': 397, 'fda': 403}
+iter   1200  loss 0.1498  lr 8.78e-04  0.219 s/it  weather {'fda': 413, 'clear': 387}
+iter   1300  loss 0.1444  lr 7.78e-04  0.210 s/it  weather {'clear': 407, 'fda': 393}
+iter   1400  loss 0.1458  lr 6.78e-04  0.210 s/it  weather {'clear': 393, 'fda': 407}
+iter   1500  loss 0.1510  lr 5.75e-04  0.219 s/it  weather {'fda': 385, 'clear': 415}
+  eval cityscapes/val 68.1  acdc/val/fog 59.2  acdc/val/night 22.0  acdc/val/rain 44.1  acdc/val/snow 44.0  acdc/val/all 42.0  foggy_driving/test/coarse 34.4  foggy_driving/test/fine 39.1  foggy_driving/test/all 38.5  bdd100k/weather/clear 33.9  bdd100k/weather/fog 17.5  bdd100k/weather/night 12.7  bdd100k/weather/rain 25.7  bdd100k/weather/snow 29.6  bdd100k/weather/all 30.2
+iter   1600  loss 0.1443  lr 4.71e-04  0.652 s/it  weather {'fda': 404, 'clear': 396}
+iter   1700  loss 0.1456  lr 3.64e-04  0.210 s/it  weather {'clear': 389, 'fda': 411}
+iter   1800  loss 0.1478  lr 2.53e-04  0.210 s/it  weather {'clear': 394, 'fda': 406}
+iter   1900  loss 0.1465  lr 1.36e-04  0.220 s/it  weather {'clear': 374, 'fda': 426}
+iter   2000  loss 0.1478  lr 2.14e-06  0.210 s/it  weather {'clear': 395, 'fda': 405}
+  eval cityscapes/val 67.8  acdc/val/fog 58.2  acdc/val/night 22.4  acdc/val/rain 43.6  acdc/val/snow 43.0  acdc/val/all 41.6  foggy_driving/test/coarse 33.3  foggy_driving/test/fine 38.5  foggy_driving/test/all 37.4  bdd100k/weather/clear 33.6  bdd100k/weather/fog 18.1  bdd100k/weather/night 11.9  bdd100k/weather/rain 25.4  bdd100k/weather/snow 29.4  bdd100k/weather/all 29.9
+done: best acdc/val/all mIoU 42.0 at iter 500 -> runs/fda_s2
+== weather_fda_s2  2026-11-05 19:31:48
+run weather_fda_s2: 2975 train crops, weather ['fog', 'night', 'rain', 'snow', 'fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.3341  lr 1.91e-03  0.325 s/it  weather {'clear': 392, 'snow': 74, 'fog': 87, 'rain': 92, 'night': 83, 'fda': 72}
+iter    200  loss 0.2533  lr 1.82e-03  0.209 s/it  weather {'clear': 405, 'fog': 95, 'snow': 77, 'fda': 73, 'rain': 81, 'night': 69}
+iter    300  loss 0.2358  lr 1.73e-03  0.209 s/it  weather {'clear': 400, 'fda': 85, 'snow': 86, 'fog': 87, 'rain': 72, 'night': 70}
+iter    400  loss 0.2326  lr 1.64e-03  0.215 s/it  weather {'night': 89, 'clear': 401, 'fda': 94, 'fog': 66, 'rain': 73, 'snow': 77}
+iter    500  loss 0.2279  lr 1.54e-03  0.209 s/it  weather {'clear': 401, 'fog': 77, 'night': 84, 'rain': 79, 'fda': 86, 'snow': 73}
+  eval cityscapes/val 66.1  acdc/val/fog 59.8  acdc/val/night 21.5  acdc/val/rain 45.2  acdc/val/snow 44.4  acdc/val/all 42.6  foggy_driving/test/coarse 37.6  foggy_driving/test/fine 42.4  foggy_driving/test/all 41.5  bdd100k/weather/clear 37.0  bdd100k/weather/fog 30.7  bdd100k/weather/night 18.8  bdd100k/weather/rain 31.9  bdd100k/weather/snow 31.9  bdd100k/weather/all 33.9
+iter    600  loss 0.2139  lr 1.45e-03  0.668 s/it  weather {'clear': 428, 'rain': 77, 'snow': 67, 'night': 76, 'fog': 80, 'fda': 72}
+iter    700  loss 0.2147  lr 1.36e-03  0.209 s/it  weather {'clear': 424, 'snow': 86, 'fda': 74, 'fog': 83, 'rain': 56, 'night': 77}
+iter    800  loss 0.2134  lr 1.26e-03  0.215 s/it  weather {'fog': 69, 'clear': 416, 'snow': 73, 'night': 95, 'rain': 82, 'fda': 65}
+iter    900  loss 0.2170  lr 1.17e-03  0.209 s/it  weather {'clear': 416, 'night': 88, 'snow': 77, 'fog': 68, 'rain': 83, 'fda': 68}
+iter   1000  loss 0.1930  lr 1.07e-03  0.209 s/it  weather {'clear': 428, 'snow': 78, 'night': 76, 'fda': 75, 'rain': 69, 'fog': 74}
+  eval cityscapes/val 66.4  acdc/val/fog 57.7  acdc/val/night 22.0  acdc/val/rain 46.8  acdc/val/snow 44.7  acdc/val/all 42.9  foggy_driving/test/coarse 37.7  foggy_driving/test/fine 41.7  foggy_driving/test/all 41.1  bdd100k/weather/clear 36.6  bdd100k/weather/fog 29.4  bdd100k/weather/night 18.9  bdd100k/weather/rain 32.0  bdd100k/weather/snow 31.4  bdd100k/weather/all 33.7
+iter   1100  loss 0.2052  lr 9.76e-04  0.653 s/it  weather {'clear': 397, 'fog': 84, 'fda': 72, 'snow': 83, 'rain': 86, 'night': 78}
+iter   1200  loss 0.2067  lr 8.78e-04  0.215 s/it  weather {'rain': 75, 'fog': 87, 'night': 90, 'clear': 387, 'fda': 78, 'snow': 83}
+iter   1300  loss 0.1986  lr 7.78e-04  0.209 s/it  weather {'clear': 407, 'snow': 80, 'rain': 78, 'night': 75, 'fda': 84, 'fog': 76}
+iter   1400  loss 0.1963  lr 6.78e-04  0.209 s/it  weather {'clear': 393, 'fog': 79, 'rain': 72, 'snow': 75, 'fda': 93, 'night': 88}
+iter   1500  loss 0.2013  lr 5.75e-04  0.216 s/it  weather {'fog': 72, 'clear': 415, 'night': 67, 'rain': 95, 'snow': 73, 'fda': 78}
+  eval cityscapes/val 66.8  acdc/val/fog 57.3  acdc/val/night 23.5  acdc/val/rain 45.4  acdc/val/snow 43.8  acdc/val/all 42.6  foggy_driving/test/coarse 36.1  foggy_driving/test/fine 41.5  foggy_driving/test/all 40.4  bdd100k/weather/clear 37.7  bdd100k/weather/fog 26.1  bdd100k/weather/night 18.3  bdd100k/weather/rain 32.2  bdd100k/weather/snow 32.4  bdd100k/weather/all 34.5
+iter   1600  loss 0.1970  lr 4.71e-04  0.649 s/it  weather {'rain': 96, 'clear': 396, 'fog': 82, 'snow': 70, 'fda': 60, 'night': 96}
+iter   1700  loss 0.1967  lr 3.64e-04  0.209 s/it  weather {'clear': 389, 'fog': 81, 'night': 86, 'snow': 83, 'fda': 83, 'rain': 78}
+iter   1800  loss 0.2018  lr 2.53e-04  0.209 s/it  weather {'clear': 394, 'rain': 81, 'fog': 75, 'night': 99, 'snow': 76, 'fda': 75}
+iter   1900  loss 0.1921  lr 1.36e-04  0.216 s/it  weather {'clear': 374, 'fda': 99, 'rain': 86, 'snow': 98, 'night': 68, 'fog': 75}
+iter   2000  loss 0.1995  lr 2.14e-06  0.209 s/it  weather {'clear': 395, 'fog': 81, 'night': 85, 'rain': 77, 'fda': 78, 'snow': 84}
+  eval cityscapes/val 67.0  acdc/val/fog 57.8  acdc/val/night 23.8  acdc/val/rain 46.6  acdc/val/snow 43.9  acdc/val/all 43.2  foggy_driving/test/coarse 35.4  foggy_driving/test/fine 41.1  foggy_driving/test/all 40.0  bdd100k/weather/clear 38.1  bdd100k/weather/fog 25.7  bdd100k/weather/night 18.5  bdd100k/weather/rain 32.0  bdd100k/weather/snow 32.8  bdd100k/weather/all 34.7
+done: best acdc/val/all mIoU 43.2 at iter 2000 -> runs/weather_fda_s2
+== fda_s3  2026-11-05 19:42:03
+run fda_s3: 2975 train crops, weather ['fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.1946  lr 1.91e-03  0.336 s/it  weather {'fda': 390, 'clear': 410}
+iter    200  loss 0.1797  lr 1.82e-03  0.210 s/it  weather {'clear': 403, 'fda': 397}
+iter    300  loss 0.1749  lr 1.73e-03  0.210 s/it  weather {'clear': 381, 'fda': 419}
+iter    400  loss 0.1623  lr 1.64e-03  0.222 s/it  weather {'clear': 376, 'fda': 424}
+iter    500  loss 0.1605  lr 1.54e-03  0.210 s/it  weather {'fda': 405, 'clear': 395}
+  eval cityscapes/val 66.9  acdc/val/fog 57.5  acdc/val/night 23.7  acdc/val/rain 43.2  acdc/val/snow 42.3  acdc/val/all 41.7  foggy_driving/test/coarse 34.2  foggy_driving/test/fine 40.3  foggy_driving/test/all 38.9  bdd100k/weather/clear 34.5  bdd100k/weather/fog 21.3  bdd100k/weather/night 13.0  bdd100k/weather/rain 25.9  bdd100k/weather/snow 29.9  bdd100k/weather/all 30.8
+iter    600  loss 0.1573  lr 1.45e-03  0.669 s/it  weather {'clear': 416, 'fda': 384}
+iter    700  loss 0.1581  lr 1.36e-03  0.210 s/it  weather {'fda': 417, 'clear': 383}
+iter    800  loss 0.1560  lr 1.26e-03  0.219 s/it  weather {'clear': 398, 'fda': 402}
+iter    900  loss 0.1578  lr 1.17e-03  0.210 s/it  weather {'clear': 401, 'fda': 399}
+iter   1000  loss 0.1502  lr 1.07e-03  0.210 s/it  weather {'fda': 375, 'clear': 425}
+  eval cityscapes/val 67.6  acdc/val/fog 58.9  acdc/val/night 23.3  acdc/val/rain 43.9  acdc/val/snow 43.3  acdc/val/all 42.3  foggy_driving/test/coarse 33.2  foggy_driving/test/fine 38.6  foggy_driving/test/all 37.7  bdd100k/weather/clear 34.2  bdd100k/weather/fog 20.0  bdd100k/weather/night 12.3  bdd100k/weather/rain 25.7  bdd100k/weather/snow 29.6  bdd100k/weather/all 30.5
+iter   1100  loss 0.1468  lr 9.76e-04  0.653 s/it  weather {'clear': 411, 'fda': 389}
+iter   1200  loss 0.1483  lr 8.78e-04  0.223 s/it  weather {'clear': 377, 'fda': 423}
+iter   1300  loss 0.1472  lr 7.78e-04  0.210 s/it  weather {'clear': 409, 'fda': 391}
+iter   1400  loss 0.1484  lr 6.78e-04  0.210 s/it  weather {'fda': 406, 'clear': 394}
+iter   1500  loss 0.1480  lr 5.75e-04  0.223 s/it  weather {'fda': 408, 'clear': 392}
+  eval cityscapes/val 67.8  acdc/val/fog 58.3  acdc/val/night 22.9  acdc/val/rain 43.8  acdc/val/snow 42.6  acdc/val/all 42.0  foggy_driving/test/coarse 32.3  foggy_driving/test/fine 37.4  foggy_driving/test/all 36.2  bdd100k/weather/clear 33.8  bdd100k/weather/fog 19.2  bdd100k/weather/night 11.7  bdd100k/weather/rain 24.7  bdd100k/weather/snow 29.3  bdd100k/weather/all 29.9
+iter   1600  loss 0.1475  lr 4.71e-04  0.650 s/it  weather {'clear': 400, 'fda': 400}
+iter   1700  loss 0.1473  lr 3.64e-04  0.210 s/it  weather {'fda': 404, 'clear': 396}
+iter   1800  loss 0.1449  lr 2.53e-04  0.210 s/it  weather {'clear': 402, 'fda': 398}
+iter   1900  loss 0.1475  lr 1.36e-04  0.224 s/it  weather {'clear': 385, 'fda': 415}
+iter   2000  loss 0.1449  lr 2.14e-06  0.210 s/it  weather {'clear': 434, 'fda': 366}
+  eval cityscapes/val 67.7  acdc/val/fog 58.2  acdc/val/night 23.2  acdc/val/rain 43.9  acdc/val/snow 42.5  acdc/val/all 41.9  foggy_driving/test/coarse 32.6  foggy_driving/test/fine 37.7  foggy_driving/test/all 36.3  bdd100k/weather/clear 34.4  bdd100k/weather/fog 19.6  bdd100k/weather/night 11.5  bdd100k/weather/rain 25.4  bdd100k/weather/snow 29.9  bdd100k/weather/all 30.5
+done: best acdc/val/all mIoU 42.3 at iter 1000 -> runs/fda_s3
+== weather_fda_s3  2026-11-05 19:52:22
+run weather_fda_s3: 2975 train crops, weather ['fog', 'night', 'rain', 'snow', 'fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.3115  lr 1.91e-03  0.323 s/it  weather {'snow': 87, 'clear': 410, 'night': 90, 'fog': 63, 'fda': 70, 'rain': 80}
+iter    200  loss 0.2467  lr 1.82e-03  0.209 s/it  weather {'clear': 403, 'snow': 78, 'fog': 90, 'fda': 84, 'rain': 74, 'night': 71}
+iter    300  loss 0.2440  lr 1.73e-03  0.209 s/it  weather {'clear': 381, 'fog': 75, 'fda': 93, 'night': 82, 'snow': 88, 'rain': 81}
+iter    400  loss 0.2269  lr 1.64e-03  0.216 s/it  weather {'clear': 376, 'night': 71, 'fda': 85, 'snow': 86, 'rain': 97, 'fog': 85}
+iter    500  loss 0.2174  lr 1.54e-03  0.209 s/it  weather {'snow': 86, 'clear': 395, 'night': 77, 'fda': 88, 'fog': 83, 'rain': 71}
+  eval cityscapes/val 66.1  acdc/val/fog 56.3  acdc/val/night 23.6  acdc/val/rain 44.5  acdc/val/snow 42.5  acdc/val/all 41.9  foggy_driving/test/coarse 36.5  foggy_driving/test/fine 41.7  foggy_driving/test/all 40.0  bdd100k/weather/clear 36.8  bdd100k/weather/fog 28.3  bdd100k/weather/night 18.1  bdd100k/weather/rain 31.4  bdd100k/weather/snow 32.0  bdd100k/weather/all 33.8
+iter    600  loss 0.2199  lr 1.45e-03  0.670 s/it  weather {'clear': 416, 'rain': 75, 'night': 78, 'fda': 83, 'fog': 86, 'snow': 62}
+iter    700  loss 0.2175  lr 1.36e-03  0.209 s/it  weather {'rain': 75, 'clear': 383, 'fda': 102, 'fog': 84, 'snow': 72, 'night': 84}
+iter    800  loss 0.2034  lr 1.26e-03  0.214 s/it  weather {'clear': 398, 'fog': 80, 'night': 73, 'rain': 76, 'snow': 100, 'fda': 73}
+iter    900  loss 0.2156  lr 1.17e-03  0.209 s/it  weather {'clear': 401, 'rain': 83, 'night': 83, 'snow': 74, 'fog': 89, 'fda': 70}
+iter   1000  loss 0.1986  lr 1.07e-03  0.209 s/it  weather {'fda': 69, 'clear': 425, 'night': 76, 'rain': 81, 'fog': 71, 'snow': 78}
+  eval cityscapes/val 66.3  acdc/val/fog 58.5  acdc/val/night 21.9  acdc/val/rain 46.9  acdc/val/snow 44.0  acdc/val/all 42.5  foggy_driving/test/coarse 38.0  foggy_driving/test/fine 42.7  foggy_driving/test/all 41.9  bdd100k/weather/clear 36.1  bdd100k/weather/fog 27.9  bdd100k/weather/night 17.3  bdd100k/weather/rain 30.8  bdd100k/weather/snow 31.4  bdd100k/weather/all 33.1
+iter   1100  loss 0.1983  lr 9.76e-04  0.654 s/it  weather {'clear': 411, 'fog': 80, 'fda': 98, 'snow': 73, 'rain': 66, 'night': 72}
+iter   1200  loss 0.2025  lr 8.78e-04  0.214 s/it  weather {'clear': 377, 'fda': 81, 'fog': 75, 'rain': 104, 'snow': 75, 'night': 88}
+iter   1300  loss 0.2034  lr 7.78e-04  0.209 s/it  weather {'clear': 409, 'snow': 74, 'fda': 78, 'night': 71, 'fog': 85, 'rain': 83}
+iter   1400  loss 0.1971  lr 6.78e-04  0.209 s/it  weather {'rain': 72, 'clear': 394, 'night': 87, 'fog': 75, 'snow': 88, 'fda': 84}
+iter   1500  loss 0.1959  lr 5.75e-04  0.215 s/it  weather {'rain': 85, 'clear': 392, 'fog': 73, 'fda': 88, 'snow': 84, 'night': 78}
+  eval cityscapes/val 66.5  acdc/val/fog 59.3  acdc/val/night 22.5  acdc/val/rain 46.2  acdc/val/snow 44.2  acdc/val/all 42.8  foggy_driving/test/coarse 35.9  foggy_driving/test/fine 42.0  foggy_driving/test/all 40.7  bdd100k/weather/clear 37.7  bdd100k/weather/fog 28.4  bdd100k/weather/night 18.8  bdd100k/weather/rain 32.1  bdd100k/weather/snow 32.8  bdd100k/weather/all 34.6
+iter   1600  loss 0.2007  lr 4.71e-04  0.655 s/it  weather {'clear': 400, 'rain': 66, 'fog': 71, 'night': 101, 'snow': 86, 'fda': 76}
+iter   1700  loss 0.2005  lr 3.64e-04  0.209 s/it  weather {'rain': 65, 'clear': 396, 'fog': 93, 'fda': 79, 'night': 79, 'snow': 88}
+iter   1800  loss 0.1911  lr 2.53e-04  0.209 s/it  weather {'clear': 402, 'night': 71, 'rain': 78, 'snow': 89, 'fog': 79, 'fda': 81}
+iter   1900  loss 0.1985  lr 1.36e-04  0.218 s/it  weather {'clear': 385, 'fda': 69, 'snow': 86, 'fog': 84, 'rain': 78, 'night': 98}
+iter   2000  loss 0.1914  lr 2.14e-06  0.209 s/it  weather {'clear': 434, 'rain': 66, 'night': 72, 'fog': 78, 'snow': 65, 'fda': 85}
+  eval cityscapes/val 67.0  acdc/val/fog 58.3  acdc/val/night 23.1  acdc/val/rain 46.4  acdc/val/snow 44.0  acdc/val/all 42.9  foggy_driving/test/coarse 36.5  foggy_driving/test/fine 41.3  foggy_driving/test/all 40.5  bdd100k/weather/clear 37.8  bdd100k/weather/fog 27.6  bdd100k/weather/night 18.6  bdd100k/weather/rain 31.9  bdd100k/weather/snow 32.5  bdd100k/weather/all 34.6
+done: best acdc/val/all mIoU 42.9 at iter 2000 -> runs/weather_fda_s3
+== fda_s4  2026-11-05 20:02:37
+run fda_s4: 2975 train crops, weather ['fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.1967  lr 1.91e-03  0.328 s/it  weather {'fda': 384, 'clear': 416}
+iter    200  loss 0.1698  lr 1.82e-03  0.210 s/it  weather {'clear': 416, 'fda': 384}
+iter    300  loss 0.1694  lr 1.73e-03  0.210 s/it  weather {'clear': 397, 'fda': 403}
+iter    400  loss 0.1659  lr 1.64e-03  0.220 s/it  weather {'clear': 380, 'fda': 420}
+iter    500  loss 0.1597  lr 1.54e-03  0.210 s/it  weather {'clear': 394, 'fda': 406}
+  eval cityscapes/val 66.9  acdc/val/fog 56.9  acdc/val/night 21.8  acdc/val/rain 42.7  acdc/val/snow 43.0  acdc/val/all 41.1  foggy_driving/test/coarse 33.2  foggy_driving/test/fine 40.8  foggy_driving/test/all 39.3  bdd100k/weather/clear 33.8  bdd100k/weather/fog 16.6  bdd100k/weather/night 10.8  bdd100k/weather/rain 25.4  bdd100k/weather/snow 29.5  bdd100k/weather/all 30.1
+iter    600  loss 0.1669  lr 1.45e-03  0.669 s/it  weather {'clear': 377, 'fda': 423}
+iter    700  loss 0.1562  lr 1.36e-03  0.210 s/it  weather {'fda': 414, 'clear': 386}
+iter    800  loss 0.1519  lr 1.26e-03  0.219 s/it  weather {'clear': 429, 'fda': 371}
+iter    900  loss 0.1506  lr 1.17e-03  0.210 s/it  weather {'clear': 400, 'fda': 400}
+iter   1000  loss 0.1525  lr 1.07e-03  0.210 s/it  weather {'clear': 388, 'fda': 412}
+  eval cityscapes/val 67.2  acdc/val/fog 58.7  acdc/val/night 21.9  acdc/val/rain 43.4  acdc/val/snow 42.5  acdc/val/all 41.1  foggy_driving/test/coarse 32.7  foggy_driving/test/fine 37.4  foggy_driving/test/all 37.0  bdd100k/weather/clear 34.4  bdd100k/weather/fog 20.7  bdd100k/weather/night 11.2  bdd100k/weather/rain 25.7  bdd100k/weather/snow 29.6  bdd100k/weather/all 30.4
+iter   1100  loss 0.1500  lr 9.76e-04  0.654 s/it  weather {'clear': 410, 'fda': 390}
+iter   1200  loss 0.1465  lr 8.78e-04  0.219 s/it  weather {'fda': 409, 'clear': 391}
+iter   1300  loss 0.1510  lr 7.78e-04  0.210 s/it  weather {'fda': 407, 'clear': 393}
+iter   1400  loss 0.1468  lr 6.78e-04  0.210 s/it  weather {'fda': 403, 'clear': 397}
+iter   1500  loss 0.1481  lr 5.75e-04  0.221 s/it  weather {'clear': 416, 'fda': 384}
+  eval cityscapes/val 68.0  acdc/val/fog 57.9  acdc/val/night 22.1  acdc/val/rain 43.6  acdc/val/snow 42.1  acdc/val/all 41.3  foggy_driving/test/coarse 32.6  foggy_driving/test/fine 37.5  foggy_driving/test/all 37.1  bdd100k/weather/clear 33.4  bdd100k/weather/fog 19.6  bdd100k/weather/night 10.2  bdd100k/weather/rain 24.7  bdd100k/weather/snow 28.9  bdd100k/weather/all 29.6
+iter   1600  loss 0.1438  lr 4.71e-04  0.655 s/it  weather {'fda': 402, 'clear': 398}
+iter   1700  loss 0.1489  lr 3.64e-04  0.210 s/it  weather {'clear': 395, 'fda': 405}
+iter   1800  loss 0.1503  lr 2.53e-04  0.210 s/it  weather {'clear': 384, 'fda': 416}
+iter   1900  loss 0.1456  lr 1.36e-04  0.225 s/it  weather {'fda': 383, 'clear': 417}
+iter   2000  loss 0.1468  lr 2.14e-06  0.210 s/it  weather {'fda': 415, 'clear': 385}
+  eval cityscapes/val 67.9  acdc/val/fog 58.2  acdc/val/night 22.6  acdc/val/rain 43.3  acdc/val/snow 43.1  acdc/val/all 41.4  foggy_driving/test/coarse 32.9  foggy_driving/test/fine 38.0  foggy_driving/test/all 37.3  bdd100k/weather/clear 34.1  bdd100k/weather/fog 16.2  bdd100k/weather/night 10.8  bdd100k/weather/rain 25.0  bdd100k/weather/snow 29.4  bdd100k/weather/all 30.2
+done: best acdc/val/all mIoU 41.4 at iter 2000 -> runs/fda_s4
+== weather_fda_s4  2026-11-05 20:12:55
+run weather_fda_s4: 2975 train crops, weather ['fog', 'night', 'rain', 'snow', 'fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.3265  lr 1.91e-03  0.323 s/it  weather {'fog': 70, 'clear': 416, 'rain': 69, 'night': 84, 'snow': 84, 'fda': 77}
+iter    200  loss 0.2425  lr 1.82e-03  0.209 s/it  weather {'clear': 416, 'fda': 68, 'night': 85, 'rain': 62, 'snow': 84, 'fog': 85}
+iter    300  loss 0.2370  lr 1.73e-03  0.209 s/it  weather {'clear': 397, 'night': 83, 'rain': 81, 'fog': 69, 'snow': 88, 'fda': 82}
+iter    400  loss 0.2349  lr 1.64e-03  0.215 s/it  weather {'clear': 380, 'rain': 68, 'night': 84, 'snow': 92, 'fog': 88, 'fda': 88}
+iter    500  loss 0.2248  lr 1.54e-03  0.209 s/it  weather {'clear': 394, 'night': 84, 'rain': 72, 'fda': 94, 'snow': 72, 'fog': 84}
+  eval cityscapes/val 65.6  acdc/val/fog 54.9  acdc/val/night 20.9  acdc/val/rain 44.0  acdc/val/snow 41.8  acdc/val/all 40.4  foggy_driving/test/coarse 36.9  foggy_driving/test/fine 42.8  foggy_driving/test/all 41.7  bdd100k/weather/clear 37.4  bdd100k/weather/fog 29.5  bdd100k/weather/night 17.8  bdd100k/weather/rain 32.2  bdd100k/weather/snow 32.9  bdd100k/weather/all 34.3
+iter    600  loss 0.2294  lr 1.45e-03  0.670 s/it  weather {'clear': 377, 'rain': 85, 'fda': 97, 'fog': 76, 'night': 90, 'snow': 75}
+iter    700  loss 0.2155  lr 1.36e-03  0.209 s/it  weather {'night': 89, 'clear': 386, 'rain': 89, 'fog': 75, 'snow': 81, 'fda': 80}
+iter    800  loss 0.2035  lr 1.26e-03  0.216 s/it  weather {'clear': 429, 'snow': 72, 'fda': 88, 'fog': 77, 'rain': 58, 'night': 76}
+iter    900  loss 0.2089  lr 1.17e-03  0.209 s/it  weather {'clear': 400, 'fog': 79, 'snow': 82, 'fda': 85, 'night': 85, 'rain': 69}
+iter   1000  loss 0.2097  lr 1.07e-03  0.209 s/it  weather {'clear': 388, 'rain': 87, 'fog': 93, 'snow': 89, 'fda': 70, 'night': 73}
+  eval cityscapes/val 65.9  acdc/val/fog 58.3  acdc/val/night 23.2  acdc/val/rain 47.0  acdc/val/snow 45.1  acdc/val/all 43.7  foggy_driving/test/coarse 36.6  foggy_driving/test/fine 41.2  foggy_driving/test/all 40.5  bdd100k/weather/clear 38.8  bdd100k/weather/fog 27.8  bdd100k/weather/night 17.9  bdd100k/weather/rain 33.2  bdd100k/weather/snow 33.5  bdd100k/weather/all 35.6
+iter   1100  loss 0.2011  lr 9.76e-04  0.653 s/it  weather {'clear': 410, 'rain': 87, 'snow': 77, 'fog': 79, 'night': 78, 'fda': 69}
+iter   1200  loss 0.2039  lr 8.78e-04  0.215 s/it  weather {'night': 85, 'fda': 74, 'rain': 90, 'clear': 391, 'fog': 83, 'snow': 77}
+iter   1300  loss 0.1980  lr 7.78e-04  0.209 s/it  weather {'fda': 75, 'fog': 72, 'clear': 393, 'night': 85, 'snow': 86, 'rain': 89}
+iter   1400  loss 0.2042  lr 6.78e-04  0.209 s/it  weather {'snow': 87, 'clear': 397, 'fog': 85, 'night': 70, 'fda': 77, 'rain': 84}
+iter   1500  loss 0.2035  lr 5.75e-04  0.216 s/it  weather {'clear': 416, 'rain': 78, 'fda': 74, 'night': 79, 'snow': 80, 'fog': 73}
+  eval cityscapes/val 66.7  acdc/val/fog 57.7  acdc/val/night 22.4  acdc/val/rain 47.2  acdc/val/snow 42.9  acdc/val/all 42.5  foggy_driving/test/coarse 37.0  foggy_driving/test/fine 42.0  foggy_driving/test/all 41.2  bdd100k/weather/clear 37.7  bdd100k/weather/fog 27.4  bdd100k/weather/night 17.9  bdd100k/weather/rain 31.9  bdd100k/weather/snow 32.6  bdd100k/weather/all 34.5
+iter   1600  loss 0.1957  lr 4.71e-04  0.651 s/it  weather {'rain': 98, 'snow': 77, 'clear': 398, 'night': 81, 'fda': 68, 'fog': 78}
+iter   1700  loss 0.1956  lr 3.64e-04  0.209 s/it  weather {'clear': 395, 'night': 89, 'snow': 86, 'fda': 72, 'fog': 71, 'rain': 87}
+iter   1800  loss 0.2032  lr 2.53e-04  0.209 s/it  weather {'clear': 384, 'snow': 92, 'fog': 84, 'rain': 88, 'night': 89, 'fda': 63}
+iter   1900  loss 0.1954  lr 1.36e-04  0.216 s/it  weather {'rain': 83, 'snow': 82, 'clear': 417, 'fog': 81, 'night': 66, 'fda': 71}
+iter   2000  loss 0.1927  lr 2.14e-06  0.209 s/it  weather {'fda': 77, 'snow': 85, 'fog': 77, 'clear': 385, 'night': 85, 'rain': 91}
+  eval cityscapes/val 66.5  acdc/val/fog 58.1  acdc/val/night 22.6  acdc/val/rain 46.0  acdc/val/snow 42.7  acdc/val/all 42.1  foggy_driving/test/coarse 38.1  foggy_driving/test/fine 41.3  foggy_driving/test/all 40.8  bdd100k/weather/clear 38.3  bdd100k/weather/fog 26.1  bdd100k/weather/night 17.9  bdd100k/weather/rain 32.7  bdd100k/weather/snow 32.9  bdd100k/weather/all 35.1
+done: best acdc/val/all mIoU 43.7 at iter 1000 -> runs/weather_fda_s4
+== batch finished 2026-11-05 20:23:09
+== Foggy Driving half size 20:23:09
+source: already evaluated
+fda_s0 (step 2000): foggy_driving/test/coarse@half 34.7  foggy_driving/test/fine@half 41.3  foggy_driving/test/all@half 40.0
+fda_s1 (step 2000): foggy_driving/test/coarse@half 35.0  foggy_driving/test/fine@half 41.9  foggy_driving/test/all@half 40.4
+fda_s2 (step 2000): foggy_driving/test/coarse@half 34.7  foggy_driving/test/fine@half 41.2  foggy_driving/test/all@half 39.8
+fda_s3 (step 2000): foggy_driving/test/coarse@half 34.3  foggy_driving/test/fine@half 41.9  foggy_driving/test/all@half 40.0
+fda_s4 (step 2000): foggy_driving/test/coarse@half 35.2  foggy_driving/test/fine@half 41.3  foggy_driving/test/all@half 39.7
+only_fog_fixed_s0: already evaluated
+only_fog_light_fixed_s0: already evaluated
+only_fog_light_s0: already evaluated
+only_fog_s0: already evaluated
+only_night_s0: already evaluated
+only_night_simple_s0: already evaluated
+only_rain_s0: already evaluated
+only_snow_s0: already evaluated
+plain_s0: already evaluated
+plain_s1: already evaluated
+plain_s2: already evaluated
+plain_s3: already evaluated
+plain_s4: already evaluated
+weather_fda_s0 (step 2000): foggy_driving/test/coarse@half 35.3  foggy_driving/test/fine@half 42.4  foggy_driving/test/all@half 41.0
+weather_fda_s1 (step 2000): foggy_driving/test/coarse@half 34.9  foggy_driving/test/fine@half 42.7  foggy_driving/test/all@half 40.9
+weather_fda_s2 (step 2000): foggy_driving/test/coarse@half 34.7  foggy_driving/test/fine@half 42.1  foggy_driving/test/all@half 40.4
+weather_fda_s3 (step 2000): foggy_driving/test/coarse@half 35.4  foggy_driving/test/fine@half 42.5  foggy_driving/test/all@half 41.3
+weather_fda_s4 (step 2000): foggy_driving/test/coarse@half 36.1  foggy_driving/test/fine@half 41.1  foggy_driving/test/all@half 40.2
+weather_fixed_s0: already evaluated
+weather_fixed_s1: already evaluated
+weather_fixed_s2: already evaluated
+weather_fixed_s3: already evaluated
+weather_fixed_s4: already evaluated
+weather_s0: already evaluated
+weather_s1: already evaluated
+weather_s2: already evaluated
+== ACDC full size 20:23:26
+source: already evaluated
+fda_s0 (step 2000): acdc/val/fog@full 41.5  acdc/val/night@full 16.3  acdc/val/rain@full 37.5  acdc/val/snow@full 31.6  acdc/val/all@full 31.6
+fda_s1 (step 2000): acdc/val/fog@full 44.3  acdc/val/night@full 16.0  acdc/val/rain@full 39.5  acdc/val/snow@full 34.2  acdc/val/all@full 33.2
+fda_s2 (step 2000): acdc/val/fog@full 41.5  acdc/val/night@full 14.6  acdc/val/rain@full 38.0  acdc/val/snow@full 32.3  acdc/val/all@full 31.5
+fda_s3 (step 2000): acdc/val/fog@full 41.2  acdc/val/night@full 15.2  acdc/val/rain@full 37.3  acdc/val/snow@full 32.0  acdc/val/all@full 31.2
+fda_s4 (step 2000): acdc/val/fog@full 41.2  acdc/val/night@full 15.1  acdc/val/rain@full 38.7  acdc/val/snow@full 33.4  acdc/val/all@full 32.1
+only_fog_fixed_s0: already evaluated
+only_fog_light_fixed_s0: already evaluated
+only_fog_light_s0: already evaluated
+only_fog_s0: already evaluated
+only_night_s0: already evaluated
+only_night_simple_s0: already evaluated
+only_rain_s0: already evaluated
+only_snow_s0: already evaluated
+plain_s0: already evaluated
+plain_s1: already evaluated
+plain_s2: already evaluated
+plain_s3: already evaluated
+plain_s4: already evaluated
+weather_fda_s0 (step 2000): acdc/val/fog@full 45.1  acdc/val/night@full 19.6  acdc/val/rain@full 39.9  acdc/val/snow@full 36.6  acdc/val/all@full 35.0
+weather_fda_s1 (step 2000): acdc/val/fog@full 47.0  acdc/val/night@full 18.9  acdc/val/rain@full 41.8  acdc/val/snow@full 37.2  acdc/val/all@full 35.8
+weather_fda_s2 (step 2000): acdc/val/fog@full 47.7  acdc/val/night@full 19.7  acdc/val/rain@full 41.2  acdc/val/snow@full 37.1  acdc/val/all@full 35.8
+weather_fda_s3 (step 2000): acdc/val/fog@full 44.7  acdc/val/night@full 18.9  acdc/val/rain@full 40.3  acdc/val/snow@full 37.4  acdc/val/all@full 35.0
+weather_fda_s4 (step 2000): acdc/val/fog@full 47.2  acdc/val/night@full 17.9  acdc/val/rain@full 41.7  acdc/val/snow@full 37.6  acdc/val/all@full 36.2
+weather_fixed_s0: already evaluated
+weather_fixed_s1: already evaluated
+weather_fixed_s2: already evaluated
+weather_fixed_s3: already evaluated
+weather_fixed_s4: already evaluated
+weather_s0: already evaluated
+weather_s1: already evaluated
+weather_s2: already evaluated
+== summary 20:26:27
+| Run | Steps | Cityscapes val | Foggy Driving all | FD fine | FD coarse | FD safety | FD all, half size | BDD night | BDD rain | BDD snow | BDD clear | ACDC val all | ACDC fog | ACDC night | ACDC rain | ACDC snow | ACDC safety | ACDC all, full size | ACDC fog, full | ACDC night, full | ACDC rain, full | ACDC snow, full |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| source | 0 | 66.0 | 37.7 | 37.5 | 33.4 | 49.6 | 34.9 | 6.5 | 22.2 | 24.2 | 29.0 | 33.4 | 48.2 | 15.6 | 38.2 | 31.9 | 35.6 | 30.3 | 42.9 | 11.5 | 36.8 | 28.7 |
+| plain | 2000 | 68.9 ± 0.2 (5) | 35.2 ± 0.4 (5) | 33.1 ± 0.6 (5) | 33.8 ± 0.6 (5) | 45.9 ± 0.6 (5) | 36.5 ± 0.2 (5) | 10.4 ± 0.7 (5) | 25.1 ± 0.7 (5) | 28.3 ± 0.5 (5) | 33.6 ± 0.5 (5) | 35.6 ± 0.7 (5) | 50.5 ± 0.9 (5) | 15.9 ± 0.4 (5) | 38.9 ± 0.6 (5) | 36.2 ± 1.0 (5) | 35.8 ± 0.4 (5) | 29.7 ± 1.0 (5) | 41.0 ± 1.4 (5) | 10.8 ± 0.3 (5) | 37.2 ± 1.7 (5) | 29.1 ± 0.9 (5) |
+| weather | 2000 | 66.5 ± 0.1 (3) | 38.2 ± 0.8 (3) | 39.9 ± 0.7 (3) | 33.5 ± 0.9 (3) | 50.9 ± 0.9 (3) | 37.8 ± 0.3 (3) | 16.4 ± 0.2 (3) | 29.6 ± 0.9 (3) | 30.2 ± 0.4 (3) | 35.9 ± 0.3 (3) | 37.3 ± 0.8 (3) | 52.2 ± 1.4 (3) | 18.5 ± 0.2 (3) | 41.7 ± 1.6 (3) | 36.8 ± 0.5 (3) | 39.8 ± 1.9 (3) | 31.9 ± 1.5 (3) | 43.8 ± 3.3 (3) | 14.7 ± 0.6 (3) | 36.1 ± 1.2 (3) | 32.7 ± 2.0 (3) |
+| weather_fixed | 2000 | 66.4 ± 0.1 (5) | 37.6 ± 0.5 (5) | 39.3 ± 0.7 (5) | 33.0 ± 1.2 (5) | 50.5 ± 1.2 (5) | 37.6 ± 0.4 (5) | 16.0 ± 0.7 (5) | 29.3 ± 0.5 (5) | 30.1 ± 0.4 (5) | 35.8 ± 0.4 (5) | 37.1 ± 0.7 (5) | 52.0 ± 1.5 (5) | 18.3 ± 0.2 (5) | 41.2 ± 1.4 (5) | 36.6 ± 0.6 (5) | 39.3 ± 1.9 (5) | 31.5 ± 1.1 (5) | 43.2 ± 2.1 (5) | 14.7 ± 0.6 (5) | 35.2 ± 1.3 (5) | 32.6 ± 1.5 (5) |
+| fda | 2000 | 67.8 ± 0.1 (5) | 37.6 ± 0.9 (5) | 38.8 ± 1.0 (5) | 33.1 ± 0.6 (5) | 49.4 ± 0.9 (5) | 40.0 ± 0.3 (5) | 11.4 ± 0.7 (5) | 25.4 ± 0.7 (5) | 29.6 ± 0.6 (5) | 34.2 ± 0.6 (5) | 41.9 ± 0.6 (5) | 58.6 ± 0.7 (5) | 23.1 ± 0.6 (5) | 43.6 ± 0.3 (5) | 43.1 ± 0.7 (5) | 44.7 ± 0.3 (5) | 31.9 ± 0.8 (5) | 41.9 ± 1.3 (5) | 15.4 ± 0.7 (5) | 38.2 ± 0.9 (5) | 32.7 ± 1.1 (5) |
+| weather_fda | 2000 | 66.8 ± 0.3 (5) | 40.1 ± 0.8 (5) | 41.7 ± 0.9 (5) | 35.4 ± 2.0 (5) | 53.4 ± 0.5 (5) | 40.8 ± 0.4 (5) | 18.2 ± 0.4 (5) | 31.9 ± 0.6 (5) | 32.5 ± 0.6 (5) | 37.8 ± 0.5 (5) | 42.4 ± 0.7 (5) | 57.5 ± 1.1 (5) | 23.1 ± 0.5 (5) | 45.8 ± 0.9 (5) | 43.3 ± 0.7 (5) | 44.1 ± 0.9 (5) | 35.6 ± 0.5 (5) | 46.3 ± 1.4 (5) | 19.0 ± 0.7 (5) | 41.0 ± 0.8 (5) | 37.2 ± 0.4 (5) |
+| only_fog | 2000 | 67.2 | 33.1 | 33.2 | 28.8 | 47.0 | 35.5 | 5.2 | 15.5 | 21.6 | 27.0 | 32.9 | 47.1 | 14.2 | 36.5 | 32.9 | 36.1 | 24.5 | 33.5 | 9.7 | 29.4 | 24.4 |
+| only_fog_fixed | 2000 | 67.3 | 32.3 | 32.3 | 27.9 | 47.1 | 35.0 | 4.4 | 14.9 | 20.4 | 25.7 | 32.3 | 46.6 | 14.3 | 35.2 | 32.1 | 35.6 | 24.4 | 33.8 | 10.1 | 28.5 | 24.3 |
+| only_fog_light | 2000 | 67.4 | 32.7 | 32.6 | 28.2 | 47.6 | 35.8 | 4.7 | 15.5 | 22.0 | 27.2 | 32.8 | 47.5 | 13.4 | 36.0 | 32.7 | 36.3 | 24.5 | 33.9 | 9.6 | 29.4 | 24.7 |
+| only_fog_light_fixed | 2000 | 67.5 | 32.7 | 32.6 | 28.5 | 46.9 | 35.6 | 4.8 | 16.3 | 22.7 | 28.0 | 32.9 | 48.0 | 14.2 | 36.1 | 32.4 | 35.5 | 24.6 | 33.4 | 10.6 | 29.3 | 25.1 |
+| only_night | 2000 | 66.0 | 36.0 | 34.5 | 34.8 | 46.0 | 36.7 | 12.8 | 27.5 | 29.0 | 34.6 | 32.4 | 47.6 | 13.8 | 37.0 | 33.5 | 31.5 | 28.1 | 39.4 | 10.7 | 32.7 | 29.3 |
+| only_night_simple | 2000 | 66.4 | 35.1 | 35.0 | 31.6 | 44.8 | 36.1 | 13.9 | 28.7 | 28.9 | 34.3 | 30.9 | 45.7 | 12.6 | 36.2 | 32.0 | 28.2 | 26.1 | 34.9 | 9.8 | 31.5 | 25.8 |
+| only_rain | 2000 | 66.8 | 37.7 | 38.5 | 32.5 | 47.6 | 37.6 | 14.6 | 27.8 | 28.5 | 34.0 | 37.3 | 53.5 | 18.1 | 38.6 | 37.4 | 37.0 | 34.0 | 48.6 | 15.0 | 39.0 | 34.7 |
+| only_snow | 2000 | 68.1 | 35.8 | 34.8 | 32.6 | 47.2 | 36.9 | 10.0 | 25.2 | 28.3 | 33.0 | 36.4 | 49.9 | 15.8 | 39.0 | 38.6 | 35.4 | 30.4 | 42.2 | 11.6 | 36.3 | 31.3 |
+
+wrote results/summary.md
+== finished 2026-11-05 20:26:27

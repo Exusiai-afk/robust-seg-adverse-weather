@@ -1,0 +1,36 @@
+{
+ "name": "fda_s3",
+ "data": "~/datasets/prepared",
+ "model": "vainf_deeplabv3plus_mbv2",
+ "init": "/home/minghao/checkpoints/vainf_deeplabv3plus_mbv2_cityscapes_os16_state.pth",
+ "resume": null,
+ "weather": [
+  "fda"
+ ],
+ "weather_p": 0.5,
+ "fog_beta": [
+  0.005,
+  0.04
+ ],
+ "fda_targets": "acdc:train",
+ "fda_beta": [
+  0.005,
+  0.02
+ ],
+ "iters": 2000,
+ "batch": 8,
+ "crop": 512,
+ "lr": 0.002,
+ "momentum": 0.9,
+ "weight_decay": 0.0001,
+ "freeze_bn": false,
+ "precision": "fp32",
+ "eval_every": 500,
+ "eval_sets": null,
+ "log_every": 100,
+ "workers": 10,
+ "seed": 3,
+ "time_limit": null,
+ "device": "cuda",
+ "runs": "runs"
+}

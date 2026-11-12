@@ -1,0 +1,83 @@
+#!/bin/bash
+# Experiment batch (2026-11-01): 2000-step fine-tunes of VainF from its Cityscapes weights.
+#
+#   bash run_experiments.sh            # from WSL; safe to rerun: finished runs are skipped,
+#                                      # interrupted ones resume from their last.pth
+#
+# 1. Main comparison, 3 seeds: no weather vs all four effects (p = 0.5).
+# 2. One effect at a time (p = 0.5), seed 0, including night_simple for the night ablation.
+# Each run evaluates every 500 steps on Cityscapes val and every prepared adverse set.
+# summarize_runs.py reports the final (2000-step) evaluation, not best.pth.
+set -u
+cd "$(dirname "$0")"
+source ~/venvs/rocm72/bin/activate
+export HSA_ENABLE_DXG_DETECTION=1
+
+ITERS=2000
+run() {  # run NAME [train.py options...]
+  local name=$1; shift
+  if [ -f "runs/$name/done" ]; then echo "== skip $name (done)"; return; fi
+  echo "== $name  $(date '+%F %T')"
+  if [ -f "runs/$name/last.pth" ]; then
+    python -u train.py --resume "runs/$name/last.pth" --iters "$ITERS"
+  else
+    python -u train.py --name "$name" --iters "$ITERS" --eval-every 500 --log-every 100 "$@"
+  fi && touch "runs/$name/done"
+}
+
+for s in 0 1 2; do
+  run "plain_s$s"   --weather none --seed "$s"
+  run "weather_s$s" --weather fog night rain snow --seed "$s"
+done
+for e in fog night rain snow night_simple; do
+  run "only_${e}_s0" --weather "$e" --seed 0
+done
+# 3. Follow-up: fog alone hurt every adverse set; retry with lighter fog (Foggy Cityscapes range).
+run "only_fog_light_s0" --weather fog --fog-beta 0.005 0.02 --seed 0
+# 4. The cause was a depth bug: unmeasured top/bottom rows were set to 1000 m, so fog hid
+#    labelled buildings and road completely. Runs above used the old depth maps
+#    (kept as cityscapes/*/depth_rowbug); these use the fixed ones.
+run "only_fog_fixed_s0" --weather fog --seed 0
+run "only_fog_light_fixed_s0" --weather fog --fog-beta 0.005 0.02 --seed 0
+# 5. The main weather comparison again on the fixed depth (fog and night use depth).
+for s in 0 1 2; do
+  run "weather_fixed_s$s" --weather fog night rain snow --seed "$s"
+done
+# 6. Two more seeds on the main comparison (5 in total): with 3, most ACDC gains had p > 0.05.
+for s in 3 4; do
+  run "plain_s$s"         --weather none --seed "$s"
+  run "weather_fixed_s$s" --weather fog night rain snow --seed "$s"
+done
+# 7. FDA with unlabeled ACDC train images as targets, alone and next to the synthetic effects.
+for s in 0 1 2 3 4; do
+  run "fda_s$s"         --weather fda --fda-targets acdc:train --seed "$s"
+  run "weather_fda_s$s" --weather fog night rain snow fda --fda-targets acdc:train --seed "$s"
+done
+# 8. What does FDA fix? Copy only the target's mean colour (beta 0), or copy ACDC's clear-weather
+#    references (the same camera, without the weather).
+for s in 0 1 2; do
+  run "fda_mean_s$s" --weather fda --fda-beta 0 0 --seed "$s"
+  run "fda_ref_s$s"  --weather fda --fda-targets acdc:train:ref --seed "$s"
+done
+# 9. Does the FDA gain need ACDC at all? Ordinary colour jitter, with no target images, as VainF
+#    used for the weights we start from.
+for s in 0 1 2; do
+  run "jitter_s$s" --weather jitter --seed "$s"
+done
+# 10. Self-training, one round. Each weather_fda seed labels ACDC train; its student restarts from
+#     VainF's weights with half of each batch pseudo-labelled. st_unseen leaves out the recordings
+#     that also appear in ACDC val; st_all uses all 1600 images.
+for s in 0 1 2 3 4; do
+  labels=~/datasets/pseudo/weather_fda_s$s
+  [ -f "$labels/meta.json" ] || python -u pseudo_labels.py --run "runs/weather_fda_s$s" --out "$labels" || exit 1
+  run "st_unseen_s$s" --weather fog night rain snow fda --pseudo "$labels" --pseudo-unseen --seed "$s"
+  run "st_all_s$s"    --weather fog night rain snow fda --pseudo "$labels" --seed "$s"
+done
+# 11. Control for section 10: the teacher through the same mixed batches at learning rate 0, so that
+#     only its BatchNorm statistics move.
+ITERS=200
+for s in 0 1 2 3 4; do
+  run "bn_mix_s$s" --weather fog night rain snow fda --pseudo ~/datasets/pseudo/weather_fda_s$s --pseudo-unseen \
+      --init "runs/weather_fda_s$s/last.pth" --lr 0 --seed "$s"
+done
+echo "== batch finished $(date '+%F %T')"
