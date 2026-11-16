@@ -27,6 +27,41 @@ Setup notes:
 
 ---
 
+## 2026-11-16 — Control: the same mixed batches without the pseudo-label loss
+
+Run on: local RX 9070, fp32. Scripts: `train.py --pseudo-weight 0`, `run_experiments.sh` section 13,
+`evaluate_runs.py`. Results: `runs/mix_nolabel_s{0..4}`, console output in
+`runs/batch_2026-11-16_mix_nolabel.log`.
+
+**Question.** `st_unseen` gains +2.1 on ACDC over its teacher `weather_fda`. `bn_mix` showed that new
+BatchNorm statistics on fixed weights do not explain it, but left one thing open: does a student that
+only *sees* the ACDC crops during training, with no loss on them, get the gain as well?
+
+**Setup, fixed before training.**
+
+- `mix_nolabel_s{0..4}`: exactly `st_unseen` (VainF's weights, 2000 steps, 4 Cityscapes + 4 ACDC crops per
+  batch, the same 936 images, augmentation and seeds), with `--pseudo-weight 0`. The loss is
+  (source + 0 × target) / 2, so the Cityscapes gradient is the same as in `st_unseen`, and the ACDC crops
+  act only through the BatchNorm batch statistics.
+- Check before the runs: with weight 0, two 3-step runs given the pseudo-labels of different teachers end
+  with identical weights (max difference 0); weight 1 differs. `check_train.py` passes.
+
+**How we will read it, fixed before training.** All on ACDC val, all conditions, half size, paired over
+the 5 seeds, α = 0.05. G is the gain of `st_unseen` over `weather_fda` (+2.1), C the gain of `mix_nolabel`
+over `weather_fda`.
+
+| Result | Reading |
+| --- | --- |
+| `st_unseen` − `mix_nolabel` > 0 with p < 0.05, and C under half of G | The gain needs the pseudo-label loss |
+| `st_unseen` − `mix_nolabel` > 0 with p < 0.05, and C at least half of G | Mixed batches give most of it; pseudo-labels add the rest |
+| p ≥ 0.05 | No measurable effect of the pseudo-label loss beyond mixed batches |
+
+Everything else is descriptive.
+
+**Results.** Pending.
+
+---
+
 ## 2026-11-16 — Reference-guided pseudo-labels: a small loss at night, not a gain
 
 Run on: local RX 9070, fp32. Scripts: `ref_guided.py`, `score_pseudo.py`, `run_experiments.sh` section 12,

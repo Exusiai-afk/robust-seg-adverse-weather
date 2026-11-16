@@ -54,6 +54,9 @@ def parse_args(argv=None):
                     help="folder from pseudo_labels.py: half of each batch becomes ACDC train crops with these labels")
     ap.add_argument("--pseudo-unseen", action="store_true",
                     help="with --pseudo: leave out every recording that also appears in ACDC val")
+    ap.add_argument("--pseudo-weight", type=float, default=1.0,
+                    help="with --pseudo: weight of the pseudo-label loss. 0 is the control: the ACDC crops still "
+                         "pass through the network (BatchNorm sees them) but give no gradient")
     ap.add_argument("--iters", type=int, default=2000)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--crop", type=int, default=512)
@@ -237,7 +240,7 @@ def main(argv=None):
             loss = cross_entropy(out_all[:n_source], label[:n_source])
             if target is not None:
                 target_loss = cross_entropy(out_all[n_source:], label[n_source:])
-                loss = (loss + target_loss) / 2
+                loss = (loss + getattr(args, "pseudo_weight", 1.0) * target_loss) / 2
                 target_sum += target_loss.item()
         if not math.isfinite(loss.item()):
             raise RuntimeError(f"loss is {loss.item()} at iter {it}; stopping")

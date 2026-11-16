@@ -88,4 +88,9 @@ for s in 0 1 2 3 4; do
   [ -f "$labels/meta.json" ] || python -u ref_guided.py --run "runs/weather_fda_s$s"       --base ~/datasets/pseudo/weather_fda_s$s --out "$labels" --filled-out "${labels}_filled" || exit 1
   run "st_ref_unseen_s$s" --weather fog night rain snow fda --pseudo "$labels" --pseudo-unseen --seed "$s"
 done
+# 13. Control for section 10: st_unseen with the pseudo-label loss switched off, so the ACDC crops only pass
+#     through the network (BatchNorm batch statistics) while the weights learn from Cityscapes alone.
+for s in 0 1 2 3 4; do
+  run "mix_nolabel_s$s" --weather fog night rain snow fda --pseudo ~/datasets/pseudo/weather_fda_s$s --pseudo-unseen       --pseudo-weight 0 --seed "$s"
+done
 echo "== batch finished $(date '+%F %T')"
