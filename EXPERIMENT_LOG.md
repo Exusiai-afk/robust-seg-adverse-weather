@@ -27,6 +27,81 @@ Setup notes:
 
 ---
 
+## 2026-11-16 — Reference-guided pseudo-labels: a small loss at night, not a gain
+
+Run on: local RX 9070, fp32. Scripts: `ref_guided.py`, `score_pseudo.py`, `run_experiments.sh` section 12,
+`evaluate_runs.py`. Results: `runs/st_ref_unseen_s{0..4}`, `results/pseudo_quality_ref.json`,
+`results/pseudo_quality_ref_filled.json`, console output in `runs/batch_2026-11-16_ref_guided.log`.
+
+**Result.** Filling ignored pseudo-label pixels from the clear-weather reference photo lowers ACDC night
+from 23.54 to 23.25 (−0.29, paired p = 0.022, all 5 seeds lose). By the reading rule fixed in
+`REF_GUIDED_PLAN.md` before training, this is the third row: misaligned reference labels hurt. The loss is
+small, and no test set shows a gain.
+
+**Question, setup and reading rule.** As written in `REF_GUIDED_PLAN.md` (Qingyuan, 2026-11-13), run
+unchanged: mode `guard`, SIFT + RANSAC homography with at least 20 inliers, static classes only, the
+per-class thresholds of the base labels, student as `st_unseen`. Primary test: `st_ref_unseen` −
+`st_unseen` on ACDC val night at half size, paired over 5 seeds, α = 0.05.
+
+**Open points of the plan, checked on the real data before training.**
+
+- Image and reference have the same size (960×540) in `~/datasets/prepared`.
+- The bonnet is a thin strip at the very bottom of ACDC frames; masking 15% is conservative. Kept.
+- Pairs with at least 20 inliers: 684 of 1600; night 79 of 400. The count does not depend on the seed.
+
+**Step 1, no training.** Mean of the 5 teachers. Accuracy is measured with ACDC train labels, a diagnostic
+only: nothing was chosen from it.
+
+| Condition | Pairs aligned | Coverage, base → filled (%) | Accuracy of filled pixels (%) | Accuracy of base labels (%) |
+| --- | --- | --- | --- | --- |
+| Night | 79 / 400 | 66.0 → 68.8 | 87.7 | 83.1 |
+| Fog | 160 / 400 | 63.3 → 67.8 | 80.7 | 95.1 |
+| Rain | 294 / 400 | 75.0 → 82.0 | 77.5 | 97.3 |
+| Snow | 151 / 400 | 68.2 → 72.5 | 77.7 | 94.1 |
+| All | 684 / 1600 | 68.1 → 72.8 | 79.8 | 92.6 |
+
+Filled pixels by class (seed 0): sky 37%, vegetation 23%, building 21%, road 19%. Sky is the most
+accurate filled class in every condition; road in fog is the least.
+
+**Step 2, training.** mIoU (%), mean ± std over 5 seeds, final checkpoint. Difference is `st_ref_unseen` −
+`st_unseen`, paired t-test. Only the first row is a planned test; the others are descriptive.
+
+| Test set | `st_unseen` | `st_ref_unseen` | Difference | p | Seeds that lose |
+| --- | --- | --- | --- | --- | --- |
+| **ACDC night, half size (primary)** | 23.54 ± 0.71 | 23.25 ± 0.61 | −0.29 | 0.022 | 5 |
+| ACDC all | 44.48 ± 0.23 | 44.16 ± 0.29 | −0.33 | 0.055 | 5 |
+| ACDC fog | 59.86 ± 0.54 | 59.72 ± 0.51 | −0.14 | 0.60 | 2 |
+| ACDC rain | 46.51 ± 0.35 | 45.91 ± 0.54 | −0.60 | 0.10 | 5 |
+| ACDC snow | 46.79 ± 0.66 | 46.36 ± 0.59 | −0.43 | 0.002 | 5 |
+| ACDC all, full size | 39.19 ± 1.10 | 38.88 ± 1.19 | −0.31 | 0.15 | 5 |
+| ACDC night, full size | 19.88 ± 0.56 | 19.38 ± 0.55 | −0.50 | 0.006 | 5 |
+| Foggy Driving | 42.08 ± 1.10 | 42.06 ± 1.13 | −0.02 | 0.92 | 3 |
+| BDD100K night | 18.65 ± 0.37 | 18.81 ± 0.40 | +0.17 | 0.37 | 1 |
+| BDD100K rain | 32.92 ± 0.35 | 32.80 ± 0.56 | −0.12 | 0.51 | 4 |
+| BDD100K snow | 33.42 ± 0.28 | 33.19 ± 0.28 | −0.23 | 0.29 | 3 |
+| Cityscapes val | 66.70 ± 0.16 | 66.50 ± 0.26 | −0.19 | 0.12 | 4 |
+
+**Conclusion.**
+
+- Homography-level reference guidance does not help, at night or elsewhere. The effect is a consistent
+  loss of 0.1–0.6 on ACDC and nothing measurable outside it.
+- Step 1 is consistent with this. At night only a fifth of the pairs align and coverage rises by 2.8
+  points. In fog, rain and snow the filled pixels are 14–20 points less accurate than the base labels,
+  so filling adds label noise. What does not fit: the night fill is more accurate than the night base
+  labels (87.7 against 83.1), yet night still loses. The student trains on all four conditions at once,
+  so the noisier fog, rain and snow fill may be what costs night; this run cannot separate the two.
+- For the report: a negative result for our own idea, with the cause measured before training
+  (alignment rate and filled-pixel accuracy).
+
+### Open
+
+- [ ] Not run: modes `fill` and `agree`, and a night-only fill. Any of these would be a new experiment
+  with its own reading rule, not a rescue of this one.
+- [ ] Decide with Qingyuan whether to stop here or try a stricter alignment (more inliers, a
+  per-pixel consistency check), given the poster date.
+
+---
+
 ## 2026-11-06 — Self-training on unlabeled ACDC images
 
 Run on: local RX 9070, fp32. Scripts: `pseudo_labels.py`, `train.py --pseudo`, `score_pseudo.py`.

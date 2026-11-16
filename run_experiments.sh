@@ -80,4 +80,12 @@ for s in 0 1 2 3 4; do
   run "bn_mix_s$s" --weather fog night rain snow fda --pseudo ~/datasets/pseudo/weather_fda_s$s --pseudo-unseen \
       --init "runs/weather_fda_s$s/last.pth" --lr 0 --seed "$s"
 done
+# 12. Reference-guided pseudo-labels (REF_GUIDED_PLAN.md): as st_unseen, but pixels the pseudo-labels left
+#     ignored are filled from the teacher's labels on ACDC's clear-weather photo (ref_guided.py, mode guard).
+ITERS=2000
+for s in 0 1 2 3 4; do
+  labels=~/datasets/pseudo/weather_fda_s${s}_ref
+  [ -f "$labels/meta.json" ] || python -u ref_guided.py --run "runs/weather_fda_s$s"       --base ~/datasets/pseudo/weather_fda_s$s --out "$labels" --filled-out "${labels}_filled" || exit 1
+  run "st_ref_unseen_s$s" --weather fog night rain snow fda --pseudo "$labels" --pseudo-unseen --seed "$s"
+done
 echo "== batch finished $(date '+%F %T')"
