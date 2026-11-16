@@ -4,7 +4,9 @@ Draft by Qingyuan for `EXPERIMENT_LOG.md`. Nothing here has been run on real dat
 code passes `check_ref_guided.py` on generated images only. Move this into the log, with the
 date of the run, once Minghao agrees with the setup.
 
-Scripts: `ref_guided.py`, `check_ref_guided.py`, then `score_pseudo.py` and `train.py --pseudo` unchanged.
+Scripts: `ref_guided.py`, `align_report.py`, `ref_report.py`, `compare_runs.py`, with `score_pseudo.py` and
+`train.py --pseudo` unchanged. Runners: `run_ref_guided.sh` (step 1), section 12 of `run_experiments.sh` (step 2).
+Checks on generated data: `check_ref_guided.py`, `check_ref_tools.py`.
 
 **Question.** Self-training gained +2.1 overall but only +0.4 at night, where the pseudo-labels are
 the least accurate (83.1% against 94–97%). The teacher is better on ACDC's clear-weather photo of
@@ -25,18 +27,29 @@ the same place. Does filling ignored night pixels from that photo help the stude
 - Student: as `st_unseen` (same steps, batches, augmentation, seeds 0–4), with `--pseudo` pointing
   at the filled labels. Name: `st_ref_unseen_s{0..4}`.
 
-Open points to check on the real data before fixing the above:
+Open points to check on the real data before fixing the above. `align_report.py` answers all three
+from the images alone (CPU, no teacher, no label), so it runs first:
 
 - [ ] Do image and reference have the same size in `~/datasets/prepared`? (`ref_guided.py` asserts it.)
-- [ ] Is 15% the right height for the bonnet in ACDC frames? Look at a few images.
+      Column "same size".
+- [ ] Is 15% the right height for the bonnet in ACDC frames? The yellow line in
+      `results/ref_alignment.jpg` must sit above the bonnet in every row.
 - [ ] How many night pairs reach 20 inliers? If very few do, the method cannot matter at night,
-      and that is itself the result. `meta.json` reports it per condition.
+      and that is itself the result. Column "aligned"; "unseen drives" counts the images
+      `st_ref_unseen` trains on.
 
-**Step 1, no training (minutes).** Run `ref_guided.py` with `--filled-out` for each seed, then
-`score_pseudo.py` on the base, filled and filled-only folders. Report per condition: pairs aligned,
-coverage before and after, accuracy of the filled pixels alone.
+The report also gives the spread of the inliers (share of the frame inside their convex hull). It is
+descriptive only: a low spread means the homography was fitted to one part of the scene.
 
-**Step 2, training.** Five students, about the cost of `st_unseen`.
+**Step 1, no training (minutes).** `bash run_ref_guided.sh`: the alignment report, `ref_guided.py` with
+`--filled-out` for each seed, `score_pseudo.py` on the filled and filled-only folders, and
+`ref_report.py`, which writes the table for the log to `results/ref_guided_step1.md`: per condition,
+pairs aligned, coverage before and after, accuracy of the filled pixels alone.
+
+**Step 2, training.** Five students, about the cost of `st_unseen`: `bash run_experiments.sh` (section 12
+skips every seed whose filled labels do not exist yet). Then the test below:
+`python compare_runs.py st_ref_unseen st_unseen --primary "ACDC night"`. On the finished runs this script
+reproduces the paired p-values of the self-training entry (`st_unseen weather_fda`: +2.1, p 0.0012).
 
 **How we will read it, to fix before training.** Primary test: `st_ref_unseen` − `st_unseen` on ACDC
 val night, half size, paired over the 5 seeds, α = 0.05. Night is primary because it is what the idea
@@ -59,12 +72,9 @@ Everything else is descriptive: the other conditions, full size, Foggy Driving, 
 - Vegetation changes between seasons, and snow covers road and terrain.
 
 ```bash
-for s in 0 1 2 3 4; do
-  python ref_guided.py --run runs/weather_fda_s$s --base ~/datasets/pseudo/weather_fda_s$s \
-      --out ~/datasets/pseudo/weather_fda_s${s}_ref --filled-out ~/datasets/pseudo/weather_fda_s${s}_ref_filled
-done
-python score_pseudo.py ~/datasets/pseudo/weather_fda_s*_ref --out results/pseudo_quality_ref.json
-python score_pseudo.py ~/datasets/pseudo/weather_fda_s*_ref_filled --out results/pseudo_quality_ref_filled.json
-# then, in run_experiments.sh:
-#   run "st_ref_unseen_s$s" --weather fog night rain snow fda --pseudo ~/datasets/pseudo/weather_fda_s${s}_ref --pseudo-unseen --seed "$s"
+python check_ref_guided.py && python check_ref_tools.py
+bash run_ref_guided.sh           # step 1: results/ref_alignment.jpg, results/ref_guided_step1.md
+bash run_experiments.sh          # step 2: st_ref_unseen_s{0..4}
+python compare_runs.py st_ref_unseen st_unseen --primary "ACDC night" --out results/ref_guided_test.md
+python summarize_runs.py --out results/summary.md
 ```

@@ -39,7 +39,7 @@ METRICS = [  # (column title, result key, summary field)
     ("ACDC snow, full", "acdc/val/snow@full", "mIoU"),
 ]
 ORDER = ["source", "plain", "weather", "weather_fixed", "fda", "weather_fda", "fda_mean", "fda_ref", "jitter",
-         "st_unseen", "st_all", "bn_mix"]  # these groups first, then the rest alphabetically
+         "st_unseen", "st_all", "st_ref_unseen", "bn_mix"]  # these groups first, then the rest alphabetically
 
 
 def final_eval(log_path):

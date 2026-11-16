@@ -80,4 +80,14 @@ for s in 0 1 2 3 4; do
   run "bn_mix_s$s" --weather fog night rain snow fda --pseudo ~/datasets/pseudo/weather_fda_s$s --pseudo-unseen \
       --init "runs/weather_fda_s$s/last.pth" --lr 0 --seed "$s"
 done
+# 12. Reference-guided pseudo-labels (REF_GUIDED_PLAN.md). The labels of section 10 with ignored
+#     pixels filled from ACDC's clear-weather photo; the student is st_unseen in everything else.
+#     The labels come from run_ref_guided.sh (step 1, no training). Seeds without them are skipped,
+#     so this section trains nothing until step 1 has been run and read.
+ITERS=2000
+for s in 0 1 2 3 4; do
+  labels=~/datasets/pseudo/weather_fda_s${s}_ref
+  if [ ! -f "$labels/meta.json" ]; then echo "== skip st_ref_unseen_s$s (no $labels: bash run_ref_guided.sh)"; continue; fi
+  run "st_ref_unseen_s$s" --weather fog night rain snow fda --pseudo "$labels" --pseudo-unseen --seed "$s"
+done
 echo "== batch finished $(date '+%F %T')"
