@@ -58,7 +58,38 @@ over `weather_fda`.
 
 Everything else is descriptive.
 
-**Results.** Pending.
+**Result.** Without the pseudo-label loss the student scores 39.96 on ACDC, 4.52 below `st_unseen`
+(paired p = 0.0003, all 5 seeds) and 2.42 below the teacher. C is negative, so this is the first row: the
+gain needs the pseudo-label loss. Night is the exception: there the control equals `st_unseen`.
+
+mIoU (%), mean ± std over 5 seeds, final checkpoint, paired t-tests. Only the first row is a planned test.
+
+| Test set | `weather_fda` | `mix_nolabel` | `st_unseen` | C = `mix_nolabel` − `weather_fda` (p) | `st_unseen` − `mix_nolabel` (p) | Seeds where `st_unseen` wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| **ACDC all, half size (primary)** | 42.39 ± 0.69 | 39.96 ± 0.70 | 44.48 ± 0.23 | −2.42 (0.011) | +4.52 (0.0003) | 5 |
+| ACDC fog | 57.55 ± 1.05 | 53.32 ± 1.00 | 59.86 ± 0.54 | −4.23 (0.007) | +6.54 (0.0001) | 5 |
+| ACDC night | 23.13 ± 0.54 | 23.65 ± 0.63 | 23.54 ± 0.71 | +0.52 (0.083) | −0.10 (0.72) | 3 |
+| ACDC rain | 45.76 ± 0.93 | 41.46 ± 1.06 | 46.51 ± 0.35 | −4.31 (0.004) | +5.05 (0.0007) | 5 |
+| ACDC snow | 43.25 ± 0.68 | 39.89 ± 1.56 | 46.79 ± 0.66 | −3.36 (0.022) | +6.89 (0.0005) | 5 |
+| ACDC all, full size | 35.58 ± 0.54 | 32.90 ± 0.10 | 39.19 ± 1.10 | −2.68 (<0.001) | +6.29 (0.0002) | 5 |
+| Foggy Driving | 40.13 ± 0.75 | 37.56 ± 0.59 | 42.08 ± 1.10 | −2.57 (0.005) | +4.51 (0.0007) | 5 |
+| BDD100K night | 18.22 ± 0.41 | 17.72 ± 0.73 | 18.65 ± 0.37 | −0.50 (0.34) | +0.93 (0.068) | 4 |
+| BDD100K rain | 31.86 ± 0.59 | 30.98 ± 0.36 | 32.92 ± 0.35 | −0.88 (0.024) | +1.94 (<0.001) | 5 |
+| BDD100K snow | 32.47 ± 0.56 | 32.36 ± 0.41 | 33.42 ± 0.28 | −0.11 (0.63) | +1.06 (0.003) | 5 |
+| Cityscapes val | 66.85 ± 0.27 | 66.61 ± 0.23 | 66.70 ± 0.16 | −0.24 (0.28) | +0.09 (0.56) | 3 |
+
+**Conclusion.**
+
+- Seeing the ACDC crops is not enough. The self-training gain comes from the loss on the pseudo-labels,
+  on ACDC and on the two data sets that share nothing with it.
+- C does not isolate mixed batches. Against the teacher, the control also has 4 Cityscapes crops per step
+  instead of 8 and its loss halved, so it learns less from Cityscapes in the same 2000 steps. The −2.4 may
+  be that, the mixed BatchNorm statistics, or both. The comparison with `st_unseen` is clean: the two
+  differ only in the pseudo-label loss.
+- Night: the control matches `st_unseen` (23.65 against 23.54) and both sit about 0.5 above the teacher.
+  So at night the pseudo-label loss adds nothing measurable, which fits the 83% accuracy of the night
+  pseudo-labels. The +0.5 is within noise (p = 0.083) and is descriptive only.
+- This closes the "Open control" of the intermediate update.
 
 ---
 
