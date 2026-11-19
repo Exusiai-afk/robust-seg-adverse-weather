@@ -27,6 +27,32 @@ Setup notes:
 
 ---
 
+## 2026-11-19 — The one ACDC test-server submission, prepared at full size
+
+Run on: local RX 9070, fp32. Scripts: `prepare_data.py`, `predict_test.py` (now records the input scale).
+Files: `~/datasets/submission/st_all_s0_full.{zip,json}`, copied to `LAB/final/submission/`.
+
+**What is submitted.** `st_all_s0`, `last.pth`, as planned on 11-06 ("one ACDC test-server submission with
+`st_all`"). Input: full-size ACDC test images (`prepare_data.py --acdc ~/datasets/acdc --scale 1.0
+--splits test --out ~/datasets/prepared_acdc_full`, JPEG 95 as for the full-size val numbers), so the test
+score compares with the headline size. The half-size zip of 11-17 (`st_all_s0.zip`) was never uploaded and
+is not to be uploaded: the coach allowed one submission.
+
+**Checks before uploading.**
+
+- The same script on ACDC val at full size reproduces the logged scores of `st_all_s0` exactly: all 38.49,
+  fog 49.61, night 19.96, rain 43.62, snow 41.84. So names, encoding and input match the evaluation.
+- The zip: 2000 PNGs inside `labelTrainIds/`, names identical to the 2000 raw test files
+  (`<name>_rgb_anon.png`), each 1080×1920 uint8 with classes 0–18, 58 MB (limit 200 MB).
+- 78% of pixels agree with the half-size predictions of the same model (100 images sampled).
+
+**How we will read it, fixed before the score.** The test score is reported next to `st_all_s0` on ACDC
+val at full size (38.49; 5-seed mean 39.5). It is the only number in the project that nobody looked at
+before. A gap between the two is not attributed to the shared drives alone: val and test also differ in
+drives and scenes, and 604 of the 2000 test images come from recordings in ACDC train (entry of 11-18).
+
+---
+
 ## 2026-11-19 — Full size as the headline: the ladder holds, the FDA explanation changes
 
 Run on: no training and no new evaluation. Script: `compare_sizes.py` (new). Results: `results/half_vs_full.md`.
