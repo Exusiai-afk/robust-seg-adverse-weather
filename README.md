@@ -6,17 +6,18 @@ is how much of the adverse-weather gap we can close without adverse-weather labe
 
 ## Results so far
 
-mIoU on ACDC val, mean of 5 seeds, final checkpoint:
+mIoU on ACDC val, mean of 5 seeds, final checkpoint. Full size is the headline (coach, 18/11); the
+planned tests were fixed at half size:
 
-| Model | ACDC, half size | ACDC, full size |
+| Model | ACDC, full size | ACDC, half size |
 | --- | --- | --- |
-| Plain fine-tuning | 35.6 | 29.7 |
-| Synthetic fog, night, rain and snow | 37.1 | 31.5 |
-| + FDA with unlabeled ACDC train images | 42.4 | 35.6 |
-| + self-training on ACDC drives absent from val | 44.5 | 39.2 |
+| Plain fine-tuning | 29.7 | 35.6 |
+| Synthetic fog, night, rain and snow | 31.5 | 37.1 |
+| + FDA with unlabeled ACDC train images | 35.6 | 42.4 |
+| + self-training on ACDC drives absent from val | 39.2 | 44.5 |
 
-All test sets and every other run: `results/summary.md`. How each number was obtained, and what it
-does not show: `EXPERIMENT_LOG.md`.
+All test sets and every other run: `results/summary.md`. Every planned comparison at both sizes:
+`results/half_vs_full.md`. How each number was obtained, and what it does not show: `EXPERIMENT_LOG.md`.
 
 ## What is where
 
@@ -38,6 +39,7 @@ does not show: `EXPERIMENT_LOG.md`.
 | `evaluate.py`, `evaluate_runs.py`, `evaluate_matched.py` | Evaluation |
 | `run_experiments.sh` | Every training run in order; finished runs are skipped |
 | `summarize_runs.py` | Writes `results/summary.md` |
+| `compare_sizes.py` | Repeats every planned comparison at half and full size: `results/half_vs_full.md` |
 | `check_*.py` | Tests on generated fake data |
 | `show_*.py` | Figures |
 | `bench_ops.py`, `diagnose_*.py`, `convert_vainf_checkpoint.py` | One-off benchmarks, diagnostics and the weight conversion |

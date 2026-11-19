@@ -27,6 +27,74 @@ Setup notes:
 
 ---
 
+## 2026-11-19 — Full size as the headline: the ladder holds, the FDA explanation changes
+
+Run on: no training and no new evaluation. Script: `compare_sizes.py` (new). Results: `results/half_vs_full.md`.
+
+**Question.** The coach asked for full-size ACDC as the headline number (entry below). Every test in this log
+was fixed at half size. Do the conclusions hold at full size?
+
+**Method.** Each planned comparison is repeated with the same test (Welch, or paired by seed) on the full-size
+evaluations that every run already logged. The script reproduces the half-size values of this log (p 0.0071,
+0.0012, 0.022, ...) and the full-size ones already reported (+6.29, p 0.0002; night −0.50, p 0.006). No test
+was fixed at full size, so the full-size p-values are descriptive; the planned tests stay at half size and
+are reported as such.
+
+**Result: the ladder holds, and every planned test points the same way at full size.**
+
+mIoU (%) on ACDC val, all conditions, mean of 5 seeds, final checkpoint. Brackets: gain over the row above.
+
+| Step | Half size | Full size |
+| --- | --- | --- |
+| `plain` | 35.6 | 29.7 |
+| + synthetic weather (`weather_fixed`, Welch) | 37.1 (+1.5, p 0.007) | 31.5 (+1.8, p 0.026) |
+| + FDA (`weather_fda`, Welch) | 42.4 (+5.3, p < 0.0001) | 35.6 (+4.1, p 0.0003) |
+| + self-training (`st_unseen`, paired) | 44.5 (+2.1, p 0.0012) | 39.2 (+3.6, p 0.0004) |
+| Night only, `plain` → `st_unseen` | 15.9 → 23.5 | 10.8 → 19.9 |
+
+The other planned tests at full size:
+
+- `fda` − `plain`: +2.2 (p 0.004). It still passes α = 0.025, but it is a third of the half-size gain (+6.3).
+- `st_unseen` − `mix_nolabel`: +6.3 (p 0.0002, 5 of 5 seeds). At night +0.4 (p 0.37), as at half size.
+- `bn_mix` − `weather_fda`: −3.2 (p 0.0003): BatchNorm statistics give none of the gain.
+- `st_ref_unseen` − `st_unseen` at night: −0.50 (p 0.006, all 5 seeds lose); all conditions −0.31 (p 0.15).
+
+**What changes: the FDA explanation.**
+
+| Run | Half size, gain over `plain` | Full size, gain over `plain` |
+| --- | --- | --- |
+| `fda` (low-frequency band of adverse ACDC images) | +6.3 | +2.2 |
+| `fda_ref` (the same band from the clear-weather references) | +5.9 | +1.6 |
+| `fda_mean` (one mean colour per adverse image) | +6.7 | +5.4 |
+| `jitter` | +1.4 (p 0.07) | +1.5 (p 0.17) |
+| `plain`, mean colour matched at test time (11-06, paired) | +2.8 | +2.2 |
+
+- At full size the mean colour alone beats the full FDA swap by +3.3 (p 0.0004; 3 against 5 seeds). At half
+  size they tie (+0.3, p 0.28). Copying the low-frequency band costs accuracy on full-size images; we have not
+  tested why.
+- So "much of the FDA gain is a correction of colour statistics" holds more strongly at full size: the
+  simplest version is the best one. "Weather in the targets is not needed" holds for the band version
+  (`fda_ref` 31.4 against `fda` 31.9). We have no mean-colour run with the references as targets.
+- The reading rules of 11-06 (`jitter`, `fda_mean`, `fda_ref`, the test-time shift) are anchored to the FDA
+  gain, which at full size shrinks to +2.2. Applied as written, all four land in the top row at full size.
+  That reflects the smaller anchor, not a larger effect of jitter: the mean colour beats jitter by +3.9
+  (p 0.024), and the test-time shift gives 40% of the mean-colour gain (42% at half size). In the report the
+  rules keep their half-size reading, and the full-size results are given as these direct comparisons.
+- Synthetic weather adds +3.7 on top of FDA at full size (`weather_fda` − `fda`, p < 0.0001), against +0.4 at
+  half size. On its own it still ties jitter (−0.2, p 0.82) and beats it only at night (+3.2, p 0.005). At
+  full size it costs 2.1 points on rain (p 0.065), descriptive.
+- `st_all` − `st_unseen`: +0.3 (p 0.051, 4 of 5 seeds), against 0.0 at half size. Descriptive.
+
+**For the poster and the report.**
+
+- Headline: the full-size ladder 29.7 → 31.5 → 35.6 → 39.2, and night 10.8 → 19.9. Half size next to it,
+  labelled as the size the tests were fixed at.
+- The FDA paragraph changes: at full size the mean colour is clearly better than the full FDA swap.
+- All models train on half-resolution crops, so at full size objects look twice as large as in training.
+  That is our guess for why every score is lower at full size; it is not tested.
+
+---
+
 ## 2026-11-18 — Coach feedback at the intermediate discussion; no test data in training
 
 **Decisions (coach, 18/11).**
