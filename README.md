@@ -16,6 +16,9 @@ planned tests were fixed at half size:
 | + FDA with unlabeled ACDC train images | 35.6 | 42.4 |
 | + self-training on ACDC drives absent from val | 39.2 | 44.5 |
 
+ACDC test, from the test server (one submission: self-training on all ACDC train images, seed 0, full
+size): **40.17** mIoU. The same model scores 38.49 on val at full size; 5 seeds average 39.5 ± 1.2.
+
 All test sets and every other run: `results/summary.md`. Every planned comparison at both sizes:
 `results/half_vs_full.md`. How each number was obtained, and what it does not show: `EXPERIMENT_LOG.md`.
 

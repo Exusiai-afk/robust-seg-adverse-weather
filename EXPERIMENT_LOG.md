@@ -51,6 +51,64 @@ val at full size (38.49; 5-seed mean 39.5). It is the only number in the project
 before. A gap between the two is not attributed to the shared drives alone: val and test also differ in
 drives and scenes, and 604 of the 2000 test images come from recordings in ACDC train (entry of 11-18).
 
+**Uploaded 2026-11-19, 22:15 (21:15 UTC)**, through `acdc.vision.ee.ethz.ch/submit`, logged in as the user.
+Form: challenge Semantic Segmentation, task "all adverse", none of the three "Data used for training" boxes
+ticked (the page's rule for Cityscapes → ACDC adaptation; "Labels" is ticked by default and was unticked).
+The server stores this as training data "unsupervised"; these three fields cannot be edited later. The
+form also requires a model file: `st_all_s0_last_weights.pth` (21 MB), the `model_state` of `last.pth`
+without the optimizer state, checked equal tensor by tensor. The server listed the submission as private,
+not yet evaluated. The site allows one semantic-segmentation submission per 48 h and six per 30 days.
+
+**Test score (read from the server on 2026-11-19): 40.17 mIoU on all adverse conditions** (2000 images).
+The server marks the submission as evaluated, and its result holds only this overall score and the IoU
+per class. A submission under task "all adverse" gives no score per condition: the fog, night, rain and
+snow tables on the page are for submissions made under those tasks.
+
+| | mIoU |
+| --- | --- |
+| ACDC test, server, `st_all_s0` | **40.17** |
+| ACDC val, full size, `st_all_s0` | 38.49 |
+| ACDC val, full size, `st_all`, 5 seeds | 39.5 ± 1.2 |
+| ACDC val, half size, `st_all_s0` | 43.75 |
+
+Reading, by the rule fixed above: the test score is 1.7 above the val score of the same model and 0.7
+above the 5-seed val mean, inside one standard deviation of the seeds. So the val numbers at full size
+were not optimistic. The gap is too small to need explaining, and it is not attributed to the shared drives.
+
+IoU per class (val at both sizes from `runs/st_all_s0/log.jsonl`):
+
+| Class | val half | val full | test | test − val full |
+| --- | --- | --- | --- | --- |
+| road | 80.1 | 77.0 | 76.7 | −0.3 |
+| sidewalk | 39.4 | 36.8 | 36.6 | −0.1 |
+| building | 67.4 | 44.0 | 47.0 | +2.9 |
+| wall | 26.2 | 24.0 | 20.6 | −3.4 |
+| fence | 24.5 | 17.2 | 22.6 | +5.3 |
+| pole | 37.9 | 36.8 | 35.1 | −1.7 |
+| traffic light | 57.2 | 49.2 | 41.2 | −8.0 |
+| traffic sign | 42.2 | 41.0 | 40.6 | −0.4 |
+| vegetation | 71.3 | 72.3 | 71.1 | −1.3 |
+| terrain | 30.3 | 31.8 | 43.7 | +11.9 |
+| sky | 78.9 | 48.0 | 39.5 | −8.5 |
+| person | 41.3 | 45.0 | 46.2 | +1.2 |
+| rider | 16.0 | 18.0 | 18.5 | +0.4 |
+| car | 70.5 | 69.8 | 69.5 | −0.3 |
+| truck | 46.3 | 25.3 | 30.8 | +5.5 |
+| bus | 21.1 | 19.1 | 24.1 | +4.9 |
+| train | 30.4 | 35.4 | 44.9 | +9.5 |
+| motorcycle | 24.0 | 20.8 | 20.0 | −0.8 |
+| bicycle | 26.3 | 19.8 | 34.5 | +14.7 |
+
+What this shows, descriptively (one model, one submission):
+
+- The frequent classes (road, sidewalk, vegetation, car, traffic sign) agree within 1.3 between val and
+  test. The large differences are in rare classes (bicycle, terrain, train, truck), where 406 val images
+  hold few pixels.
+- Sky and building lose most from half to full size on val (−30.9 and −23.4). On test they are as low as
+  on val at full size (sky 39.5, building 47.0). So that loss is not a quirk of the val images.
+- Not shown: per-condition test scores; any comparison between methods on test (only one model was
+  submitted).
+
 ---
 
 ## 2026-11-19 — Full size as the headline: the ladder holds, the FDA explanation changes
