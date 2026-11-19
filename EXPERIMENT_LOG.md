@@ -27,6 +27,43 @@ Setup notes:
 
 ---
 
+## 2026-11-18 — Coach feedback at the intermediate discussion; no test data in training
+
+**Decisions (coach, 18/11).**
+
+| Question | Answer | What changes |
+| --- | --- | --- |
+| Headline ACDC size, half or full? | Full resolution | Poster and report lead with full size (29.7 / 31.5 / 35.6 / 39.2, see README); half size becomes secondary |
+| Colour jitter in every run? | Not for now | The main comparison stays as it is; `jitter` stays a control (37.0 against 37.1 for synthetic weather, half size) |
+| Unseen-drive split plus one test-server submission, enough for the shared drives? | Yes, one submission is enough | No further submissions |
+| Reference guidance: report the negative result, or keep working on it? | Report it as it is | No stricter alignment and no new variant |
+
+The coach also stressed that training must not contain any test-set data. Checked on 19/11 against the
+code, every run's `args.json` and the real `index.json`:
+
+- **Labelled training data:** Cityscapes train only (2975 images).
+- **Unlabelled training data:** the 1600 ACDC train images, as FDA targets (`--fda-targets acdc:train`,
+  or `acdc:train:ref` in `fda_ref`) and as the images that get pseudo-labels. Every run's `fda_targets` is
+  one of these two. The pseudo-label folders (`weather_fda_s0`, `weather_fda_s0_ref`) hold 1600 files, all
+  ACDC train, none from val or test. ACDC train shares no image file with val or test.
+- **Never in training:** ACDC val, ACDC test, Cityscapes val, Foggy Driving, BDD100K.
+- **ACDC train labels:** read only by `score_pseudo.py`, as a diagnostic; no loss uses them.
+
+Grey areas to state in the report, none of which puts test data into training:
+
+1. **Drives shared with ACDC test.** 604 of the 2000 ACDC test images come from 14 recordings that also
+   appear in ACDC train (val: 328 of 406 from 15). This is ACDC's official split, so every method trained
+   on ACDC train has the same overlap. The prepared submission `st_all_s0` uses pseudo-labels from all
+   1600 train images.
+2. **ACDC val is used, but not for selection.** Every reported number and the submission use `last.pth`;
+   no checkpoint and no hyperparameter was chosen on ACDC val. Which experiment to run next was decided after
+   seeing ACDC val results, so ACDC val is no longer a fresh test set (noted on 11-05). The test-server
+   score is the only number that has not been looked at before.
+3. **Starting weights.** VainF's `best_` checkpoint was kept by its Cityscapes val mIoU in VainF's own
+   training. This concerns only our clear-weather check on Cityscapes val, not ACDC.
+
+---
+
 ## 2026-11-16 — Control: the same mixed batches without the pseudo-label loss
 
 Run on: local RX 9070, fp32. Scripts: `train.py --pseudo-weight 0`, `run_experiments.sh` section 13,
