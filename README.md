@@ -39,9 +39,10 @@ All test sets and every other run: `results/summary.md`. Every planned compariso
 | `models.py`, `dilated_patch.py` | VainF's DeepLabV3+, and an exact rewrite of dilated convolutions that is 8.5× faster on ROCm |
 | `train.py` | Fine-tuning, optionally with pseudo-labelled ACDC crops in half of each batch |
 | `pseudo_labels.py`, `score_pseudo.py` | Pseudo-labels by the rule of the FDA code, and their accuracy (diagnostic only) |
+| `ref_guided.py`, `align_report.py`, `ref_report.py` | Reference-guided pseudo-labels (`REF_GUIDED_PLAN.md`): filling from the clear-weather photo, how many pairs align, and the accuracy of what was filled |
 | `evaluate.py`, `evaluate_runs.py`, `evaluate_matched.py` | Evaluation |
-| `run_experiments.sh` | Every training run in order; finished runs are skipped |
-| `summarize_runs.py` | Writes `results/summary.md` |
+| `run_experiments.sh`, `run_ref_guided.sh` | Every training run in order; the reference-guided labels before training. Finished work is skipped |
+| `summarize_runs.py`, `compare_runs.py` | Writes `results/summary.md`; paired test between two run groups, seed by seed |
 | `compare_sizes.py` | Repeats every planned comparison at half and full size: `results/half_vs_full.md` |
 | `check_*.py` | Tests on generated fake data |
 | `show_*.py` | Figures |

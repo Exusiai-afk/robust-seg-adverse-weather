@@ -75,13 +75,15 @@ def estimate_homography(ref_rgb, image_rgb, min_inliers=20, ratio=0.75, reproj=3
                         features=4000):
     """(H, info): H maps reference pixels to image pixels, or None if the two cannot be aligned.
 
-    info has the number of ratio-test matches and RANSAC inliers, for meta.json.
+    info has the number of ratio-test matches and RANSAC inliers, for meta.json, and "spread": the
+    share of the image inside the convex hull of the inliers. A homography fitted to one facade
+    says little about the rest of the frame; spread is reported by align_report.py, never thresholded.
     """
     sift = cv2.SIFT_create(nfeatures=features)
     clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))  # local contrast, for night images
     kp_r, des_r = _keypoints(ref_rgb, sift, clahe, mask_bottom)
     kp_i, des_i = _keypoints(image_rgb, sift, clahe, mask_bottom)
-    info = {"matches": 0, "inliers": 0}
+    info = {"matches": 0, "inliers": 0, "spread": 0.0}
     if des_r is None or des_i is None or len(kp_r) < 2 or len(kp_i) < 2:
         return None, info
     pairs = cv2.BFMatcher(cv2.NORM_L2).knnMatch(des_r, des_i, k=2)
@@ -95,6 +97,9 @@ def estimate_homography(ref_rgb, image_rgb, min_inliers=20, ratio=0.75, reproj=3
     if H is None:
         return None, info
     info["inliers"] = int(inliers.sum())
+    if info["inliers"] >= 3:
+        hull = cv2.convexHull(dst[inliers.ravel() == 1])
+        info["spread"] = float(cv2.contourArea(hull) / (image_rgb.shape[0] * image_rgb.shape[1]))
     if info["inliers"] < min_inliers or not _sane(H, *image_rgb.shape[:2]):
         return None, info
     return H, info

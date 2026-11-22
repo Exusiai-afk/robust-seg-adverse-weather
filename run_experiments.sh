@@ -82,6 +82,8 @@ for s in 0 1 2 3 4; do
 done
 # 12. Reference-guided pseudo-labels (REF_GUIDED_PLAN.md): as st_unseen, but pixels the pseudo-labels left
 #     ignored are filled from the teacher's labels on ACDC's clear-weather photo (ref_guided.py, mode guard).
+#     Missing labels are made here with the same call as run_ref_guided.sh (step 1, no training), which
+#     also writes the alignment and accuracy reports to read before training.
 ITERS=2000
 for s in 0 1 2 3 4; do
   labels=~/datasets/pseudo/weather_fda_s${s}_ref
