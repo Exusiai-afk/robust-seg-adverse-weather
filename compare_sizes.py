@@ -6,6 +6,7 @@ The coach asked (18/11) for full-size ACDC as the headline number. The tests of 
 fixed at half size; this repeats each of them, with the same test (Welch or paired by seed), on
 the full-size evaluations that every run already has. No training, no new evaluation: it reads
 the final evaluation of each runs/<group>_s<seed>/log.jsonl, as summarize_runs.py does.
+The one test fixed at full size is `weather_mean` − `weather_fda` (11-22).
 
 The reading tables of `jitter`, `fda_mean` and `fda_ref` are relative to the FDA gain over
 `plain` (thresholds 2/3 and 1/3 of it); at full size the same rule uses the full-size FDA gain.
@@ -22,7 +23,7 @@ from summarize_runs import final_eval
 
 SIZES = (("half", ""), ("full", "@full"))
 CONDITIONS = ("all", "fog", "night", "rain", "snow")
-MEANS = ["plain", "weather_fixed", "jitter", "fda", "fda_mean", "fda_ref", "weather_fda",
+MEANS = ["plain", "weather_fixed", "jitter", "fda", "fda_mean", "fda_ref", "weather_fda", "weather_mean",
          "bn_mix", "mix_nolabel", "st_unseen", "st_all", "st_ref_unseen"]
 # (a, b, test, condition of the planned test, what it is). Difference is a − b.
 COMPARISONS = [
@@ -36,6 +37,8 @@ COMPARISONS = [
     ("fda_mean", "fda", "welch", "all", "Mean colour against full FDA (descriptive)"),
     ("fda_mean", "jitter", "welch", "all", "Mean colour against jitter (descriptive)"),
     ("weather_fda", "fda", "welch", "all", "Weather on top of FDA (descriptive)"),
+    ("weather_mean", "weather_fda", "paired", "all", "Mean colour with weather (primary at full size, 11-22)"),
+    ("weather_mean", "fda_mean", "welch", "all", "Weather on top of the mean colour (descriptive)"),
     ("st_unseen", "weather_fda", "paired", "all", "Self-training (primary, 11-06)"),
     ("bn_mix", "weather_fda", "paired", "all", "BatchNorm only (control, 11-06)"),
     ("st_unseen", "mix_nolabel", "paired", "all", "Pseudo-label loss (primary, 11-16)"),

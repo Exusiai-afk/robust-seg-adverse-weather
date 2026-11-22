@@ -93,4 +93,8 @@ done
 for s in 0 1 2 3 4; do
   run "mix_nolabel_s$s" --weather fog night rain snow fda --pseudo ~/datasets/pseudo/weather_fda_s$s --pseudo-unseen       --pseudo-weight 0 --seed "$s"
 done
+# 14. weather_fda with the mean colour only (FDA beta 0, as fda_mean): at full size fda_mean beats fda by +3.3.
+for s in 0 1 2 3 4; do
+  run "weather_mean_s$s" --weather fog night rain snow fda --fda-targets acdc:train --fda-beta 0 0 --seed "$s"
+done
 echo "== batch finished $(date '+%F %T')"

@@ -27,6 +27,85 @@ Setup notes:
 
 ---
 
+## 2026-11-22 — Synthetic weather with the mean colour instead of the full FDA swap
+
+Run on: local RX 9070, fp32. Scripts: `run_experiments.sh` section 14, `train.py --fda-beta 0 0`,
+`evaluate_runs.py`, `compare_sizes.py`. Results: `runs/weather_mean_s{0..4}`, console output in
+`runs/batch_2026-11-22_weather_mean.log`. The half-size Foggy Driving evaluation after training also
+filled that one column for `mix_nolabel` and `st_ref_unseen`, which lacked it (one line appended to each
+log; nothing else in them changed).
+
+**Question.** At full size the mean colour alone (`fda_mean`, 35.2) beats the full FDA swap (`fda`, 31.9)
+by +3.3, and synthetic weather adds +3.7 on top of the full swap (`weather_fda`, 35.6; entry of 11-19).
+Does the mean colour also beat the full swap when synthetic weather is there? This is the open item of
+11-06 ("check whether synthetic weather plus mean colour matches `weather_fda`, which is simpler to
+explain"), and the last experiment before the numbers are frozen for the poster.
+
+**Setup, fixed before training.**
+
+- `weather_mean_s{0..4}`: exactly `weather_fda` (VainF's weights, 2000 steps, fog, night, rain, snow and
+  FDA with p = 0.5, ACDC train images as targets, the same seeds), with `--fda-beta 0 0`: FDA copies only
+  the mean colour of the target image (the 1×1 low-frequency block), as in `fda_mean`.
+- No self-training on top. The self-training rung of the ladder stays on the `weather_fda` teacher,
+  whatever this shows.
+- Evaluation as for every run: final checkpoint; ACDC val at half size during training, at full size
+  afterwards (`evaluate_runs.py --sets acdc:val --data ~/datasets/prepared_acdc_full --suffix @full`).
+
+**How we will read it, fixed before training.** ACDC val, all conditions, full size (the headline since
+11-18): `weather_mean` − `weather_fda`, paired over the 5 seeds, α = 0.05.
+
+| Result | Reading |
+| --- | --- |
+| > 0 with p < 0.05 | With synthetic weather too, the mean colour beats the full swap: the simplest version is the best one. A self-training teacher with the mean colour is untested. |
+| < 0 with p < 0.05 | Once synthetic weather is there, the full swap is better; the advantage of the mean colour holds only on its own. |
+| p ≥ 0.05 | No measurable difference: the mean colour does as well and is simpler to explain. |
+
+Everything else is descriptive: the same difference at half size and per condition, and
+`weather_mean` − `fda_mean` (Welch, 5 against 3 seeds), i.e. what synthetic weather adds on top of the
+mean colour.
+
+**Result.** With synthetic weather, the mean colour scores 34.5 at full size, 1.05 below the full swap
+(paired p = 0.0043, lower on all 5 seeds). This is the second row: once synthetic weather is there, the
+full swap is better; the advantage of the mean colour holds only on its own. The ladder and the self-training
+teacher stay as they are (`weather_fda`).
+
+mIoU (%), mean ± std over seeds, final checkpoint. Only the first row is a planned test; the rest is
+descriptive. Paired tests over seeds 0–4; `fda_mean` has 3 seeds (Welch).
+
+| Test set | `weather_fda` | `weather_mean` | `fda_mean` | `weather_mean` − `weather_fda` (p, seeds where `weather_mean` wins) | `weather_mean` − `fda_mean` (p) |
+| --- | --- | --- | --- | --- | --- |
+| **ACDC all, full size (primary)** | 35.6 ± 0.5 | 34.5 ± 0.4 | 35.2 ± 0.5 | −1.05 (0.0043, 0/5) | −0.65 (0.13) |
+| ACDC fog, full | 46.3 ± 1.4 | 46.7 ± 0.9 | 47.9 ± 0.7 | +0.34 (0.28, 3/5) | −1.19 (0.10) |
+| ACDC night, full | 19.0 ± 0.7 | 17.5 ± 0.6 | 16.4 ± 0.4 | −1.51 (0.00025, 0/5) | +1.07 (0.027) |
+| ACDC rain, full | 41.0 ± 0.8 | 39.7 ± 0.7 | 42.7 ± 0.5 | −1.29 (0.035, 1/5) | −3.00 (0.0006) |
+| ACDC snow, full | 37.2 ± 0.4 | 36.5 ± 0.7 | 34.9 ± 0.6 | −0.63 (0.041, 1/5) | +1.64 (0.013) |
+| ACDC all, half size | 42.4 ± 0.7 | 41.4 ± 0.9 | 42.3 ± 0.2 | −0.96 (0.013, 0/5) | −0.84 (0.11) |
+| Foggy Driving | 40.1 ± 0.8 | 39.3 ± 1.0 | 39.4 ± 0.4 | −0.81 (0.0068, 0/5) | −0.13 (0.81) |
+| BDD100K night | 18.2 ± 0.4 | 17.2 ± 0.9 | 13.1 ± 1.3 | −1.07 (0.025, 0/5) | +4.08 (0.015) |
+| BDD100K rain | 31.9 ± 0.6 | 30.8 ± 0.8 | 26.9 ± 0.8 | −1.11 (0.0003, 0/5) | +3.88 (0.0024) |
+| BDD100K snow | 32.5 ± 0.6 | 32.0 ± 0.4 | 29.8 ± 0.3 | −0.51 (0.0061, 0/5) | +2.18 (0.0003) |
+| Cityscapes val | 66.8 ± 0.3 | 66.9 ± 0.2 | 68.4 ± 0.1 | +0.05 (0.53, 3/5) | −1.47 (<0.0001) |
+
+Per seed, ACDC all at full size: `weather_mean` 33.90, 34.47, 34.58, 34.68, 35.00; `weather_fda` 35.02,
+35.79, 35.82, 35.03, 36.25.
+
+What this shows, descriptively:
+
+- The full swap is ahead of the mean colour by 0.5 to 1.5 points on every adverse test set once synthetic
+  weather is in the mix, at both sizes. Fog is the only exception (a tie).
+- On ACDC, full size, the three runs end close together: `weather_fda` 35.6, `fda_mean` 35.2,
+  `weather_mean` 34.5. The +3.3 of the mean colour over the full swap and the +3.7 of synthetic weather
+  over the full swap do not add up. Synthetic weather adds nothing measurable to the mean colour on ACDC
+  (−0.65, p 0.13) or on Foggy Driving.
+- On BDD100K, whose images are never FDA targets, synthetic weather adds +2 to +4 to the mean colour.
+  The weather effects help where the colour of the target set is not copied.
+- So the FDA paragraph of the report keeps its claim for FDA alone ("the simplest version is the best one at
+  full size"), and adds: not once synthetic weather is used. Why the two do not add up is not tested.
+- The open item of 11-06 (synthetic weather plus mean colour against `weather_fda`) is answered: it does not
+  match it.
+
+---
+
 ## 2026-11-19 — The one ACDC test-server submission, prepared at full size
 
 Run on: local RX 9070, fp32. Scripts: `prepare_data.py`, `predict_test.py` (now records the input scale).

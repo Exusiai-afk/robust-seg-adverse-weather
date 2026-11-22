@@ -9,6 +9,7 @@
 | `fda_mean` | 42.3 ± 0.2 (3) | 58.8 ± 0.7 (3) | 22.7 ± 0.5 (3) | 43.9 ± 0.4 (3) | 43.3 ± 0.7 (3) |
 | `fda_ref` | 41.5 ± 0.7 (3) | 58.5 ± 1.0 (3) | 22.6 ± 0.9 (3) | 43.0 ± 0.3 (3) | 42.9 ± 0.9 (3) |
 | `weather_fda` | 42.4 ± 0.7 (5) | 57.5 ± 1.1 (5) | 23.1 ± 0.5 (5) | 45.8 ± 0.9 (5) | 43.3 ± 0.7 (5) |
+| `weather_mean` | 41.4 ± 0.9 (5) | 57.4 ± 1.2 (5) | 21.1 ± 0.5 (5) | 45.3 ± 1.0 (5) | 42.3 ± 1.2 (5) |
 | `bn_mix` | 41.6 ± 0.2 (5) | 55.0 ± 0.7 (5) | 24.1 ± 0.4 (5) | 43.8 ± 0.6 (5) | 42.1 ± 0.4 (5) |
 | `mix_nolabel` | 40.0 ± 0.7 (5) | 53.3 ± 1.0 (5) | 23.6 ± 0.6 (5) | 41.5 ± 1.1 (5) | 39.9 ± 1.6 (5) |
 | `st_unseen` | 44.5 ± 0.2 (5) | 59.9 ± 0.5 (5) | 23.5 ± 0.7 (5) | 46.5 ± 0.3 (5) | 46.8 ± 0.7 (5) |
@@ -26,6 +27,7 @@
 | `fda_mean` | 35.2 ± 0.5 (3) | 47.9 ± 0.7 (3) | 16.4 ± 0.4 (3) | 42.7 ± 0.5 (3) | 34.9 ± 0.6 (3) |
 | `fda_ref` | 31.4 ± 0.3 (3) | 41.3 ± 0.3 (3) | 15.5 ± 1.1 (3) | 37.3 ± 0.2 (3) | 32.2 ± 1.0 (3) |
 | `weather_fda` | 35.6 ± 0.5 (5) | 46.3 ± 1.4 (5) | 19.0 ± 0.7 (5) | 41.0 ± 0.8 (5) | 37.2 ± 0.4 (5) |
+| `weather_mean` | 34.5 ± 0.4 (5) | 46.7 ± 0.9 (5) | 17.5 ± 0.6 (5) | 39.7 ± 0.7 (5) | 36.5 ± 0.7 (5) |
 | `bn_mix` | 32.4 ± 0.1 (5) | 41.7 ± 0.8 (5) | 19.7 ± 0.2 (5) | 37.0 ± 0.4 (5) | 32.2 ± 0.6 (5) |
 | `mix_nolabel` | 32.9 ± 0.1 (5) | 43.1 ± 0.6 (5) | 19.5 ± 0.7 (5) | 37.2 ± 0.7 (5) | 33.0 ± 0.7 (5) |
 | `st_unseen` | 39.2 ± 1.1 (5) | 51.2 ± 1.8 (5) | 19.9 ± 0.6 (5) | 45.2 ± 1.9 (5) | 41.8 ± 1.2 (5) |
@@ -48,6 +50,8 @@ Difference of means a − b in mIoU points. Welch: unpaired, as in the log; pair
 | Mean colour against full FDA (descriptive): `fda_mean` − `fda` | welch | all | +0.33 (p 0.28) | +3.26 (p 0.00035) |
 | Mean colour against jitter (descriptive): `fda_mean` − `jitter` | welch | all | +5.30 (p 0.0052) | +3.91 (p 0.024) |
 | Weather on top of FDA (descriptive): `weather_fda` − `fda` | welch | all | +0.44 (p 0.3) | +3.66 (p <0.0001) |
+| Mean colour with weather (primary at full size, 11-22): `weather_mean` − `weather_fda` | paired | all | -0.96 (p 0.013, 0/5 seeds) | -1.05 (p 0.0043, 0/5 seeds) |
+| Weather on top of the mean colour (descriptive): `weather_mean` − `fda_mean` | welch | all | -0.84 (p 0.11) | -0.65 (p 0.13) |
 | Self-training (primary, 11-06): `st_unseen` − `weather_fda` | paired | all | +2.10 (p 0.0012, 5/5 seeds) | +3.61 (p 0.00039, 5/5 seeds) |
 | BatchNorm only (control, 11-06): `bn_mix` − `weather_fda` | paired | all | -0.82 (p 0.051, 1/5 seeds) | -3.23 (p 0.00031, 0/5 seeds) |
 | Pseudo-label loss (primary, 11-16): `st_unseen` − `mix_nolabel` | paired | all | +4.52 (p 0.00027, 5/5 seeds) | +6.29 (p 0.00022, 5/5 seeds) |
@@ -79,6 +83,8 @@ Difference of means a − b in mIoU points. Welch: unpaired, as in the log; pair
 | `fda_mean` − `fda` | welch | +3.26 (p 0.00035) | +5.93 (p 0.00019) | +0.97 (p 0.056) | +4.51 (p 0.00011) | +2.22 (p 0.0089) |
 | `fda_mean` − `jitter` | welch | +3.91 (p 0.024) | +4.62 (p 0.066) | +4.88 (p 0.0016) | +4.44 (p 0.063) | +4.16 (p 0.02) |
 | `weather_fda` − `fda` | welch | +3.66 (p <0.0001) | +4.40 (p 0.00087) | +3.55 (p <0.0001) | +2.80 (p 0.00098) | +4.48 (p 0.00034) |
+| `weather_mean` − `weather_fda` | paired | -1.05 (p 0.0043, 0/5 seeds) | +0.34 (p 0.28, 3/5 seeds) | -1.51 (p 0.00025, 0/5 seeds) | -1.29 (p 0.035, 1/5 seeds) | -0.63 (p 0.041, 1/5 seeds) |
+| `weather_mean` − `fda_mean` | welch | -0.65 (p 0.13) | -1.19 (p 0.1) | +1.07 (p 0.027) | -3.00 (p 0.00061) | +1.64 (p 0.013) |
 | `st_unseen` − `weather_fda` | paired | +3.61 (p 0.00039, 5/5 seeds) | +4.90 (p 0.0036, 5/5 seeds) | +0.89 (p 0.025, 4/5 seeds) | +4.23 (p 0.0019, 5/5 seeds) | +4.63 (p 0.00078, 5/5 seeds) |
 | `bn_mix` − `weather_fda` | paired | -3.23 (p 0.00031, 0/5 seeds) | -4.66 (p 0.0042, 0/5 seeds) | +0.69 (p 0.096, 5/5 seeds) | -4.00 (p 0.00017, 0/5 seeds) | -4.97 (p 0.00017, 0/5 seeds) |
 | `st_unseen` − `mix_nolabel` | paired | +6.29 (p 0.00022, 5/5 seeds) | +8.11 (p 0.00089, 5/5 seeds) | +0.36 (p 0.37, 3/5 seeds) | +8.01 (p 0.00018, 5/5 seeds) | +8.76 (p <0.0001, 5/5 seeds) |
