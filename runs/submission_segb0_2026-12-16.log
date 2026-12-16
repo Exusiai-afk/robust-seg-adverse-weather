@@ -1,0 +1,137 @@
+== skip plain_s0 (done)
+== skip weather_s0 (done)
+== skip plain_s1 (done)
+== skip weather_s1 (done)
+== skip plain_s2 (done)
+== skip weather_s2 (done)
+== skip only_fog_s0 (done)
+== skip only_night_s0 (done)
+== skip only_rain_s0 (done)
+== skip only_snow_s0 (done)
+== skip only_night_simple_s0 (done)
+== skip only_fog_light_s0 (done)
+== skip only_fog_fixed_s0 (done)
+== skip only_fog_light_fixed_s0 (done)
+== skip weather_fixed_s0 (done)
+== skip weather_fixed_s1 (done)
+== skip weather_fixed_s2 (done)
+== skip plain_s3 (done)
+== skip weather_fixed_s3 (done)
+== skip plain_s4 (done)
+== skip weather_fixed_s4 (done)
+== skip fda_s0 (done)
+== skip weather_fda_s0 (done)
+== skip fda_s1 (done)
+== skip weather_fda_s1 (done)
+== skip fda_s2 (done)
+== skip weather_fda_s2 (done)
+== skip fda_s3 (done)
+== skip weather_fda_s3 (done)
+== skip fda_s4 (done)
+== skip weather_fda_s4 (done)
+== skip fda_mean_s0 (done)
+== skip fda_ref_s0 (done)
+== skip fda_mean_s1 (done)
+== skip fda_ref_s1 (done)
+== skip fda_mean_s2 (done)
+== skip fda_ref_s2 (done)
+== skip jitter_s0 (done)
+== skip jitter_s1 (done)
+== skip jitter_s2 (done)
+== skip st_unseen_s0 (done)
+== skip st_all_s0 (done)
+== skip st_unseen_s1 (done)
+== skip st_all_s1 (done)
+== skip st_unseen_s2 (done)
+== skip st_all_s2 (done)
+== skip st_unseen_s3 (done)
+== skip st_all_s3 (done)
+== skip st_unseen_s4 (done)
+== skip st_all_s4 (done)
+== skip bn_mix_s0 (done)
+== skip bn_mix_s1 (done)
+== skip bn_mix_s2 (done)
+== skip bn_mix_s3 (done)
+== skip bn_mix_s4 (done)
+== skip st_ref_unseen_s0 (done)
+== skip st_ref_unseen_s1 (done)
+== skip st_ref_unseen_s2 (done)
+== skip st_ref_unseen_s3 (done)
+== skip st_ref_unseen_s4 (done)
+== skip mix_nolabel_s0 (done)
+== skip mix_nolabel_s1 (done)
+== skip mix_nolabel_s2 (done)
+== skip mix_nolabel_s3 (done)
+== skip mix_nolabel_s4 (done)
+== skip weather_mean_s0 (done)
+== skip weather_mean_s1 (done)
+== skip weather_mean_s2 (done)
+== skip weather_mean_s3 (done)
+== skip weather_mean_s4 (done)
+== skip st_night_tgt_s0 (done)
+== skip st_night_src_s0 (done)
+== skip st_night_tgt_s1 (done)
+== skip st_night_src_s1 (done)
+== skip st_night_tgt_s2 (done)
+== skip st_night_src_s2 (done)
+== skip st_night_tgt_s3 (done)
+== skip st_night_src_s3 (done)
+== skip st_night_tgt_s4 (done)
+== skip st_night_src_s4 (done)
+== skip segb0_plain_s0 (done)
+== skip segb0_weather_fda_s0 (done)
+== skip segb0_plain_s1 (done)
+== skip segb0_weather_fda_s1 (done)
+== skip segb0_plain_s2 (done)
+== skip segb0_weather_fda_s2 (done)
+== skip segb0_plain_s3 (done)
+== skip segb0_weather_fda_s3 (done)
+== skip segb0_plain_s4 (done)
+== skip segb0_weather_fda_s4 (done)
+== skip segb0_st_unseen_s0 (done)
+== skip segb0_st_unseen_s1 (done)
+== skip segb0_st_unseen_s2 (done)
+== skip segb0_st_unseen_s3 (done)
+== skip segb0_st_unseen_s4 (done)
+== segb0_st_all_s0  2026-12-16 23:15:20
+run segb0_st_all_s0: 2975 train crops, plus 1600 pseudo-labelled ACDC crops, weather ['fog', 'night', 'rain', 'snow', 'fda'] (p=0.5), 2000 iters, eval on ['cityscapes:val', 'acdc:val', 'foggy_driving:test', 'bdd100k:weather']
+iter    100  loss 0.2147  lr 5.73e-05  0.344 s/it  weather {'clear': 174, 'fda': 37, 'rain': 53, 'night': 40, 'fog': 49, 'snow': 47}
+iter    200  loss 0.1578  lr 5.46e-05  0.326 s/it  weather {'clear': 219, 'night': 43, 'fda': 44, 'fog': 33, 'snow': 28, 'rain': 33}
+iter    300  loss 0.1550  lr 5.19e-05  0.326 s/it  weather {'fog': 44, 'fda': 39, 'clear': 205, 'rain': 30, 'snow': 30, 'night': 52}
+iter    400  loss 0.1352  lr 4.91e-05  0.325 s/it  weather {'fda': 40, 'snow': 41, 'clear': 202, 'fog': 44, 'rain': 35, 'night': 38}
+iter    500  loss 0.1444  lr 4.63e-05  0.329 s/it  weather {'clear': 193, 'night': 43, 'fog': 33, 'snow': 43, 'rain': 49, 'fda': 39}
+  eval cityscapes/val 66.4  acdc/val/fog 62.8  acdc/val/night 24.6  acdc/val/rain 52.2  acdc/val/snow 50.4  acdc/val/all 48.2  foggy_driving/test/coarse 40.3  foggy_driving/test/fine 44.7  foggy_driving/test/all 44.5  bdd100k/weather/clear 40.2  bdd100k/weather/fog 40.2  bdd100k/weather/night 16.3  bdd100k/weather/rain 35.8  bdd100k/weather/snow 34.9  bdd100k/weather/all 36.7
+iter    600  loss 0.1364  lr 4.36e-05  2.061 s/it  weather {'clear': 206, 'fog': 39, 'fda': 40, 'snow': 45, 'night': 35, 'rain': 35}
+iter    700  loss 0.1316  lr 4.07e-05  0.332 s/it  weather {'clear': 179, 'fda': 41, 'fog': 45, 'snow': 36, 'night': 43, 'rain': 56}
+iter    800  loss 0.1360  lr 3.79e-05  0.337 s/it  weather {'clear': 210, 'snow': 38, 'fog': 40, 'fda': 43, 'rain': 35, 'night': 34}
+iter    900  loss 0.1261  lr 3.51e-05  0.335 s/it  weather {'clear': 191, 'fda': 39, 'rain': 37, 'fog': 51, 'night': 42, 'snow': 40}
+iter   1000  loss 0.1224  lr 3.22e-05  0.334 s/it  weather {'snow': 58, 'fog': 38, 'clear': 207, 'rain': 39, 'night': 31, 'fda': 27}
+  eval cityscapes/val 69.1  acdc/val/fog 60.4  acdc/val/night 25.3  acdc/val/rain 47.4  acdc/val/snow 47.0  acdc/val/all 45.6  foggy_driving/test/coarse 38.1  foggy_driving/test/fine 44.4  foggy_driving/test/all 43.6  bdd100k/weather/clear 39.4  bdd100k/weather/fog 40.7  bdd100k/weather/night 15.8  bdd100k/weather/rain 35.1  bdd100k/weather/snow 34.8  bdd100k/weather/all 36.0
+iter   1100  loss 0.1254  lr 2.93e-05  2.052 s/it  weather {'clear': 202, 'fog': 46, 'fda': 35, 'snow': 34, 'night': 41, 'rain': 42}
+iter   1200  loss 0.1209  lr 2.63e-05  0.334 s/it  weather {'rain': 36, 'clear': 193, 'night': 44, 'fda': 49, 'snow': 46, 'fog': 32}
+iter   1300  loss 0.1183  lr 2.34e-05  0.335 s/it  weather {'rain': 41, 'clear': 196, 'fda': 26, 'fog': 39, 'snow': 49, 'night': 49}
+iter   1400  loss 0.1214  lr 2.03e-05  0.333 s/it  weather {'rain': 34, 'clear': 195, 'snow': 46, 'night': 51, 'fog': 35, 'fda': 39}
+iter   1500  loss 0.1183  lr 1.73e-05  0.337 s/it  weather {'clear': 215, 'night': 44, 'snow': 34, 'fog': 33, 'fda': 42, 'rain': 32}
+  eval cityscapes/val 69.2  acdc/val/fog 60.5  acdc/val/night 25.4  acdc/val/rain 50.1  acdc/val/snow 47.7  acdc/val/all 46.5  foggy_driving/test/coarse 39.5  foggy_driving/test/fine 44.6  foggy_driving/test/all 43.8  bdd100k/weather/clear 40.6  bdd100k/weather/fog 32.5  bdd100k/weather/night 16.4  bdd100k/weather/rain 35.1  bdd100k/weather/snow 34.4  bdd100k/weather/all 36.8
+iter   1600  loss 0.1078  lr 1.41e-05  2.166 s/it  weather {'snow': 52, 'fog': 45, 'night': 29, 'clear': 203, 'fda': 39, 'rain': 32}
+iter   1700  loss 0.1191  lr 1.09e-05  0.335 s/it  weather {'clear': 195, 'rain': 41, 'fog': 32, 'night': 49, 'snow': 44, 'fda': 39}
+iter   1800  loss 0.1124  lr 7.59e-06  0.335 s/it  weather {'clear': 198, 'night': 41, 'fog': 36, 'fda': 43, 'rain': 41, 'snow': 41}
+iter   1900  loss 0.1138  lr 4.08e-06  0.334 s/it  weather {'night': 38, 'fda': 44, 'clear': 202, 'fog': 51, 'snow': 36, 'rain': 29}
+iter   2000  loss 0.1108  lr 6.42e-08  0.333 s/it  weather {'rain': 34, 'clear': 224, 'fda': 26, 'snow': 45, 'night': 36, 'fog': 35}
+  eval cityscapes/val 69.9  acdc/val/fog 61.4  acdc/val/night 25.1  acdc/val/rain 51.4  acdc/val/snow 48.9  acdc/val/all 47.3  foggy_driving/test/coarse 38.5  foggy_driving/test/fine 44.1  foggy_driving/test/all 43.2  bdd100k/weather/clear 40.1  bdd100k/weather/fog 36.2  bdd100k/weather/night 16.5  bdd100k/weather/rain 35.1  bdd100k/weather/snow 34.1  bdd100k/weather/all 36.6
+done: best acdc/val/all mIoU 48.2 at iter 500 -> runs/segb0_st_all_s0
+== batch finished 2026-12-16 23:38:08
+== evaluate segb0_st_all_s0  2026-12-16 23:38:08
+segb0_st_all_s0 (step 2000): acdc/val/fog@full 56.7  acdc/val/night@full 18.9  acdc/val/rain@full 48.5  acdc/val/snow@full 45.7  acdc/val/all@full 42.5
+segb0_st_all_s0 (step 2000): foggy_driving/test/coarse@half 37.4  foggy_driving/test/fine@half 44.7  foggy_driving/test/all@half 44.2
+== val check: must equal the acdc/val/*@full scores above  2026-12-16 23:40:23
+segb0_st_all_s0: wrote 406 predictions to /home/minghao/datasets/submission/segb0_st_all_s0_val_check  {'fog': 100, 'night': 106, 'rain': 100, 'snow': 100}  (133 s)
+all 42.48  fog 56.73  night 18.89  rain 48.48  snow 45.72
+== test predictions  2026-12-16 23:42:54
+segb0_st_all_s0: wrote 2000 predictions to /home/minghao/datasets/submission/segb0_st_all_s0_full  {'fog': 500, 'night': 500, 'rain': 500, 'snow': 500}  (648 s)
+wrote /home/minghao/datasets/submission/segb0_st_all_s0_full.zip (55.7 MB)
+segb0_st_all_s0_full.zip: 2000 PNGs in labelTrainIds/, names as the raw test files, 1080x1920 uint8, classes 0-18, 55.7 MB
+classes never predicted: none
+pixels equal to st_all_s0_full.zip: 73.3%
+segb0_st_all_s0: 208 tensors (3,719,539 weights) -> /home/minghao/datasets/submission/segb0_st_all_s0_last_weights.pth (15.0 MB), equal to last.pth, loads into segformer_b0
+== submission files ready  2026-12-16 23:54:17

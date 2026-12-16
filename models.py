@@ -5,6 +5,12 @@ VainF/DeepLabV3Plus-Pytorch at commit 4e1087d (MIT, code in third_party/vainf). 
 Cityscapes checkpoint best_deeplabv3plus_mobilenet_cityscapes_os16.pth (72.1% mIoU on
 Cityscapes val in the repo's README) is converted once by convert_vainf_checkpoint.py
 into a tensor-only copy, VAINF_CHECKPOINT.
+
+segformer_b0: SegFormer-B0 (MiT-B0 encoder, all-MLP decoder; segformer.py), the Transformer
+baseline. NVIDIA's Cityscapes checkpoint nvidia/segformer-b0-finetuned-cityscapes-1024-1024
+is converted once by convert_segformer_checkpoint.py into SEGFORMER_CHECKPOINT.
+
+CITYSCAPES_WEIGHTS: the Cityscapes weights each model starts from by default.
 """
 import sys
 from pathlib import Path
@@ -18,6 +24,8 @@ from labels import NUM_CLASSES
 VAINF_DIR = Path(__file__).resolve().parent / "third_party" / "vainf"
 VAINF_RAW_CHECKPOINT = Path("~/checkpoints/best_deeplabv3plus_mobilenet_cityscapes_os16.pth").expanduser()
 VAINF_CHECKPOINT = Path("~/checkpoints/vainf_deeplabv3plus_mbv2_cityscapes_os16_state.pth").expanduser()
+SEGFORMER_RAW_CHECKPOINT = Path("~/checkpoints/segformer_b0_cityscapes_1024/pytorch_model.bin").expanduser()
+SEGFORMER_CHECKPOINT = Path("~/checkpoints/segformer_b0_cityscapes_1024_state.pth").expanduser()
 
 
 def _tv_deeplabv3_mbv3(num_classes):
@@ -35,10 +43,17 @@ def _vainf_deeplabv3plus_mbv2(num_classes):
         num_classes=num_classes, output_stride=16, pretrained_backbone=False)
 
 
+def _segformer_b0(num_classes):
+    from segformer import SegFormer
+    return SegFormer(num_classes)
+
+
 MODELS = {
     "tv_deeplabv3_mbv3": _tv_deeplabv3_mbv3,
     "vainf_deeplabv3plus_mbv2": _vainf_deeplabv3plus_mbv2,
+    "segformer_b0": _segformer_b0,
 }
+CITYSCAPES_WEIGHTS = {"vainf_deeplabv3plus_mbv2": VAINF_CHECKPOINT, "segformer_b0": SEGFORMER_CHECKPOINT}
 
 
 def load_checkpoint(path):

@@ -98,6 +98,45 @@ def check_self_training(common, data, tmp, teacher):
                            for k in changed), changed
 
 
+def check_night_and_segformer(common, data, tmp, labels):
+    """Night weights draw night k times as often; SegFormer-B0 trains with AdamW and a 10x decoder."""
+    import argparse
+    from collections import Counter
+    from weather import WeatherAugment
+    # Target side: each night image is listed k times.
+    args = argparse.Namespace(data=data, pseudo=labels, crop=256, pseudo_unseen=False, night_weight_target=3)
+    ds = train.target_set(args)
+    base = ds.dataset
+    n_night = sum(e["condition"] == "night" for e in base.items)
+    assert n_night > 0 and len(ds) == len(base) + 2 * n_night
+    assert Counter(base.items[i]["condition"] for i in ds.indices)["night"] == 3 * n_night
+    # Source side: the drawn effects follow the weights (night 2 of 5 here), FDA targets too.
+    torch.manual_seed(0)
+    aug = WeatherAugment(effects=("rain", "night", "snow", "jitter"), p=1.0, effect_weights=[1, 2, 1, 1])
+    img = np.full((32, 32, 3), 128, np.uint8)
+    drawn = Counter(aug(img)[1] for _ in range(2000))
+    assert abs(drawn["night"] / 2000 - 0.4) < 0.04, drawn
+    try:
+        WeatherAugment(effects=("rain", "night"), effect_weights=[1])
+        raise AssertionError("a wrong number of weights must fail")
+    except ValueError:
+        pass
+    conds = train.image_conditions(data, "acdc:train")
+    assert len(conds) == len(train.image_paths(data, "acdc:train")) and "night" in conds
+    # A short SegFormer-B0 run from random weights, with the decoder at 10x the learning rate.
+    run = tmp / "runs" / "seg"
+    assert common[2:4] == ["--model", "tv_deeplabv3_mbv3"]
+    train.main(common[:2] + ["--model", "segformer_b0"] + common[4:]
+               + ["--name", "seg", "--iters", "2", "--eval-every", "2", "--weather", "fog", "night", "fda",
+                  "--night-weight-source", "2", "--optim", "adamw", "--lr", "6e-5", "--weight-decay", "0.01",
+                  "--head-lr-mult", "10", "--pseudo", str(labels), "--night-weight-target", "2"])
+    ck = torch.load(run / "last.pth", weights_only=True)
+    groups = ck["optimizer_state"]["param_groups"]
+    assert [g["lr_mult"] for g in groups] == [1.0, 10.0] and ck["args"]["model"] == "segformer_b0"
+    assert ck["args"]["optim"] == "adamw" and ck["args"]["night_weight_source"] == 2.0
+    print("night weights and SegFormer OK")
+
+
 def main():
     check_thresholds()
     with tempfile.TemporaryDirectory() as tmp:
@@ -151,6 +190,7 @@ def main():
         assert torch.load(tmp / "runs" / "f" / "last.pth", weights_only=True)["args"]["fda_targets"] == "acdc:train"
 
         check_self_training(common, data, tmp, tmp / "runs" / "f")
+        check_night_and_segformer(common, data, tmp, tmp / "pseudo")
     print("\ntrain checks passed")
 
 

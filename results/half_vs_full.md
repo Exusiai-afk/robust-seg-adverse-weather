@@ -15,6 +15,11 @@
 | `st_unseen` | 44.5 ± 0.2 (5) | 59.9 ± 0.5 (5) | 23.5 ± 0.7 (5) | 46.5 ± 0.3 (5) | 46.8 ± 0.7 (5) |
 | `st_all` | 44.5 ± 0.7 (5) | 60.1 ± 1.0 (5) | 22.7 ± 0.6 (5) | 46.6 ± 0.9 (5) | 47.2 ± 0.9 (5) |
 | `st_ref_unseen` | 44.2 ± 0.3 (5) | 59.7 ± 0.5 (5) | 23.3 ± 0.6 (5) | 45.9 ± 0.5 (5) | 46.4 ± 0.6 (5) |
+| `st_night_tgt` | 44.7 ± 0.5 (5) | 59.4 ± 1.3 (5) | 23.8 ± 0.6 (5) | 46.5 ± 0.8 (5) | 47.5 ± 0.9 (5) |
+| `st_night_src` | 44.3 ± 0.3 (5) | 59.5 ± 0.8 (5) | 23.8 ± 0.6 (5) | 46.3 ± 0.6 (5) | 46.5 ± 1.1 (5) |
+| `segb0_plain` | 42.9 ± 0.2 (5) | 62.3 ± 0.6 (5) | 20.7 ± 0.5 (5) | 47.0 ± 0.7 (5) | 46.1 ± 0.2 (5) |
+| `segb0_weather_fda` | 46.6 ± 0.9 (5) | 59.6 ± 1.5 (5) | 26.1 ± 0.2 (5) | 50.5 ± 0.9 (5) | 47.3 ± 1.0 (5) |
+| `segb0_st_unseen` | 47.3 ± 0.8 (5) | 61.1 ± 0.6 (5) | 26.0 ± 0.4 (5) | 50.9 ± 2.2 (5) | 48.1 ± 0.7 (5) |
 
 ## Means, ACDC val, full size
 
@@ -33,6 +38,11 @@
 | `st_unseen` | 39.2 ± 1.1 (5) | 51.2 ± 1.8 (5) | 19.9 ± 0.6 (5) | 45.2 ± 1.9 (5) | 41.8 ± 1.2 (5) |
 | `st_all` | 39.5 ± 1.2 (5) | 52.1 ± 2.4 (5) | 19.8 ± 0.3 (5) | 45.5 ± 1.6 (5) | 42.3 ± 1.1 (5) |
 | `st_ref_unseen` | 38.9 ± 1.2 (5) | 50.8 ± 1.9 (5) | 19.4 ± 0.6 (5) | 45.1 ± 1.4 (5) | 41.8 ± 1.5 (5) |
+| `st_night_tgt` | 39.3 ± 0.9 (5) | 50.8 ± 1.7 (5) | 20.2 ± 0.5 (5) | 45.4 ± 1.6 (5) | 42.2 ± 0.7 (5) |
+| `st_night_src` | 39.4 ± 0.8 (5) | 51.1 ± 1.4 (5) | 20.5 ± 0.5 (5) | 45.4 ± 1.1 (5) | 41.5 ± 0.6 (5) |
+| `segb0_plain` | 35.8 ± 0.3 (5) | 47.3 ± 0.9 (5) | 13.8 ± 0.3 (5) | 42.8 ± 0.7 (5) | 40.7 ± 0.7 (5) |
+| `segb0_weather_fda` | 37.6 ± 0.8 (5) | 47.6 ± 1.3 (5) | 19.0 ± 0.5 (5) | 42.9 ± 1.6 (5) | 39.7 ± 0.8 (5) |
+| `segb0_st_unseen` | 40.9 ± 1.3 (5) | 52.6 ± 2.3 (5) | 19.5 ± 0.9 (5) | 47.1 ± 2.6 (5) | 43.9 ± 0.9 (5) |
 
 ## Planned comparisons, half against full size
 
@@ -57,6 +67,15 @@ Difference of means a − b in mIoU points. Welch: unpaired, as in the log; pair
 | Pseudo-label loss (primary, 11-16): `st_unseen` − `mix_nolabel` | paired | all | +4.52 (p 0.00027, 5/5 seeds) | +6.29 (p 0.00022, 5/5 seeds) |
 | All 1600 images against unseen drives (descriptive): `st_all` − `st_unseen` | paired | all | +0.01 (p 0.98, 2/5 seeds) | +0.29 (p 0.051, 4/5 seeds) |
 | Reference guidance (primary, night, 11-16): `st_ref_unseen` − `st_unseen` | paired | night | -0.29 (p 0.022, 0/5 seeds) | -0.50 (p 0.0061, 0/5 seeds) |
+| Night x2, target side (primary at full size, night, α 0.025, 12-16): `st_night_tgt` − `st_unseen` | paired | night | +0.25 (p 0.37, 4/5 seeds) | +0.37 (p 0.3, 3/5 seeds) |
+| Night x2, source side (primary at full size, night, α 0.025, 12-16): `st_night_src` − `st_unseen` | paired | night | +0.27 (p 0.17, 3/5 seeds) | +0.62 (p 0.01, 5/5 seeds) |
+| Night x2, target against source side (descriptive): `st_night_tgt` − `st_night_src` | paired | night | -0.02 (p 0.95, 2/5 seeds) | -0.25 (p 0.44, 1/5 seeds) |
+| SegFormer-B0, whole recipe (primary at full size, 12-16): `segb0_st_unseen` − `segb0_plain` | welch | all | +4.33 (p 0.00015) | +5.04 (p 0.00079) |
+| SegFormer-B0, weather + FDA (descriptive): `segb0_weather_fda` − `segb0_plain` | welch | all | +3.66 (p 0.00052) | +1.80 (p 0.0046) |
+| SegFormer-B0, self-training (descriptive): `segb0_st_unseen` − `segb0_weather_fda` | paired | all | +0.66 (p 0.0044, 5/5 seeds) | +3.25 (p 0.00065, 5/5 seeds) |
+| SegFormer-B0 against the CNN, plain (descriptive): `segb0_plain` − `plain` | welch | all | +7.35 (p <0.0001) | +6.11 (p <0.0001) |
+| SegFormer-B0 against the CNN, weather + FDA (descriptive): `segb0_weather_fda` − `weather_fda` | welch | all | +4.22 (p <0.0001) | +2.06 (p 0.0019) |
+| SegFormer-B0 against the CNN, self-training (descriptive): `segb0_st_unseen` − `st_unseen` | welch | all | +2.79 (p 0.00098) | +1.69 (p 0.062) |
 
 ## Reading rules relative to the FDA gain (11-06), at each size
 
@@ -90,3 +109,12 @@ Difference of means a − b in mIoU points. Welch: unpaired, as in the log; pair
 | `st_unseen` − `mix_nolabel` | paired | +6.29 (p 0.00022, 5/5 seeds) | +8.11 (p 0.00089, 5/5 seeds) | +0.36 (p 0.37, 3/5 seeds) | +8.01 (p 0.00018, 5/5 seeds) | +8.76 (p <0.0001, 5/5 seeds) |
 | `st_all` − `st_unseen` | paired | +0.29 (p 0.051, 4/5 seeds) | +0.88 (p 0.25, 4/5 seeds) | -0.05 (p 0.84, 3/5 seeds) | +0.25 (p 0.27, 4/5 seeds) | +0.51 (p 0.032, 5/5 seeds) |
 | `st_ref_unseen` − `st_unseen` | paired | -0.31 (p 0.15, 0/5 seeds) | -0.38 (p 0.33, 1/5 seeds) | -0.50 (p 0.0061, 0/5 seeds) | -0.10 (p 0.77, 2/5 seeds) | +0.01 (p 0.96, 4/5 seeds) |
+| `st_night_tgt` − `st_unseen` | paired | +0.13 (p 0.69, 3/5 seeds) | -0.39 (p 0.54, 3/5 seeds) | +0.37 (p 0.3, 3/5 seeds) | +0.20 (p 0.66, 4/5 seeds) | +0.43 (p 0.31, 4/5 seeds) |
+| `st_night_src` − `st_unseen` | paired | +0.21 (p 0.35, 4/5 seeds) | -0.12 (p 0.67, 3/5 seeds) | +0.62 (p 0.01, 5/5 seeds) | +0.23 (p 0.61, 2/5 seeds) | -0.33 (p 0.39, 1/5 seeds) |
+| `st_night_tgt` − `st_night_src` | paired | -0.08 (p 0.8, 2/5 seeds) | -0.27 (p 0.58, 2/5 seeds) | -0.25 (p 0.44, 1/5 seeds) | -0.03 (p 0.95, 2/5 seeds) | +0.76 (p 0.033, 5/5 seeds) |
+| `segb0_st_unseen` − `segb0_plain` | welch | +5.04 (p 0.00079) | +5.22 (p 0.0048) | +5.75 (p <0.0001) | +4.30 (p 0.018) | +3.22 (p 0.00027) |
+| `segb0_weather_fda` − `segb0_plain` | welch | +1.80 (p 0.0046) | +0.31 (p 0.67) | +5.16 (p <0.0001) | +0.11 (p 0.89) | -0.98 (p 0.078) |
+| `segb0_st_unseen` − `segb0_weather_fda` | paired | +3.25 (p 0.00065, 5/5 seeds) | +4.91 (p 0.0026, 5/5 seeds) | +0.59 (p 0.11, 4/5 seeds) | +4.19 (p 0.0011, 5/5 seeds) | +4.20 (p <0.0001, 5/5 seeds) |
+| `segb0_plain` − `plain` | welch | +6.11 (p <0.0001) | +6.36 (p <0.0001) | +3.03 (p <0.0001) | +5.56 (p 0.00091) | +11.56 (p <0.0001) |
+| `segb0_weather_fda` − `weather_fda` | welch | +2.06 (p 0.0019) | +1.32 (p 0.15) | -0.03 (p 0.93) | +1.94 (p 0.051) | +2.53 (p 0.00091) |
+| `segb0_st_unseen` − `st_unseen` | welch | +1.69 (p 0.062) | +1.32 (p 0.35) | -0.34 (p 0.49) | +1.91 (p 0.22) | +2.10 (p 0.014) |

@@ -45,7 +45,8 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--split", choices=["test", "val"], default="test")
     ap.add_argument("--data", type=Path, default=Path("~/datasets/prepared"))
-    ap.add_argument("--model", choices=list(MODELS), default="vainf_deeplabv3plus_mbv2")
+    ap.add_argument("--model", choices=list(MODELS), default=None,
+                    help="default: the model of the run (its args.json)")
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--zip", action="store_true", help="also write <out>.zip with the PNGs inside labelTrainIds/")
@@ -54,6 +55,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.score and args.split != "val":
         ap.error("--score needs --split val: the test labels are not public")
+    if args.model is None:
+        args.model = json.loads((args.run / "args.json").read_text()).get("model", "vainf_deeplabv3plus_mbv2")
     device = torch.device(args.device)
     out_dir = args.out.expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -104,7 +107,7 @@ def main(argv=None):
     assert len(scales) == 1, f"{args.split} images of {args.data} have several scales: {scales}"
     scale = scales.pop()
     (out_dir.parent / f"{out_dir.name}.json").write_text(json.dumps(
-        {"run": str(args.run), "checkpoint": "last.pth", "split": args.split, "images": done,
+        {"run": str(args.run), "model": args.model, "checkpoint": "last.pth", "split": args.split, "images": done,
          "by_condition": counts, "data": str(args.data), "input_scale": scale,
          "input": ("full size" if scale == 1.0 else f"scale {scale}") + ", predictions at 1920x1080",
          "index_created": load_index(args.data)["created"], "date": time.strftime("%Y-%m-%d %H:%M")}, indent=1))

@@ -27,6 +27,289 @@ Setup notes:
 
 ---
 
+## 2026-12-16 — A second ACDC test-server submission: SegFormer-B0 `segb0_st_all_s0` (planned)
+
+Run on: local RX 9070, fp32. Scripts: `run_experiments.sh` section 17, `run_submission_segb0.sh`,
+`evaluate_runs.py`, `predict_test.py` (now reads the model from the run's `args.json`), `export_weights.py`.
+Files: `~/datasets/submission/segb0_st_all_s0_full.{zip,json}`, `segb0_st_all_s0_last_weights.pth`, copied
+to `LAB/final/submission/`.
+
+**Why.** The Transformer control (entry below) is measured on ACDC val. Decided by the team on 12-16, after
+the defense: submit its self-trained model to the test server as well, so that both architectures have one
+score on the only labels nobody has looked at. On 11-18 the coach answered "one submission is enough" to a
+question about the drives shared by ACDC train and test (entry of 11-18), before the Transformer was asked
+for. The server allows one semantic-segmentation submission per 48 h and six per 30 days; ours was 11-19.
+
+**What is submitted, fixed before any full-size SegFormer score and before the run exists.**
+`segb0_st_all_s0`, `last.pth`: the SegFormer counterpart of the submitted `st_all_s0`. Same seed (0), same
+rule as `st_all`: the pseudo-labels of its own teacher (`segb0_weather_fda_s0`, already written for all 1600
+ACDC train images) without the unseen-drive filter, the SegFormer recipe of section 16, 2000 steps. Input
+full-size ACDC test images, the same copy as on 11-19; form settings as on 11-19 (Semantic Segmentation,
+task "all adverse", none of the "Data used for training" boxes ticked). It is not chosen among seeds, and it
+is submitted whatever its val score.
+
+**Checks before uploading,** as on 11-19: `predict_test.py --split val --score` must reproduce the full-size
+val scores of `segb0_st_all_s0` exactly; the zip holds 2000 PNGs named as the raw test files, 1080×1920,
+classes 0–18, under 200 MB; the weights file equals `last.pth`'s `model_state` tensor by tensor.
+
+**How we will read it, fixed before the score.** One pair, one seed each: 40.17 (CNN) and the SegFormer
+score, both "all adverse". Descriptive only; no test. The evidence for the Transformer stays the 5-seed
+comparison on ACDC val at full size. The rank is counted as in the entry below, against the same 12-16
+snapshot of the leaderboard. A difference between the two test scores is read as "Transformer with its own
+Cityscapes weights and recipe" against "CNN", not as an effect of the architecture alone.
+
+**Files ready, 12-16 23:54** (`runs/submission_segb0_2026-12-16.log`). `segb0_st_all_s0` trained 23:15–23:38
+with 2975 Cityscapes crops plus 1600 pseudo-labelled ACDC crops, as `st_all_s0`. Checks:
+
+- `predict_test.py --split val --score` reproduces the full-size val scores of `evaluate_runs.py` to the
+  second decimal: all 42.48, fog 56.73, night 18.89, rain 48.48, snow 45.72 (`st_all_s0`: 38.49).
+- `check_submission.py`: 2000 PNGs inside `labelTrainIds/`, names identical to the raw test files, each
+  1080×1920 uint8 with classes 0–18, every class predicted somewhere, 55.7 MB (limit 200 MB). 73.3% of test
+  pixels equal those of the 11-19 CNN submission.
+- `export_weights.py`: `segb0_st_all_s0_last_weights.pth`, 208 tensors (3,719,539 weights), 15.0 MB, equal to
+  `last.pth`'s `model_state` tensor by tensor; loads strictly into `segformer_b0`.
+- sha256: zip `73476679…6dc517530`, weights `1ef9fb8d…b15f15e49`.
+
+**First upload, 2026-12-17 00:17 (by the user): not a SegFormer score.** The server lists it as
+"SegFormer-B0 self-training", task All Adverse Conditions, supervision unsupervised, model file
+`segb0_st_all_s0_last_weights.pth` (correct). Its result is 40.17, and all 19 class IoUs equal those of the
+11-19 CNN submission to the second decimal (road 76.69 … rider 18.47, read from both result pages 12-17). The
+two prediction sets agree on only 73.3% of test pixels, so identical scores mean the results zip uploaded was
+almost certainly the CNN's `st_all_s0_full.zip` (same folder, similar name), not `segb0_st_all_s0_full.zip`.
+This entry is therefore not a test score of SegFormer, and it is not to be submitted to the public benchmark.
+To avoid the mix-up, the two SegFormer files are also in `LAB/final/submission/segformer_upload/` alone.
+The server allows one upload per 48 h: the next is possible from 2026-12-19 00:17.
+
+**Test score.** Pending the second upload.
+
+---
+
+## 2026-12-16 — Where the test score 40.17 ranks on the public ACDC leaderboard
+
+Scripts: `leaderboard_rank.py`. Files: `results/acdc_leaderboard_semseg_2026-12-16.json` (snapshot),
+`results/acdc_leaderboard.md`.
+
+**Why.** At the poster defense (12-16) an examiner asked us to put the rank of the test score in the report.
+
+**How.** The benchmark page draws its tables from `GET /api/submissions/semSeg` on acdc.vision.ee.ethz.ch
+(public, no login), read 12-16; newest entry 2026-11-24. It lists 555 public submissions, 168 of them
+evaluated under task "all adverse" with an overall mIoU. Our submission is private, so it is not in the list:
+the rank is where 40.17 would enter, counting entries strictly above it. Our submission is stored as training
+data "unsupervised" (entry of 11-19), so the fair group is the 67 entries with exactly that training data.
+Entries are submissions, not methods: some methods appear several times.
+
+**Result.**
+
+| Group | Entries | Above 40.17 | Rank |
+| --- | --- | --- | --- |
+| All "all adverse" entries | 168 | 155 | 156 of 169 |
+| Unsupervised only (our category) | 67 | 55 | 56 of 68 |
+
+Neighbours among the unsupervised entries: DeepLabV3+ Xception-71, Cityscapes only, 41.65 (above); CLAN 39.04
+and DeepLabv2 Cityscapes only 37.97 (below). Of the twelve Cityscapes → ACDC baselines uploaded with the ACDC
+paper (2021-02-10, mostly DeepLabv2 ResNet-101), 40.17 is above nine: ADVENT 32.68, AdaptSegNet 33.35, CRST
+32.75, BDL 37.71, CLAN 39.04, among others. It is below FDA with self-training (45.74), RefineNet
+(43.67) and DeepLabV3+ Xception-71 (41.65). Published Transformer methods score far higher: DAFormer 55.36,
+HRDA 67.96, and Rein or VLTSeg (foundation-model backbones) about 77–78. For the report: our model has 5.2 M
+parameters and trains in minutes; the comparison shows where a compact CNN with this recipe stands, not a
+competitive entry.
+
+---
+
+## 2026-12-16 — Transformer baseline: SegFormer-B0 through the same ladder, +5.0 at full size, level with its untrained weights
+
+Run on: local RX 9070, fp32. Scripts: `segformer.py`, `convert_segformer_checkpoint.py`, `models.py`,
+`train.py --model segformer_b0 --optim adamw --head-lr-mult`, `pseudo_labels.py`, `evaluate_runs.py`,
+`compare_sizes.py`, `run_experiments.sh` section 16. Results: `runs/segb0_*`.
+
+**Question.** At the poster defense (12-16) an examiner asked for a simple Transformer control. Does the
+ladder (plain fine-tuning → synthetic weather + FDA → self-training) carry over to a Transformer of the same
+size, and where does it end compared with the CNN?
+
+**Model, checked before any run.**
+
+- SegFormer-B0 (Xie et al., NeurIPS 2021): MiT-B0 encoder (four stages of self-attention with reduced keys
+  and values, Mix-FFN) and an all-MLP decoder. 3.72 M parameters, against 5.23 M for VainF's DeepLabV3+.
+- Weights: NVIDIA's Cityscapes checkpoint `nvidia/segformer-b0-finetuned-cityscapes-1024-1024` (Hugging Face,
+  `pytorch_model.bin`, 14,957,601 bytes, sha256 `027ed78d…3194c`, downloaded 12-16 with the user's approval).
+  Same 19 classes in the same order (checked from its `config.json`).
+- Written in plain PyTorch (`segformer.py`, about 150 lines, computation as in Hugging Face's
+  `modeling_segformer.py`), because the shared venv gets no new packages. Parameter names are those of the
+  checkpoint, which loads strictly (208 tensors). The decoder's 1/4-size output is upsampled bilinearly to
+  the input size, as VainF's is.
+- Attention is written out (matmul, softmax, matmul), with queries in chunks at large inputs (exact; equal to
+  `F.scaled_dot_product_attention` within 2e-15 in float64). The first 200-step check used
+  `F.scaled_dot_product_attention`, which on the RX 9070 picks AOTriton's efficient attention: the loss was
+  NaN at step 6, in the backward pass. Written out, the same check trains normally: loss 0.33 → 0.22, 0.31 s
+  per step (CNN self-training 0.22 s), Cityscapes val 69.4 after 200 steps (69.9 before). The Cityscapes
+  scores below are the same with either attention.
+- Check against the published score, Cityscapes val, full 2048×1024 input, sliding 1024×1024 windows with
+  stride 768 (the SegFormer test setting): **76.19**, published 76.2. Whole image: 74.4 at full size
+  (`results/segformer_b0_source_cityscapes_val_fullres.json`), 69.9 at half size
+  (`results/segformer_b0_source_cityscapes_val.json`). VainF: 72.1 and 66.0.
+
+**Setup, fixed before training.**
+
+- Everything as for the CNN: prepared data at half size, 512 px crops, batch 8 (4 + 4 in self-training),
+  2000 steps, the same augmentations, pseudo-label rule and seeds 0–4. Starts from the Cityscapes weights
+  above; the student restarts from them too.
+- Optimizer: SegFormer's own recipe, not ours: AdamW, lr 6e-5, betas (0.9, 0.999), weight decay 0.01, decoder
+  at 10× the learning rate, our poly decay (power 0.9), no warm-up. SGD at 0.002 was chosen for the CNN.
+  Not tuned: one 200-step check on Cityscapes val only (`runs/sanity_segb0`), to see that it trains.
+- Runs: `segb0_source` (no training, evaluation only), `segb0_plain_s{0..4}` (`--weather none`),
+  `segb0_weather_fda_s{0..4}` (fog, night, rain, snow, FDA), pseudo-labels from each of these teachers in
+  `~/datasets/pseudo/segb0_weather_fda_s{0..4}`, `segb0_st_unseen_s{0..4}` (`--pseudo-unseen`).
+- Evaluation as for every run: final checkpoint; ACDC val at half size during training, at full size
+  afterwards.
+
+**How we will read it, fixed before training.** One planned test: ACDC val, all conditions, full size,
+`segb0_st_unseen` − `segb0_plain`, Welch over 5 seeds, α = 0.05.
+
+| Result | Reading |
+| --- | --- |
+| > 0 with p < 0.05 | The adaptation recipe also helps a Transformer of the same size. |
+| p ≥ 0.05 | No measurable gain for the Transformer: the recipe's gain may be specific to the CNN. |
+| < 0 with p < 0.05 | The recipe hurts the Transformer. |
+
+Everything else is descriptive: each rung against the rung below, per condition and at half size, and each
+rung against the CNN's. The CNN–Transformer comparison is not a controlled test of the architecture: the two
+also differ in their Cityscapes training and optimizer. We report it as "a Transformer of similar size with
+its own standard recipe", together with the time per step.
+
+**Result (batch `runs/batch_2026-12-16_feedback.log`, read 12-16).** The recipe helps the Transformer too:
+**`segb0_st_unseen` − `segb0_plain` = +5.04 at full size (Welch, p 0.00079)**, the first row of the table.
+Two descriptive findings qualify it. First, at full size the adapted SegFormer (40.9) only gets back to the
+untrained Cityscapes weights (41.1): fine-tuning on our half-size data first costs 5.3. Second, SegFormer is
+ahead of the CNN at every rung, by less at each step: +6.1, +2.1, +1.7 (p 0.062), and not at all at night.
+
+ACDC val all, full size, per seed:
+
+| Run | s0 | s1 | s2 | s3 | s4 | Mean |
+| --- | --- | --- | --- | --- | --- | --- |
+| `segb0_plain` | 35.7 | 36.1 | 36.2 | 35.9 | 35.4 | 35.8 |
+| `segb0_weather_fda` | 38.7 | 38.2 | 37.0 | 37.2 | 37.0 | 37.6 |
+| `segb0_st_unseen` | 43.1 | 40.9 | 39.5 | 40.5 | 40.4 | 40.9 |
+
+Means (5 seeds; `source` rows are one model without training), full size unless the column says half:
+
+| Run | ACDC all | fog | night | rain | snow | ACDC all, half | Cityscapes val | Foggy Driving | BDD night |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `source` (CNN) | 30.3 | 42.9 | 11.5 | 36.8 | 28.7 | 33.4 | 66.0 | 37.7 | 6.5 |
+| `plain` | 29.7 | 41.0 | 10.8 | 37.2 | 29.1 | 35.6 | 68.9 | 35.2 | 10.4 |
+| `weather_fda` | 35.6 | 46.3 | 19.0 | 41.0 | 37.2 | 42.4 | 66.8 | 40.1 | 18.2 |
+| `st_unseen` | 39.2 | 51.2 | 19.9 | 45.2 | 41.8 | 44.5 | 66.7 | 42.1 | 18.6 |
+| `segb0_source` | 41.1 | 57.7 | 15.7 | 47.6 | 44.5 | 44.6 | 69.9 | 43.0 | 13.7 |
+| `segb0_plain` | 35.8 | 47.3 | 13.8 | 42.8 | 40.7 | 42.9 | 70.5 | 39.6 | 12.9 |
+| `segb0_weather_fda` | 37.6 | 47.6 | 19.0 | 42.9 | 39.7 | 46.6 | 69.8 | 40.4 | 17.4 |
+| `segb0_st_unseen` | 40.9 | 52.6 | 19.5 | 47.1 | 43.9 | 47.3 | 69.5 | 42.4 | 17.0 |
+
+Each rung, full size (`results/half_vs_full.md`, per condition there):
+
+| Step | SegFormer-B0 | CNN |
+| --- | --- | --- |
+| weather + FDA − plain | +1.80 (Welch, p 0.0046); night +5.16, fog/rain/snow +0.3/+0.1/−1.0 | +5.9 |
+| self-training − weather + FDA | +3.25 (paired, p 0.00065, 5/5); night +0.59 (p 0.11) | +3.61 (p 0.00039, 5/5); night +0.89 |
+| whole recipe: self-training − plain | +5.04 (p 0.00079) | +9.5 |
+| half size, whole recipe | +4.33 (p 0.00015) | +8.9 |
+
+SegFormer − CNN, Welch: plain +6.11 (p < 0.0001), weather + FDA +2.06 (p 0.0019), self-training +1.69
+(p 0.062). At night: +3.03, −0.03, −0.34 (p 0.49).
+
+- **Size.** Fine-tuning on half-size data moves both models toward half size: against their untrained
+  weights, `plain` is +2.2 at half size and −0.6 at full size for the CNN, −1.7 and −5.3 for SegFormer. Why
+  SegFormer loses more is not tested; candidates are the half-size training data (its weights were trained on
+  1024 px crops of full-size images), its untuned optimizer recipe, or forgetting its longer Cityscapes
+  training. At half size the whole recipe ends 2.7 above the untrained weights (47.3 against 44.6).
+- **Night.** The synthetic weather and FDA give SegFormer the same night gain as the CNN (+5.2 against
+  +8.2 from a lower start), then both stop near 19.5–19.9. The untrained SegFormer is better at night than
+  the untrained CNN (15.7 against 11.5), but after adaptation the two are level.
+- **Cost.** 0.31 s per step (0.33 in self-training) against 0.22 for the CNN; with the evaluation every 500
+  steps (about 3 min each against 45 s) a SegFormer run took 22.6 min against 10.8 min.
+
+**Reading.** As planned: the adaptation recipe also helps a Transformer of the same size (+5.0, p < 0.001).
+Descriptively, the stronger starting point matters more than the adaptation for the Transformer at full
+size: its untrained weights (41.1) already beat our best adapted CNN (39.2), and our half-size recipe first
+loses ground before it wins it back. The comparison is not a controlled test of the architecture (different
+Cityscapes training and optimizer, see above). The test-server score of `segb0_st_all_s0` is in the entry
+above.
+
+---
+
+## 2026-12-16 — Night weighted more in self-training: +0.6 at night from the source side, no gain from the target side
+
+Run on: local RX 9070, fp32. Scripts: `train.py --night-weight-target / --night-weight-source`,
+`weather.py` (weighted draws), `evaluate_runs.py`, `compare_sizes.py`, `run_experiments.sh` section 15.
+Results: `runs/st_night_{tgt,src}_s{0..4}`.
+
+**Question.** At the poster defense (12-16) an examiner suggested weighting night more, as the poster's
+future work implied: night is the weakest condition (`st_unseen` 19.9 at full size, against 41.8–51.2 for
+the others). Does night gain if the student sees more of it, and from which side?
+
+What we know already: the pseudo-labels are worst at night (83.1% correct against 94–97%; entry of 11-06),
+and the pseudo-label loss adds only +0.4 at night (`st_unseen` − `mix_nolabel`, p 0.37). So more night
+pseudo-labels could also mean more wrong labels. Source crops styled as night keep exact labels.
+
+**Setup, fixed before training.** Exactly `st_unseen` (VainF's weights, 2000 steps, the same teachers'
+pseudo-labels `~/datasets/pseudo/weather_fda_s{0..4}`, recordings of ACDC val left out, seeds 0–4), plus one
+change each:
+
+| Run | Change | Night share |
+| --- | --- | --- |
+| `st_night_tgt` | `--night-weight-target 2`: each ACDC night image is listed twice per pass over the 936 pseudo-labelled images | target crops: 307/936 = 32.8% → 614/1243 = 49.4% |
+| `st_night_src` | `--night-weight-source 2`: synthetic night has weight 2 among the five effects, and ACDC night images weight 2 among the FDA targets | synthetic night 10% → 16.7% of source crops (the other effects 10% → 8.3% each); night FDA targets 25% → 40%; night-styled source crops 12.5% → 20% |
+
+With weights, effects and FDA targets are drawn with `rng.choice` instead of `rng.integers`, so the random
+stream differs from `st_unseen` even at the same seed. Pairing by seed pairs the teacher (its labels), not
+the random stream. Checked in `check_train.py`: night drawn 40% of the time at weight 2 of 5; the target list
+holds night k times. A 100-step check with both weights at 2, Cityscapes val only (`runs/sanity_night`):
+night drawn 37 and 38 times per 50 steps against 15–23 for each other effect, 0.22 s per step as `st_unseen`.
+
+**How we will read it, fixed before training.** ACDC night, full size. Two tests, each arm − `st_unseen`,
+paired over the 5 seeds, α = 0.025 each.
+
+| Result | Reading |
+| --- | --- |
+| > 0 with p < 0.025 | Weighting night on that side helps night. Report the cost on the other conditions and overall. |
+| p ≥ 0.025 | No measurable night gain from that weighting at this scale. |
+| < 0 with p < 0.025 | It hurts night. |
+
+Descriptive only: all conditions at full size, the other three conditions, half size, BDD100K night,
+Cityscapes val, and `st_night_tgt` against `st_night_src`.
+
+**Result (batch `runs/batch_2026-12-16_feedback.log`, read 12-16).** Source side: a small night gain,
+**+0.62 at full size (paired, p 0.010, 5/5 seeds)**, the first row of the table. Target side: no measurable
+gain, +0.37 (p 0.30, 3/5 seeds). Neither arm costs anything measurable on the other conditions.
+
+ACDC val night, full size, per seed:
+
+| Run | s0 | s1 | s2 | s3 | s4 | Mean |
+| --- | --- | --- | --- | --- | --- | --- |
+| `st_unseen` | 19.6 | 19.7 | 20.8 | 19.9 | 19.4 | 19.9 |
+| `st_night_tgt` | 19.9 | 21.0 | 20.4 | 19.7 | 20.2 | 20.2 |
+| `st_night_src` | 20.2 | 20.2 | 21.3 | 20.2 | 20.5 | 20.5 |
+
+Descriptive, means over 5 seeds (`results/summary.md`, `results/half_vs_full.md`):
+
+| Run | ACDC all | fog | night | rain | snow | ACDC all, half | night, half | BDD night | Cityscapes val | Foggy Driving |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `st_unseen` | 39.2 | 51.2 | 19.9 | 45.2 | 41.8 | 44.5 | 23.5 | 18.6 | 66.7 | 42.1 |
+| `st_night_tgt` | 39.3 | 50.8 | 20.2 | 45.4 | 42.2 | 44.7 | 23.8 | 18.3 | 66.7 | 41.8 |
+| `st_night_src` | 39.4 | 51.1 | 20.5 | 45.4 | 41.5 | 44.3 | 23.8 | 18.6 | 66.6 | 42.4 |
+
+- Against `st_unseen` at full size, paired: all +0.13 (p 0.69) and +0.21 (p 0.35); fog −0.39 and −0.12; rain
+  +0.20 and +0.23; snow +0.43 and −0.33 (target and source side; every p ≥ 0.31).
+- At half size the night gain is +0.25 (p 0.37) and +0.27 (p 0.17). BDD100K night and Cityscapes val do not
+  move. Target against source side, night at full size: −0.25 (p 0.44).
+
+**Reading.** Showing the student more night helps a little when the extra night is styled source crops,
+whose labels are exact, and not measurably when it is more ACDC night images with their pseudo-labels.
+That fits with what was known (night pseudo-labels 83.1% correct, pseudo-label loss +0.4 at night) but this
+run does not test it. The gain is small: 0.6 of the 9.1 points that the whole ladder adds at night
+(10.8 → 19.9), and night stays far behind the other conditions (20.5 against 41.5–51.1). Weighting decides
+how often night is seen; at this scale what limits night is the quality of its pseudo-labels.
+
+---
+
 ## 2026-11-22 — Synthetic weather with the mean colour instead of the full FDA swap
 
 Run on: local RX 9070, fp32. Scripts: `run_experiments.sh` section 14, `train.py --fda-beta 0 0`,

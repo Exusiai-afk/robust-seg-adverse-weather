@@ -99,4 +99,30 @@ done
 for s in 0 1 2 3 4; do
   run "weather_mean_s$s" --weather fog night rain snow fda --fda-targets acdc:train --fda-beta 0 0 --seed "$s"
 done
+# 15. Examiner feedback (12-16): weight night more in self-training. As st_unseen, with night drawn twice as
+#     often on the target side (pseudo-labelled ACDC night images) or on the source side (synthetic night
+#     and night FDA targets).
+for s in 0 1 2 3 4; do
+  labels=~/datasets/pseudo/weather_fda_s$s
+  run "st_night_tgt_s$s" --weather fog night rain snow fda --pseudo "$labels" --pseudo-unseen \
+    --night-weight-target 2 --seed "$s"
+  run "st_night_src_s$s" --weather fog night rain snow fda --pseudo "$labels" --pseudo-unseen \
+    --night-weight-source 2 --seed "$s"
+done
+# 16. Examiner feedback (12-16): a Transformer of similar size through the same ladder. SegFormer-B0 from
+#     NVIDIA's Cityscapes weights, with its own optimizer recipe (AdamW 6e-5, decoder 10x).
+SEG="--model segformer_b0 --optim adamw --lr 6e-5 --weight-decay 0.01 --head-lr-mult 10"
+for s in 0 1 2 3 4; do
+  run "segb0_plain_s$s" $SEG --weather none --seed "$s"
+  run "segb0_weather_fda_s$s" $SEG --weather fog night rain snow fda --seed "$s"
+done
+for s in 0 1 2 3 4; do
+  labels=~/datasets/pseudo/segb0_weather_fda_s$s
+  [ -f "$labels/meta.json" ] || python -u pseudo_labels.py --run "runs/segb0_weather_fda_s$s" --out "$labels" || exit 1
+  run "segb0_st_unseen_s$s" $SEG --weather fog night rain snow fda --pseudo "$labels" --pseudo-unseen --seed "$s"
+done
+# 17. Second ACDC test-server submission (12-16, after the defense; EXPERIMENT_LOG): the SegFormer-B0
+#     counterpart of st_all_s0, with the pseudo-labels of segb0_weather_fda_s0 on all 1600 ACDC train
+#     images. Like st_all it trains on drives that ACDC val shares; run_submission_segb0.sh uses it.
+run "segb0_st_all_s0" $SEG --weather fog night rain snow fda --pseudo ~/datasets/pseudo/segb0_weather_fda_s0 --seed 0
 echo "== batch finished $(date '+%F %T')"

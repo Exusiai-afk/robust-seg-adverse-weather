@@ -356,12 +356,15 @@ class WeatherAugment:
     uses 0.005-0.02 (visibility 600-150 m); our default goes up to 0.04 (75 m).
     fda_beta: (min, max) of the FDA band, sampled uniformly. From 0.03 on, flat regions of
     a 512 px crop turn blotchy (see show_fda.py).
+    effect_weights / fda_weights: relative weights of the effects / of the FDA targets (one per
+    item; e.g. 2 for night). None draws uniformly, with the same random calls as before these
+    options existed, so earlier runs stay reproducible.
     """
 
     EFFECTS = ("fog", "night", "rain", "snow", "fda", "night_simple", "jitter")
 
     def __init__(self, effects=("fog", "night", "rain", "snow"), p=0.5, fda_targets=None,
-                 fog_beta=(0.005, 0.04), fda_beta=(0.005, 0.02)):
+                 fog_beta=(0.005, 0.04), fda_beta=(0.005, 0.02), effect_weights=None, fda_weights=None):
         unknown = set(effects) - set(self.EFFECTS)
         if unknown:
             raise ValueError(f"unknown effects {unknown}")
@@ -371,6 +374,17 @@ class WeatherAugment:
             raise ValueError(f"fog_beta must be 0 < min <= max, got {fog_beta}")
         self.effects, self.p, self.fda_targets = tuple(effects), p, list(fda_targets or [])
         self.fog_beta, self.fda_beta = tuple(fog_beta), tuple(fda_beta)
+        self.effect_p = self._probabilities(effect_weights, len(self.effects), "effect_weights")
+        self.fda_p = self._probabilities(fda_weights, len(self.fda_targets), "fda_weights")
+
+    @staticmethod
+    def _probabilities(weights, n, name):
+        if weights is None:
+            return None
+        w = np.asarray(weights, dtype=np.float64)
+        if w.shape != (n,) or (w < 0).any() or w.sum() <= 0:
+            raise ValueError(f"{name} needs {n} non-negative weights, got {weights}")
+        return w / w.sum()
 
     @property
     def needs_depth(self):
@@ -383,7 +397,8 @@ class WeatherAugment:
         rng = np.random.default_rng(int(torch.randint(0, 2 ** 31 - 1, ())))
         if rng.random() >= self.p:
             return img, "clear"
-        name = self.effects[rng.integers(len(self.effects))]
+        k = rng.integers(len(self.effects)) if self.effect_p is None else rng.choice(len(self.effects), p=self.effect_p)
+        name = self.effects[k]
         if name == "fog":
             if depth is None:
                 raise ValueError("fog needs a depth map")
@@ -414,7 +429,9 @@ class WeatherAugment:
         elif name == "jitter":
             out = color_jitter(img, rng)
         else:
-            target = self.fda_targets[rng.integers(len(self.fda_targets))]
+            j = (rng.integers(len(self.fda_targets)) if self.fda_p is None
+                 else rng.choice(len(self.fda_targets), p=self.fda_p))
+            target = self.fda_targets[j]
             if not isinstance(target, np.ndarray):
                 target = cv2.cvtColor(cv2.imread(str(target), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
             out = fda(img, random_crop(target, *img.shape[:2], rng), beta=rng.uniform(*self.fda_beta))

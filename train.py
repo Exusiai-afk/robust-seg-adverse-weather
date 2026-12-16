@@ -5,7 +5,7 @@
     python train.py --name st --pseudo ~/datasets/pseudo/weather_fda_s0  # half of each batch: ACDC
     python train.py --resume runs/weather_all/last.pth      # continue an interrupted run
 
-Starts from VainF's Cityscapes weights by default. Trains in fp32 (fp16 breaks VainF on
+Starts from the model's own Cityscapes weights by default (models.CITYSCAPES_WEIGHTS). Trains in fp32 (fp16 breaks VainF on
 the RX 9070, see EXPERIMENT_LOG.md). Writes runs/<name>/: last.pth and best.pth
 (checkpoints), log.jsonl (one JSON line per log step and evaluation) and args.json.
 --time-limit stops cleanly and saves before a cluster job's wall time runs out.
@@ -23,12 +23,12 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Subset
 
 from data import SegDataset, load_index, recording
 from evaluate import PRECISIONS, evaluate, make_loader, result_key
 from labels import IGNORE
-from models import MODELS, VAINF_CHECKPOINT, build_model, load_checkpoint, logits
+from models import CITYSCAPES_WEIGHTS, MODELS, build_model, load_checkpoint, logits
 from weather import WeatherAugment
 
 
@@ -37,8 +37,9 @@ def parse_args(argv=None):
     ap.add_argument("--name", help="run name; output goes to runs/<name>")
     ap.add_argument("--data", type=Path, default=Path("~/datasets/prepared"))
     ap.add_argument("--model", choices=list(MODELS), default="vainf_deeplabv3plus_mbv2")
-    ap.add_argument("--init", type=Path, default=VAINF_CHECKPOINT,
-                    help="weights to start from ('none' for the model's own initialisation)")
+    ap.add_argument("--init", type=Path, default=None,
+                    help="weights to start from (default: the model's Cityscapes weights; 'none' for the "
+                         "model's own initialisation)")
     ap.add_argument("--resume", type=Path, help="continue from a last.pth of this script")
     ap.add_argument("--weather", nargs="+", default=["fog", "night", "rain", "snow"],
                     help="effects from weather.WeatherAugment.EFFECTS, or 'none'")
@@ -57,10 +58,21 @@ def parse_args(argv=None):
     ap.add_argument("--pseudo-weight", type=float, default=1.0,
                     help="with --pseudo: weight of the pseudo-label loss. 0 is the control: the ACDC crops still "
                          "pass through the network (BatchNorm sees them) but give no gradient")
+    ap.add_argument("--night-weight-target", type=int, default=1,
+                    help="with --pseudo: each ACDC night image appears this many times per pass over the "
+                         "pseudo-labelled images (1: as often as the others)")
+    ap.add_argument("--night-weight-source", type=float, default=1.0,
+                    help="weight of the synthetic night effect among the --weather effects, and of ACDC night "
+                         "images among the FDA targets (1: uniform, as before)")
     ap.add_argument("--iters", type=int, default=2000)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--crop", type=int, default=512)
-    ap.add_argument("--lr", type=float, default=0.002, help="peak learning rate (SGD, poly decay)")
+    ap.add_argument("--optim", choices=["sgd", "adamw"], default="sgd",
+                    help="sgd (momentum) for the CNNs; adamw is SegFormer's own recipe")
+    ap.add_argument("--lr", type=float, default=0.002, help="peak learning rate (poly decay)")
+    ap.add_argument("--head-lr-mult", type=float, default=1.0,
+                    help="learning-rate factor of the decoder (SegFormer's recipe: 10); needs a model "
+                         "with head_parameters()")
     ap.add_argument("--momentum", type=float, default=0.9)
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--freeze-bn", action="store_true", help="keep BatchNorm statistics fixed")
@@ -99,14 +111,44 @@ def image_paths(root, spec):
             if e["dataset"] == dataset and e["split"] == split and e.get(key)]
 
 
+def image_conditions(root, spec):
+    """Condition of each image of image_paths(root, spec), in the same order."""
+    dataset, split, *ref = spec.split(":")
+    key = ref[0] if ref else "image"
+    return [e.get("condition") for e in load_index(Path(root).expanduser())["items"]
+            if e["dataset"] == dataset and e["split"] == split and e.get(key)]
+
+
 def target_set(args):
-    """Pseudo-labelled ACDC train crops. The dataset's own labels are never opened."""
+    """Pseudo-labelled ACDC train crops. The dataset's own labels are never opened.
+
+    --night-weight-target k > 1 lists every night image k times, so a shuffled pass draws night
+    images k times as often as before; the others are still drawn once per pass."""
     skip = ()
     if getattr(args, "pseudo_unseen", False):
         skip = {recording(e["name"]) for e in load_index(args.data)["items"]
                 if e["dataset"] == "acdc" and e["split"] == "val"}
-    return SegDataset(args.data, "acdc", "train", labels=False, pseudo=args.pseudo, crop=args.crop, flip=True,
-                      skip_recordings=skip)
+    ds = SegDataset(args.data, "acdc", "train", labels=False, pseudo=args.pseudo, crop=args.crop, flip=True,
+                    skip_recordings=skip)
+    k = getattr(args, "night_weight_target", 1)
+    if k == 1:
+        return ds
+    night = [i for i, e in enumerate(ds.items) if e["condition"] == "night"]
+    return Subset(ds, list(range(len(ds))) + night * (k - 1))
+
+
+def make_optimizer(model, args):
+    """SGD with momentum (the CNN runs) or AdamW; the decoder may get a larger learning rate."""
+    mult = getattr(args, "head_lr_mult", 1.0)
+    if mult != 1.0:
+        head = {id(p) for p in model.head_parameters()}
+        groups = [{"params": [p for p in model.parameters() if id(p) not in head], "lr_mult": 1.0},
+                  {"params": [p for p in model.parameters() if id(p) in head], "lr_mult": mult}]
+    else:
+        groups = [{"params": list(model.parameters()), "lr_mult": 1.0}]
+    if getattr(args, "optim", "sgd") == "adamw":
+        return torch.optim.AdamW(groups, lr=args.lr, betas=(0.9, 0.999), weight_decay=args.weight_decay)
+    return torch.optim.SGD(groups, lr=args.lr, momentum=args.momentum, weight_decay=args.weight_decay)
 
 
 def train_loader(dataset, batch, workers, device, seed):
@@ -172,6 +214,8 @@ def main(argv=None):
             args.iters = cli.iters
         start_it, best = resume_state["iter"], resume_state["best"]
 
+    if args.init is None:
+        args.init = CITYSCAPES_WEIGHTS.get(args.model)  # None: the model's own initialisation
     out = args.runs / args.name
     out.mkdir(parents=True, exist_ok=True)
     (out / "args.json").write_text(json.dumps({k: str(v) if isinstance(v, Path) else v
@@ -188,8 +232,7 @@ def main(argv=None):
     model = build_model(args.model, init).to(device)
     if resume_state:
         model.load_state_dict(load_checkpoint(args.resume))
-    opt = torch.optim.SGD(model.parameters(), lr=args.lr, momentum=args.momentum,
-                          weight_decay=args.weight_decay)
+    opt = make_optimizer(model, args)
     if resume_state:
         opt.load_state_dict(resume_state["optimizer_state"])
 
@@ -198,8 +241,15 @@ def main(argv=None):
     # Runs saved before --fog-beta existed used the default range.
     fog_beta = getattr(args, "fog_beta", [0.005, 0.04])
     fda_targets = image_paths(args.data, args.fda_targets) if "fda" in effects else None
+    night_w = getattr(args, "night_weight_source", 1.0)
+    effect_weights = fda_weights = None
+    if night_w != 1.0:
+        effect_weights = [night_w if e == "night" else 1.0 for e in effects]
+        if fda_targets:
+            fda_weights = [night_w if c == "night" else 1.0 for c in image_conditions(args.data, args.fda_targets)]
     augment = WeatherAugment(effects=effects, p=args.weather_p, fda_targets=fda_targets, fog_beta=fog_beta,
-                             fda_beta=getattr(args, "fda_beta", [0.005, 0.02])) if effects else None
+                             fda_beta=getattr(args, "fda_beta", [0.005, 0.02]), effect_weights=effect_weights,
+                             fda_weights=fda_weights) if effects else None
     train_set = SegDataset(args.data, "cityscapes", "train", crop=args.crop, flip=True, augment=augment)
     # With pseudo-labels, half of each batch is ACDC, so the batch keeps its shape for MIOpen.
     target, target_batch, target_workers, target_text = None, 0, 0, ""
@@ -227,7 +277,7 @@ def main(argv=None):
             set_bn_eval(model)
         lr = args.lr * (1 - it / args.iters) ** 0.9
         for g in opt.param_groups:
-            g["lr"] = lr
+            g["lr"] = lr * g.get("lr_mult", 1.0)
         image, label = batch["image"], batch["label"]
         n_source = len(image)
         if target is not None:

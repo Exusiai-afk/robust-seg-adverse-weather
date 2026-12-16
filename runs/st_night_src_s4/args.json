@@ -1,0 +1,47 @@
+{
+ "name": "st_night_src_s4",
+ "data": "~/datasets/prepared",
+ "model": "vainf_deeplabv3plus_mbv2",
+ "init": "/home/minghao/checkpoints/vainf_deeplabv3plus_mbv2_cityscapes_os16_state.pth",
+ "resume": null,
+ "weather": [
+  "fog",
+  "night",
+  "rain",
+  "snow",
+  "fda"
+ ],
+ "weather_p": 0.5,
+ "fog_beta": [
+  0.005,
+  0.04
+ ],
+ "fda_targets": "acdc:train",
+ "fda_beta": [
+  0.005,
+  0.02
+ ],
+ "pseudo": "/home/minghao/datasets/pseudo/weather_fda_s4",
+ "pseudo_unseen": true,
+ "pseudo_weight": 1.0,
+ "night_weight_target": 1,
+ "night_weight_source": 2.0,
+ "iters": 2000,
+ "batch": 8,
+ "crop": 512,
+ "optim": "sgd",
+ "lr": 0.002,
+ "head_lr_mult": 1.0,
+ "momentum": 0.9,
+ "weight_decay": 0.0001,
+ "freeze_bn": false,
+ "precision": "fp32",
+ "eval_every": 500,
+ "eval_sets": null,
+ "log_every": 100,
+ "workers": 10,
+ "seed": 4,
+ "time_limit": null,
+ "device": "cuda",
+ "runs": "runs"
+}

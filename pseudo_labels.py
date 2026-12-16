@@ -63,7 +63,8 @@ def main(argv=None):
     ap.add_argument("--run", type=Path, required=True, help="run folder; its last.pth is the teacher")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--data", type=Path, default=Path("~/datasets/prepared"))
-    ap.add_argument("--model", choices=list(MODELS), default="vainf_deeplabv3plus_mbv2")
+    ap.add_argument("--model", choices=list(MODELS), default=None,
+                    help="default: the model of the run (its args.json)")
     ap.add_argument("--portion", type=float, default=0.66, help="quantile of each class's confidences")
     ap.add_argument("--cap", type=float, default=0.9, help="upper limit of a threshold")
     ap.add_argument("--batch", type=int, default=4)
@@ -75,6 +76,8 @@ def main(argv=None):
     out_dir.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
+    if args.model is None:
+        args.model = json.loads((args.run / "args.json").read_text()).get("model", "vainf_deeplabv3plus_mbv2")
     model = build_model(args.model, args.run / "last.pth").to(device)
     loader = DataLoader(SegDataset(args.data, "acdc", "train", labels=False), batch_size=args.batch,
                         num_workers=args.workers, pin_memory=device.type == "cuda")

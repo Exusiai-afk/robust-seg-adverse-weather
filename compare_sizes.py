@@ -24,7 +24,8 @@ from summarize_runs import final_eval
 SIZES = (("half", ""), ("full", "@full"))
 CONDITIONS = ("all", "fog", "night", "rain", "snow")
 MEANS = ["plain", "weather_fixed", "jitter", "fda", "fda_mean", "fda_ref", "weather_fda", "weather_mean",
-         "bn_mix", "mix_nolabel", "st_unseen", "st_all", "st_ref_unseen"]
+         "bn_mix", "mix_nolabel", "st_unseen", "st_all", "st_ref_unseen", "st_night_tgt", "st_night_src",
+         "segb0_plain", "segb0_weather_fda", "segb0_st_unseen"]
 # (a, b, test, condition of the planned test, what it is). Difference is a − b.
 COMPARISONS = [
     ("weather_fixed", "plain", "welch", "all", "Synthetic weather (primary, 11-05)"),
@@ -44,6 +45,15 @@ COMPARISONS = [
     ("st_unseen", "mix_nolabel", "paired", "all", "Pseudo-label loss (primary, 11-16)"),
     ("st_all", "st_unseen", "paired", "all", "All 1600 images against unseen drives (descriptive)"),
     ("st_ref_unseen", "st_unseen", "paired", "night", "Reference guidance (primary, night, 11-16)"),
+    ("st_night_tgt", "st_unseen", "paired", "night", "Night x2, target side (primary at full size, night, α 0.025, 12-16)"),
+    ("st_night_src", "st_unseen", "paired", "night", "Night x2, source side (primary at full size, night, α 0.025, 12-16)"),
+    ("st_night_tgt", "st_night_src", "paired", "night", "Night x2, target against source side (descriptive)"),
+    ("segb0_st_unseen", "segb0_plain", "welch", "all", "SegFormer-B0, whole recipe (primary at full size, 12-16)"),
+    ("segb0_weather_fda", "segb0_plain", "welch", "all", "SegFormer-B0, weather + FDA (descriptive)"),
+    ("segb0_st_unseen", "segb0_weather_fda", "paired", "all", "SegFormer-B0, self-training (descriptive)"),
+    ("segb0_plain", "plain", "welch", "all", "SegFormer-B0 against the CNN, plain (descriptive)"),
+    ("segb0_weather_fda", "weather_fda", "welch", "all", "SegFormer-B0 against the CNN, weather + FDA (descriptive)"),
+    ("segb0_st_unseen", "st_unseen", "welch", "all", "SegFormer-B0 against the CNN, self-training (descriptive)"),
 ]
 RULE_RUNS = ("jitter", "fda_mean", "fda_ref")  # read against 2/3 and 1/3 of the fda − plain gain
 

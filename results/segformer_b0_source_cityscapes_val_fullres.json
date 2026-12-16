@@ -1,0 +1,40 @@
+{
+ "meta": {
+  "model": "segformer_b0",
+  "checkpoint": "/home/minghao/checkpoints/segformer_b0_cityscapes_1024_state.pth",
+  "sets": [
+   "cityscapes:val"
+  ],
+  "precision": "fp32",
+  "date": "2026-12-16 14:45"
+ },
+ "results": {
+  "cityscapes/val": {
+   "mIoU": 0.7443087850305394,
+   "safety_mIoU": 0.7426195916634064,
+   "pixel_acc": 0.9565239551020656,
+   "pixels": 917018489,
+   "per_class": {
+    "road": 0.9792018552362449,
+    "sidewalk": 0.835293487733796,
+    "building": 0.9168689967145439,
+    "wall": 0.5237489774869296,
+    "fence": 0.5252691609594786,
+    "pole": 0.6149496271983097,
+    "traffic light": 0.681893960259226,
+    "traffic sign": 0.7586316420448107,
+    "vegetation": 0.9218369549255891,
+    "terrain": 0.6369149351902859,
+    "sky": 0.9466025479247505,
+    "person": 0.7936084707242774,
+    "rider": 0.5411096505471117,
+    "car": 0.9378542347416058,
+    "truck": 0.6548508487427943,
+    "bus": 0.8037458965243073,
+    "train": 0.7036549582813628,
+    "motorcycle": 0.6102151380541765,
+    "bicycle": 0.7556155722906481
+   }
+  }
+ }
+}
