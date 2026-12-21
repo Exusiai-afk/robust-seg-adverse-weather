@@ -27,7 +27,7 @@ Setup notes:
 
 ---
 
-## 2026-12-16 — A second ACDC test-server submission: SegFormer-B0 `segb0_st_all_s0` (planned)
+## 2026-12-16 — A second ACDC test-server submission: SegFormer-B0 `segb0_st_all_s0` scores 42.10 (CNN 40.17)
 
 Run on: local RX 9070, fp32. Scripts: `run_experiments.sh` section 17, `run_submission_segb0.sh`,
 `evaluate_runs.py`, `predict_test.py` (now reads the model from the run's `args.json`), `export_weights.py`.
@@ -80,7 +80,42 @@ This entry is therefore not a test score of SegFormer, and it is not to be submi
 To avoid the mix-up, the two SegFormer files are also in `LAB/final/submission/segformer_upload/` alone.
 The server allows one upload per 48 h: the next is possible from 2026-12-19 00:17.
 
-**Test score.** Pending the second upload.
+**Second upload, 2026-12-21 11:36: the SegFormer score.** Uploaded by Claude in the user's logged-in browser, at
+the user's request. The browser tool takes at most 10 MB per call, so both files went into the page in 7 MB
+pieces and were joined there; their sha256 in the page equalled the values above before the form was sent.
+Form as planned; name "SegFormer-B0 self-training (correct zip)". The server lists it as unsupervised, private.
+
+**Test score (read from the server on 2026-12-21): 42.10 mIoU on all adverse conditions** (2000 images),
+against 40.17 for the CNN's `st_all_s0`: +1.93. On ACDC val the same two models score 42.48 and 38.49.
+
+| Class | CNN | SegFormer | Difference |
+| --- | --- | --- | --- |
+| sky | 39.51 | 61.62 | +22.11 |
+| building | 46.98 | 69.08 | +22.10 |
+| motorcycle | 19.98 | 25.83 | +5.85 |
+| traffic sign | 40.63 | 45.68 | +5.05 |
+| bicycle | 34.48 | 39.47 | +4.99 |
+| traffic light | 41.19 | 45.78 | +4.59 |
+| pole | 35.12 | 38.01 | +2.89 |
+| rider | 18.47 | 20.42 | +1.95 |
+| wall | 20.65 | 21.39 | +0.74 |
+| train | 44.91 | 44.79 | −0.12 |
+| car | 69.47 | 68.39 | −1.08 |
+| person | 46.21 | 44.70 | −1.51 |
+| bus | 24.06 | 22.49 | −1.57 |
+| fence | 22.56 | 20.70 | −1.86 |
+| terrain | 43.74 | 41.35 | −2.39 |
+| sidewalk | 36.63 | 33.32 | −3.31 |
+| truck | 30.84 | 26.73 | −4.11 |
+| vegetation | 71.06 | 65.96 | −5.10 |
+| road | 76.69 | 64.19 | −12.50 |
+
+**Rank** against the 12-16 snapshot (`results/acdc_leaderboard_segformer.md`): 55th of 68 unsupervised entries,
+155th of 169 overall, one place above 40.17 in both groups.
+
+**Reading, descriptive (one pair, one seed each).** SegFormer is ahead on test, as on val. The lead comes from two
+classes, building and sky; over the other 17 classes it is 0.44 lower on average, and it trails on 10 of 19, most on
+road. The per-class table was looked at after the score and was not planned. The server gives no score per condition.
 
 ---
 

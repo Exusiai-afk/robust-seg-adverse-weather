@@ -41,13 +41,15 @@ def main():
     ap.add_argument("--json", type=Path, required=True)
     ap.add_argument("--score", type=float, default=40.17)
     ap.add_argument("--out", type=Path, default=Path("results/acdc_leaderboard.md"))
+    ap.add_argument("--label", default="DeepLabV3+ MobileNetV2, self-training", help="our entry's name in the table")
+    ap.add_argument("--date", default="2026-11-19", help="our entry's upload date")
     ap.add_argument("--window", type=int, default=6, help="UDA entries shown above and below our score")
     args = ap.parse_args()
 
     all_ = entries(args.json)
     uda = [e for e in all_ if e["data"] == "unsupervised"]
     newest = max(e["date"] for e in all_)
-    lines = [f"# ACDC test leaderboard: where {args.score} ranks", "",
+    lines = [f"# ACDC test leaderboard: where {args.score:.2f} ranks", "",
              f"Public semantic-segmentation entries, task \"all adverse conditions\" (2000 test images), "
              f"from `{args.json.name}` (newest entry {newest}). Made by `leaderboard_rank.py`.", "",
              "| Group | Entries | Above | Below | Rank of our score |", "| --- | --- | --- | --- | --- |",
@@ -60,10 +62,10 @@ def main():
     lo, hi = max(0, pos - args.window), min(len(uda), pos + args.window)
     for i, e in enumerate(uda[lo:hi], start=lo + 1):
         if i == pos + 1:
-            lines.append(f"| ({pos + 1}) | **{args.score}** | **ours: DeepLabV3+ MobileNetV2, self-training** | 2026-11-19 |")
+            lines.append(f"| ({pos + 1}) | **{args.score:.2f}** | **ours: {args.label}** | {args.date} |")
         lines.append(f"| {i if i <= pos else i + 1} | {e['miou']:.2f} | {e['name']} | {e['date']} |")
     if pos >= hi:
-        lines.append(f"| ({pos + 1}) | **{args.score}** | **ours** | 2026-11-19 |")
+        lines.append(f"| ({pos + 1}) | **{args.score:.2f}** | **ours: {args.label}** | {args.date} |")
 
     # The baselines of the ACDC paper were uploaded by the authors on 2021-02-10.
     paper = [e for e in all_ if e["date"] == "2021-02-10" and e["data"] == "unsupervised"]
