@@ -49,6 +49,7 @@ All test sets and every other run: `results/summary.md`. Every planned compariso
 
 - `EXPERIMENT_LOG.md`: every experiment, newest first. Each entry gives the setup and the reading rule
   fixed before the run, then the raw numbers. This is the source for the poster and the report.
+- `report/`: the project report, Word and PDF.
 - `results/`: `summary.md` (final-step mIoU of every run group), JSON results and figures.
 - `runs/<name>_s<seed>/`: `args.json` and `log.jsonl` (losses and evaluations) of each run.
   `runs/batch_*.log` is the console output of each batch.
