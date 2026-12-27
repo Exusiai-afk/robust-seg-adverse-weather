@@ -1,0 +1,43 @@
+{
+ "meta": {
+  "model": "segformer_b0",
+  "checkpoint": "segformer_b0_cityscapes_1024_state.pth",
+  "sets": [
+   "cityscapes:val"
+  ],
+  "images": 500,
+  "window": 1024,
+  "stride": 768,
+  "precision": "fp32",
+  "date": "2026-12-27 09:43"
+ },
+ "results": {
+  "cityscapes/val": {
+   "mIoU": 0.7619034517058949,
+   "safety_mIoU": 0.7513226811136395,
+   "pixel_acc": 0.9581415342651832,
+   "pixels": 917018489,
+   "per_class": {
+    "road": 0.9799543665303261,
+    "sidewalk": 0.8395665931095688,
+    "building": 0.9206214320181918,
+    "wall": 0.5792281938241237,
+    "fence": 0.5514771067465573,
+    "pole": 0.619872535782072,
+    "traffic light": 0.687482980120781,
+    "traffic sign": 0.765305268267664,
+    "vegetation": 0.9230688425604835,
+    "terrain": 0.6231860428833642,
+    "sky": 0.9476572603469069,
+    "person": 0.798602972873843,
+    "rider": 0.5636439241731511,
+    "car": 0.9415782601327588,
+    "truck": 0.7350602014466628,
+    "bus": 0.8471767554891984,
+    "train": 0.7448984589978676,
+    "motorcycle": 0.6467813905876615,
+    "bicycle": 0.7610029965208182
+   }
+  }
+ }
+}

@@ -27,6 +27,41 @@ Setup notes:
 
 ---
 
+## 2026-12-27 — Review of the report against the raw logs: corrections
+
+Scripts: `leaderboard_rank.py` (fixed), `evaluate_sliding.py` and `prediction_figure.py` (new). No training.
+
+Every number, reference and claim of the report of 12-21 was checked again. All training and validation values
+in its four tables are right. These points were wrong and are corrected in the report and here:
+
+- **Leaderboard rank.** The page's "unsupervised" filter also shows entries whose training data is blank. There
+  are four (59.19, 59.14, 53.24, 53.24), all above us, and `leaderboard_rank.py` had left them out. Correct:
+  40.17 is **60th of 72** (not 56th of 68) and 42.10 is **59th of 72** (not 55th of 68). The overall ranks,
+  156th and 155th of 169, do not change.
+- **ACDC baselines.** The ACDC paper tests 18 models without ACDC labels, not twelve; six were uploaded in March
+  2021 (DANet, SFSU, CMAda, DMAda, MGCDA, GCMA). 40.17 is above ten of them and below eight.
+- **Night weighting.** "Only the source side helps" compared a significant with a non-significant result. Source
+  minus target side, night, full size: +0.25, paired p 0.44 (+0.02, p 0.95 at half size). The two arms do not
+  differ measurably.
+- **Colour jitter** had been left out of the report. Full size: 31.27 (3 seeds) against 31.48 for synthetic
+  weather (5 seeds), Welch p 0.82; half size 36.97 against 37.12, p 0.81. At full size only night differs
+  measurably (11.52 against 14.67, p 0.005).
+- **SegFormer.** "Untrained weights" are the Cityscapes checkpoint. The optimiser settings are SegFormer's, but
+  its released configuration also has a 1500-step warm-up, decay power 1.0 and no weight decay on normalisation
+  layers; ours has no warm-up, decay power 0.9 and weight decay on all layers. Seconds per step: 0.31 against 0.21 for the CNN in plain fine-tuning, 0.33
+  against 0.23 in self-training.
+- **Alignment gate** (entry of 11-16 below). 20 inliers alone pass 699 pairs, 83 at night. The 684 and 79
+  come from the full gate, which also asks for a plausible homography (`_sane` in `ref_guided.py`).
+- **Night mIoU and "bus".** ACDC val night has no bus pixels, so false bus predictions give an IoU of 0 that
+  counts. Without this class the student's night score is 20.98 instead of 19.88. The ranking of the arms is
+  the same.
+
+**New file for an old number.** 76.19 for SegFormer-B0 with sliding windows (entry of 12-16) had no script or
+result file. `evaluate_sliding.py` gives 76.1903 on 500 images:
+`results/segformer_b0_source_cityscapes_val_sliding.json`.
+
+---
+
 ## 2026-12-16 — A second ACDC test-server submission: SegFormer-B0 `segb0_st_all_s0` scores 42.10 (CNN 40.17)
 
 Run on: local RX 9070, fp32. Scripts: `run_experiments.sh` section 17, `run_submission_segb0.sh`,
@@ -110,8 +145,8 @@ against 40.17 for the CNN's `st_all_s0`: +1.93. On ACDC val the same two models 
 | vegetation | 71.06 | 65.96 | −5.10 |
 | road | 76.69 | 64.19 | −12.50 |
 
-**Rank** against the 12-16 snapshot (`results/acdc_leaderboard_segformer.md`): 55th of 68 unsupervised entries,
-155th of 169 overall, one place above 40.17 in both groups.
+**Rank** against the 12-16 snapshot (`results/acdc_leaderboard_segformer.md`): 59th of 72 unsupervised entries
+(corrected 12-27, first written as 55th of 68), 155th of 169 overall, one place above 40.17 in both groups.
 
 **Reading, descriptive (one pair, one seed each).** SegFormer is ahead on test, as on val. The lead comes from two
 classes, building and sky; over the other 17 classes it is 0.44 lower on average, and it trails on 10 of 19, most on
@@ -130,7 +165,8 @@ Scripts: `leaderboard_rank.py`. Files: `results/acdc_leaderboard_semseg_2026-12-
 (public, no login), read 12-16; newest entry 2026-11-24. It lists 555 public submissions, 168 of them
 evaluated under task "all adverse" with an overall mIoU. Our submission is private, so it is not in the list:
 the rank is where 40.17 would enter, counting entries strictly above it. Our submission is stored as training
-data "unsupervised" (entry of 11-19), so the fair group is the 67 entries with exactly that training data.
+data "unsupervised" (entry of 11-19), so the fair group is what the page's "unsupervised" filter shows: 67
+entries with exactly that training data and 4 that left it blank (corrected 12-27; the 4 were missing at first).
 Entries are submissions, not methods: some methods appear several times.
 
 **Result.**
@@ -138,13 +174,14 @@ Entries are submissions, not methods: some methods appear several times.
 | Group | Entries | Above 40.17 | Rank |
 | --- | --- | --- | --- |
 | All "all adverse" entries | 168 | 155 | 156 of 169 |
-| Unsupervised only (our category) | 67 | 55 | 56 of 68 |
+| Unsupervised only (our category) | 71 | 59 | 60 of 72 |
 
 Neighbours among the unsupervised entries: DeepLabV3+ Xception-71, Cityscapes only, 41.65 (above); CLAN 39.04
-and DeepLabv2 Cityscapes only 37.97 (below). Of the twelve Cityscapes → ACDC baselines uploaded with the ACDC
-paper (2021-02-10, mostly DeepLabv2 ResNet-101), 40.17 is above nine: ADVENT 32.68, AdaptSegNet 33.35, CRST
-32.75, BDL 37.71, CLAN 39.04, among others. It is below FDA with self-training (45.74), RefineNet
-(43.67) and DeepLabV3+ Xception-71 (41.65). Published Transformer methods score far higher: DAFormer 55.36,
+and DeepLabv2 Cityscapes only 37.97 (below). Of the 18 models that the ACDC paper tests without ACDC labels
+(uploaded 2021-02-10, 03-05 and 03-16; corrected 12-27, the six of March were missing at first), 40.17 is above
+ten: ADVENT 32.68, AdaptSegNet 33.35, CRST 32.75, BDL 37.71, CLAN 39.04, among others. It is below eight, among
+them GCMA (53.43), FDA with self-training and ensembling (45.74), RefineNet (43.67) and DeepLabV3+ Xception-71
+(41.65). Published Transformer methods score far higher: DAFormer 55.36,
 HRDA 67.96, and Rein or VLTSeg (foundation-model backbones) about 77–78. For the report: our model has 5.2 M
 parameters and trains in minutes; the comparison shows where a compact CNN with this recipe stands, not a
 competitive entry.
@@ -699,7 +736,7 @@ per-class thresholds of the base labels, student as `st_unseen`. Primary test: `
 
 - Image and reference have the same size (960×540) in `~/datasets/prepared`.
 - The bonnet is a thin strip at the very bottom of ACDC frames; masking 15% is conservative. Kept.
-- Pairs with at least 20 inliers: 684 of 1600; night 79 of 400. The count does not depend on the seed.
+- Pairs that pass the gate (at least 20 inliers and a plausible homography): 684 of 1600; night 79 of 400. The count does not depend on the seed.
 
 **Step 1, no training.** Mean of the 5 teachers. Accuracy is measured with ACDC train labels, a diagnostic
 only: nothing was chosen from it.

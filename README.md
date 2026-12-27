@@ -26,8 +26,8 @@ SegFormer-B0 as a control, ACDC val at full size, mean of 5 seeds:
 | Synthetic weather + FDA | 35.6 | 37.6 |
 | + self-training | 39.2 | 40.9 |
 
-The recipe gains 5.0 points on SegFormer over plain fine-tuning (Welch, p 0.00079), but only brings it back
-to its untrained weights. The two models also differ in Cityscapes training and optimizer, so this is not a
+The recipe gains 5.0 points on SegFormer over plain fine-tuning (Welch, p 0.00079), but at full size only
+brings it back to the level of its Cityscapes weights. The two models also differ in Cityscapes training and optimizer, so this is not a
 controlled test of the architecture.
 
 ACDC test, from the test server (self-training on all ACDC train images, full size; one checkpoint per
@@ -35,8 +35,8 @@ model, seed 0, not chosen among seeds):
 
 | Model | ACDC test | Rank among unsupervised entries | Same model on val |
 | --- | --- | --- | --- |
-| DeepLabV3+ MobileNetV2 | **40.17** | 56 of 68 | 38.49 |
-| SegFormer-B0 | **42.10** | 55 of 68 | 42.48 |
+| DeepLabV3+ MobileNetV2 | **40.17** | 60 of 72 | 38.49 |
+| SegFormer-B0 | **42.10** | 59 of 72 | 42.48 |
 
 SegFormer's lead on test comes from two classes, building and sky. Over 5 seeds the DeepLabV3+ model
 averages 39.5 ± 1.2 on val. Ranks are against the public leaderboard of 2026-12-16
@@ -65,13 +65,13 @@ All test sets and every other run: `results/summary.md`. Every planned compariso
 | `train.py` | Fine-tuning, optionally with pseudo-labelled ACDC crops in half of each batch |
 | `pseudo_labels.py`, `score_pseudo.py` | Pseudo-labels by the rule of the FDA code, and their accuracy (diagnostic only) |
 | `ref_guided.py`, `align_report.py`, `ref_report.py` | Reference-guided pseudo-labels (`REF_GUIDED_PLAN.md`): filling from the clear-weather photo, how many pairs align, and the accuracy of what was filled |
-| `evaluate.py`, `evaluate_runs.py`, `evaluate_matched.py` | Evaluation |
+| `evaluate.py`, `evaluate_runs.py`, `evaluate_matched.py`, `evaluate_sliding.py` | Evaluation; the last one repeats SegFormer's published Cityscapes test |
 | `run_experiments.sh`, `run_ref_guided.sh` | Every training run in order; the reference-guided labels before training. Finished work is skipped |
 | `summarize_runs.py`, `compare_runs.py` | Writes `results/summary.md`; paired test between two run groups, seed by seed |
 | `compare_sizes.py` | Repeats every planned comparison at half and full size: `results/half_vs_full.md` |
 | `predict_test.py`, `export_weights.py`, `check_submission.py`, `leaderboard_rank.py` | Files for the ACDC test server, their checks, and the rank of a score |
 | `check_*.py` (the others) | Tests on generated fake data |
-| `show_*.py` | Figures |
+| `show_*.py`, `prediction_figure.py` | Figures; the last one builds Fig. 4 of the report from `results/prediction_examples/` |
 | `bench_ops.py`, `diagnose_*.py`, `convert_vainf_checkpoint.py` | One-off benchmarks, diagnostics and the weight conversion |
 
 ## Setup

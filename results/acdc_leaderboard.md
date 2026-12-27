@@ -5,32 +5,37 @@ Public semantic-segmentation entries, task "all adverse conditions" (2000 test i
 | Group | Entries | Above | Below | Rank of our score |
 | --- | --- | --- | --- | --- |
 | All entries | 168 | 155 | 13 | 156 of 169 |
-| Unsupervised only (our category) | 67 | 55 | 12 | 56 of 68 |
+| Unsupervised only (our category) | 71 | 59 | 12 | 60 of 72 |
 
-Unsupervised entries around our score (rank among 67 UDA entries):
+Unsupervised entries around our score (rank among 71 UDA entries):
 
 | Rank | mIoU | Method | Date |
 | --- | --- | --- | --- |
-| 50 | 45.74 | FDA_Cityscapes_to_ACDC_stage_2_with_SSL_ensemble | 2021-02-10 |
-| 51 | 45.29 | YOTO - CISS source - DeepLabv2 | 2025-01-07 |
-| 52 | 44.52 | CISS source - DeepLabv2 - SGD | 2025-01-07 |
-| 53 | 43.67 | RefineNet-res101-Cityscapes | 2021-02-10 |
-| 54 | 42.88 | SFSU_synthetic_beta_0.005_trainval_refined | 2021-03-16 |
-| 55 | 41.65 | DeepLabv3+_xception71_dpc_cityscapes_trainfine | 2021-02-10 |
-| (56) | **40.17** | **ours: DeepLabV3+ MobileNetV2, self-training** | 2026-11-19 |
-| 57 | 39.54 | Cityscapes_to_ACDC_exp10 | 2022-04-11 |
-| 58 | 39.04 | CLAN_Cityscapes_to_ACDC_90000 | 2021-02-10 |
-| 59 | 37.97 | DeepLabv2_Cityscapes | 2021-02-10 |
-| 60 | 37.71 | BDL_Cityscapes_to_ACDC_80000 | 2021-02-10 |
-| 61 | 36.44 | SABRNet | 2026-05-21 |
-| 62 | 36.09 | MRNet_rectifying_Cityscapes_to_ACDC_stage_2_with_SSL_50000 | 2021-02-10 |
+| 54 | 45.74 | FDA_Cityscapes_to_ACDC_stage_2_with_SSL_ensemble | 2021-02-10 |
+| 55 | 45.29 | YOTO - CISS source - DeepLabv2 | 2025-01-07 |
+| 56 | 44.52 | CISS source - DeepLabv2 - SGD | 2025-01-07 |
+| 57 | 43.67 | RefineNet-res101-Cityscapes | 2021-02-10 |
+| 58 | 42.88 | SFSU_synthetic_beta_0.005_trainval_refined | 2021-03-16 |
+| 59 | 41.65 | DeepLabv3+_xception71_dpc_cityscapes_trainfine | 2021-02-10 |
+| (60) | **40.17** | **ours: DeepLabV3+ MobileNetV2, self-training** | 2026-11-19 |
+| 61 | 39.54 | Cityscapes_to_ACDC_exp10 | 2022-04-11 |
+| 62 | 39.04 | CLAN_Cityscapes_to_ACDC_90000 | 2021-02-10 |
+| 63 | 37.97 | DeepLabv2_Cityscapes | 2021-02-10 |
+| 64 | 37.71 | BDL_Cityscapes_to_ACDC_80000 | 2021-02-10 |
+| 65 | 36.44 | SABRNet | 2026-05-21 |
+| 66 | 36.09 | MRNet_rectifying_Cityscapes_to_ACDC_stage_2_with_SSL_50000 | 2021-02-10 |
 
-Baselines uploaded with the ACDC paper (2021-02-10), Cityscapes → ACDC without ACDC labels:
+The ACDC paper's 18 models without ACDC labels (its Tables 2 and 4, uploaded February and March 2021): 8 above our score, 10 below.
 
 | mIoU | Entry |
 | --- | --- |
+| 53.43 | GCMA |
+| 48.94 | MGCDA |
+| 47.85 | DMAda |
+| 47.12 | CMAda |
 | 45.74 | FDA_Cityscapes_to_ACDC_stage_2_with_SSL_ensemble |
 | 43.67 | RefineNet-res101-Cityscapes |
+| 42.88 | SFSU_synthetic_beta_0.005_trainval_refined |
 | 41.65 | DeepLabv3+_xception71_dpc_cityscapes_trainfine |
 | 39.04 | CLAN_Cityscapes_to_ACDC_90000 |
 | 37.97 | DeepLabv2_Cityscapes |
@@ -39,6 +44,7 @@ Baselines uploaded with the ACDC paper (2021-02-10), Cityscapes → ACDC without
 | 35.25 | HRNet_w48_cityscapes_cls19_1024x2048_trainset |
 | 34.64 | SIM_Cityscapes_to_ACDC_stage_2_with_SSL_80000 |
 | 33.35 | AdaptSegNet_Cityscapes_to_ACDC_95000 |
+| 33.11 | DANet_Cityscapes |
 | 32.75 | CRST_Cityscapes_to_ACDC |
 | 32.68 | ADVENT_Cityscapes_to_ACDC_80000 |
 

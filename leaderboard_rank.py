@@ -9,13 +9,21 @@ public submissions only, so our own submission (private) is not in it: the rank 
 would enter, counting the entries strictly above it.
 
 Our submission was made under task "all adverse" with no training-data box ticked, which the
-server stores as "unsupervised" (EXPERIMENT_LOG, 11-19). The fair group is therefore entries whose
-training data is exactly ["unsupervised"]. Entries are submissions, not methods: some methods
-appear more than once.
+server stores as "unsupervised" (EXPERIMENT_LOG, 11-19). The fair group is what the page's own
+"unsupervised" filter shows: entries whose training data is exactly ["unsupervised"] or left blank.
+(Until 2026-12-27 this script left out the four blank ones, all above us: 56 of 68 instead of 60 of
+72.) An entry that also ticked normal-condition images is "weakly-supervised" on the page and is not
+in the group. Entries are submissions, not methods: some methods appear more than once.
 """
 import argparse
 import json
 from pathlib import Path
+
+
+# What the page's filter calls unsupervised ("none": training data left blank).
+UNSUPERVISED = ("unsupervised", "none")
+# The ACDC paper's 18 models without ACDC labels were uploaded by its authors on these days.
+PAPER_DATES = ("2021-02-10", "2021-03-05", "2021-03-16")
 
 
 def entries(path):
@@ -47,7 +55,7 @@ def main():
     args = ap.parse_args()
 
     all_ = entries(args.json)
-    uda = [e for e in all_ if e["data"] == "unsupervised"]
+    uda = [e for e in all_ if e["data"] in UNSUPERVISED]
     newest = max(e["date"] for e in all_)
     lines = [f"# ACDC test leaderboard: where {args.score:.2f} ranks", "",
              f"Public semantic-segmentation entries, task \"all adverse conditions\" (2000 test images), "
@@ -67,9 +75,11 @@ def main():
     if pos >= hi:
         lines.append(f"| ({pos + 1}) | **{args.score:.2f}** | **ours: {args.label}** | {args.date} |")
 
-    # The baselines of the ACDC paper were uploaded by the authors on 2021-02-10.
-    paper = [e for e in all_ if e["date"] == "2021-02-10" and e["data"] == "unsupervised"]
-    lines += ["", "Baselines uploaded with the ACDC paper (2021-02-10), Cityscapes → ACDC without ACDC labels:", "",
+    paper = [e for e in all_ if e["date"] in PAPER_DATES and e["data"] == "unsupervised"]
+    assert len(paper) == 18, len(paper)
+    above = sum(e["miou"] > args.score for e in paper)
+    lines += ["", f"The ACDC paper's {len(paper)} models without ACDC labels (its Tables 2 and 4, uploaded February and "
+              f"March 2021): {above} above our score, {len(paper) - above} below.", "",
               "| mIoU | Entry |", "| --- | --- |"]
     lines += [f"| {e['miou']:.2f} | {e['name']} |" for e in paper]
     lines += ["", "Strongest unsupervised entries:", "", "| mIoU | Method | Date |", "| --- | --- | --- |"]
